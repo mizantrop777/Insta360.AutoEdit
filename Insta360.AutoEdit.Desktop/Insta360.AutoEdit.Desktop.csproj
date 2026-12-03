@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Insta360NativeAotComponent>true</Insta360NativeAotComponent>
     <PublishAot Condition="'$(PublishAot)' == ''">true</PublishAot>
@@ -6,6 +6,10 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Own native SDKs target win-x64. CPU architecture is separate from GPU vendor. -->
+    <VlcWindowsX64Enabled>true</VlcWindowsX64Enabled>
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+    <VlcWindowsArm64Enabled>false</VlcWindowsArm64Enabled>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     
   </PropertyGroup>
@@ -28,7 +32,7 @@
   <ItemGroup>
     <None Include="../third-party/notices/**/*" Link="ThirdPartyNotices/vendor/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="../InstaSDK/*.dll;../InstaSDK/*.lic" Link="runtime/meishe-sdk/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="../runtime/mediasdk/**/*" Link="runtime/mediasdk/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../runtime/mediasdk/**/*" Exclude="../runtime/mediasdk/**/*.pdb;../runtime/mediasdk/**/*.lib;../runtime/mediasdk/**/*.exp;../runtime/mediasdk/bin/MediaSDKTest.exe;../runtime/mediasdk/bin/RealTimeStitcherSDKTest.exe" Link="runtime/mediasdk/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="../runtime/models/**/*" Link="models/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="CopyMeisheWorker" AfterTargets="Build">
@@ -43,7 +47,7 @@
     </PropertyGroup>
     <MSBuild Projects="../Insta360.AutoEdit.MeisheWorker/Insta360.AutoEdit.MeisheWorker.csproj"
              Targets="Publish"
-             RemoveProperties="PublishDir;OutputPath;IntermediateOutputPath;PublishSingleFile"
+             RemoveProperties="PublishDir;OutputPath;IntermediateOutputPath;PublishSingleFile;PublishProfile;PublishProfileFullPath;AutoEditCleanPublishDirectory"
              Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);PublishAot=true;SelfContained=true" />
     <Error Condition="!Exists('$(_MeisheNativePublishDirectory)studio-exporter-service.exe')" Text="Native Meishe publication did not produce the required worker executable." />
     <ItemGroup>
@@ -51,4 +55,17 @@
     </ItemGroup>
     <Copy SourceFiles="@(_MeisheWorkerPublishFiles)" DestinationFiles="@(_MeisheWorkerPublishFiles->'$(PublishDir)runtime/meishe/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>
+  <!-- VideoLAN normally collects Content only BeforeBuild; clean NoBuild
+       publication also needs these items before AssignTargetPaths. -->
+  <Target Name="AutoEditCollectVlcPublishAssets" BeforeTargets="AssignTargetPaths" DependsOnTargets="CollectVlcFilesToCopyWindows" />
+  <Target Name="AutoEditFilterPublishSymbols" BeforeTargets="_ComputeResolvedFilesToPublishTypes">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Extension)' == '.pdb' Or '%(ResolvedFileToPublish.Extension)' == '.ilk' Or '%(ResolvedFileToPublish.Extension)' == '.exp' Or '%(ResolvedFileToPublish.Extension)' == '.lib'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="AutoEditCleanPublishOutput" BeforeTargets="_IncrementalCleanPublishDirectory" Condition="'$(AutoEditCleanPublishDirectory)' == 'true'">
+    <Exec Command="powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)/../tools/clean-publish-directory.ps1&quot; -PublishDirectory &quot;$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/$(PublishDir)'))/.&quot; -ProjectDirectory &quot;$(MSBuildProjectDirectory)/.&quot;" Condition="!$([System.IO.Path]::IsPathRooted('$(PublishDir)'))" />
+    <Exec Command="powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)/../tools/clean-publish-directory.ps1&quot; -PublishDirectory &quot;$(PublishDir)/.&quot; -ProjectDirectory &quot;$(MSBuildProjectDirectory)/.&quot;" Condition="$([System.IO.Path]::IsPathRooted('$(PublishDir)'))" />
+  </Target>
 </Project>
+

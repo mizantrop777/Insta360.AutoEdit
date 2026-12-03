@@ -61,6 +61,10 @@ internal sealed class SdkSourceVideoStream : IDisposable
         if (string.IsNullOrWhiteSpace(camera) || string.IsNullOrWhiteSpace(offset))
             throw new InvalidDataException("В LRV отсутствует модель камеры или калибровка сшивки.");
         var options = MediaSdkOptions.Discover();
+        // TODO: Move our preview worker to an application-owned worker directory.
+        // Keep it beside MediaSDK.dll for now: the separate sdk-worker location
+        // previously failed before main with loader status 0xC0000139. Relocation
+        // must establish and verify deterministic SDK dependency loading first.
         string worker = Path.Combine(options.RuntimeDirectory, "Insta360SdkPreviewStream.exe");
         if (!File.Exists(worker)) throw new FileNotFoundException("В комплекте приложения отсутствует потоковый SDK-плеер.", worker);
         var start = new ProcessStartInfo(worker) { UseShellExecute = false, CreateNoWindow = true,

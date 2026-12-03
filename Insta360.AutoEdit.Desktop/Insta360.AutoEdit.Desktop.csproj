@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Insta360NativeAotComponent>true</Insta360NativeAotComponent>
     <PublishAot Condition="'$(PublishAot)' == ''">true</PublishAot>
@@ -32,6 +32,7 @@
   <ItemGroup>
     <None Include="../third-party/notices/**/*" Link="ThirdPartyNotices/vendor/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="../InstaSDK/*.dll;../InstaSDK/*.lic" Link="runtime/meishe-sdk/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- TODO (deferred): independently verify the minimal SDK dependency set, including late-loaded modules and Intel/AMD/NVIDIA paths, before pruning DLLs. -->
     <None Include="../runtime/mediasdk/**/*" Exclude="../runtime/mediasdk/**/*.pdb;../runtime/mediasdk/**/*.lib;../runtime/mediasdk/**/*.exp;../runtime/mediasdk/bin/MediaSDKTest.exe;../runtime/mediasdk/bin/RealTimeStitcherSDKTest.exe" Link="runtime/mediasdk/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="../runtime/models/**/*" Link="models/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

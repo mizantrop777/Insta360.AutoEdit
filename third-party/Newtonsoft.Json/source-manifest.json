@@ -1,0 +1,971 @@
+{
+  "repository": "https://github.com/JamesNK/Newtonsoft.Json",
+  "tag": "13.0.4",
+  "commit": "4e13299d4b0ec96bd4df9954ef646bd2d1b5bf2a",
+  "omittedCapabilitySymbols": [
+    "HAVE_DYNAMIC",
+    "HAVE_ICONVERTIBLE"
+  ],
+  "files": [
+    {
+      "path": "Src/ConstructorHandling.cs",
+      "sha256": "9dc6be06cbcf9320c4f9b298cacf6dcf5217dfe63ed414c1a9635b1b7bb3a9ac"
+    },
+    {
+      "path": "Src/DateFormatHandling.cs",
+      "sha256": "07fcaacc8cf33aac7972534de6b434c73e1531095da01e7b36336c67f4f96755"
+    },
+    {
+      "path": "Src/DateParseHandling.cs",
+      "sha256": "5bfb7b7bd4ebc53bcc52a482ed4253102fe5e3d3da7781aaa06d2aae001901e7"
+    },
+    {
+      "path": "Src/DateTimeZoneHandling.cs",
+      "sha256": "1dd31a3763f6953657b364c9ec2e79f21412ad17a5e3475e44d4259e827d6079"
+    },
+    {
+      "path": "Src/DefaultJsonNameTable.cs",
+      "sha256": "21e44472c16a9d4359d2ebc64734ce7e1ce2db1eeccb321a7d125c04c60f3343"
+    },
+    {
+      "path": "Src/DefaultValueHandling.cs",
+      "sha256": "35ebf4f2a120a36eeb08d2cf286680d1a7b03e653479960d194f0b5a74fcb516"
+    },
+    {
+      "path": "Src/FloatFormatHandling.cs",
+      "sha256": "7ca98a2a797341cde74c856aa3b58af4956f8f1cfb4bbe4f1ef6ce6b027c9c9e"
+    },
+    {
+      "path": "Src/FloatParseHandling.cs",
+      "sha256": "6c8eb3d819d2a03b1d58d3e6501d60235e2ecf746f52e8a92b8bcf3460786f2c"
+    },
+    {
+      "path": "Src/FormatterAssemblyStyle.cs",
+      "sha256": "ca4a6002a29606c19fc9b27cd39db88070019023202f443ee7761bf556156e48"
+    },
+    {
+      "path": "Src/Formatting.cs",
+      "sha256": "6ae3dfaf99c957c4e5186641a13baea90778168e8f04be005d465e71c9468e67"
+    },
+    {
+      "path": "Src/IArrayPool.cs",
+      "sha256": "df23b391a304d9dcf2e7c0c781eb87a43b1357d8514edbfb6f44c401300051f6"
+    },
+    {
+      "path": "Src/IJsonLineInfo.cs",
+      "sha256": "e11129908101683739dbc2f4ed3ce1f522ba4f296388e3a33d1eb637a43a2a31"
+    },
+    {
+      "path": "Src/JsonArrayAttribute.cs",
+      "sha256": "fdbf1ef28809957cddc538f85a44c4411dbabf3f77a4e7fcf20c409e727d6d63"
+    },
+    {
+      "path": "Src/JsonConstructorAttribute.cs",
+      "sha256": "1d0d02344b191a5f904d66e53ab1f0dab1b29b8a4ae88d8c81cd85f0e348a928"
+    },
+    {
+      "path": "Src/JsonContainerAttribute.cs",
+      "sha256": "74ba4011446a3d7fe8c808789e210156b2f1322a91b80df63dbe51f16ca395f0"
+    },
+    {
+      "path": "Src/JsonConvert.cs",
+      "sha256": "8ee41cc7a77eb955cdd761de8bc5fcaaa9d312b6afdabcac62965128268e70bd"
+    },
+    {
+      "path": "Src/JsonConverter.cs",
+      "sha256": "96ccfd5052d879c2c4cc1a3d98c2a0e79f2ad1276b060f898052efa720edbebb"
+    },
+    {
+      "path": "Src/JsonConverterAttribute.cs",
+      "sha256": "32e6ff7491faa98b812016dc1c96e4ef2f1b524c6d41ebd0bb12fc9b3f3da1b7"
+    },
+    {
+      "path": "Src/JsonConverterCollection.cs",
+      "sha256": "3e28088a9968db958e940d79caf01c27460ef9caa261f257df8e6993e96594b2"
+    },
+    {
+      "path": "Src/JsonDictionaryAttribute.cs",
+      "sha256": "9f5932e6288fcd1eb3e7203f5907562472858c6d987a8f5d07f2221c632e0453"
+    },
+    {
+      "path": "Src/JsonException.cs",
+      "sha256": "b53ec7c751e81fc3a6580353b0dc6f719e21abc042440fd4a68188afab77e86f"
+    },
+    {
+      "path": "Src/JsonExtensionDataAttribute.cs",
+      "sha256": "b1e513295d7fe5e7079390de5a096cc45d16729d0a918ad484edba2eddaa0e6a"
+    },
+    {
+      "path": "Src/JsonIgnoreAttribute.cs",
+      "sha256": "a1a00bfbf541911b3fa28651cef5a70b82e9d6dae4839cea0345e39f9bc61dc4"
+    },
+    {
+      "path": "Src/JsonNameTable.cs",
+      "sha256": "65197a2e67d466cf0cfacb8decab7cfb37823b2882047b5f21e581942404b656"
+    },
+    {
+      "path": "Src/JsonObjectAttribute.cs",
+      "sha256": "16ee512651b9fc51bcd207a5e6609d740f3756d35b7454d60d7000e0cf595523"
+    },
+    {
+      "path": "Src/JsonPosition.cs",
+      "sha256": "7784f43c3cddb53fd66b87e1683f69d39c12e2019fffe2a3c8cc3a808732e2a2"
+    },
+    {
+      "path": "Src/JsonPropertyAttribute.cs",
+      "sha256": "150f9da733c88dd854d1e5488f1fd410fef95b8c1cd76ec6784d25e82d2d1d12"
+    },
+    {
+      "path": "Src/JsonReader.Async.cs",
+      "sha256": "18e359a2499f8317a214ad44720b14f1b65c5abcc8663b2c131ab203770477c4"
+    },
+    {
+      "path": "Src/JsonReader.cs",
+      "sha256": "6accde948b246028a84a8fb9b4f314e0ee90abdd6096097f4160dc4deb386aef"
+    },
+    {
+      "path": "Src/JsonReaderException.cs",
+      "sha256": "608c343f9e25f34e618977c4f59f82e5d0643b36720b48273cbe0eb63a4d841f"
+    },
+    {
+      "path": "Src/JsonRequiredAttribute.cs",
+      "sha256": "c7053358c7e4a676b69769c893fb2f3fc313e242c0a2ade7a86454306bf3f464"
+    },
+    {
+      "path": "Src/JsonSerializationException.cs",
+      "sha256": "c3f46ada3f2f0919bf7d013f37bab630e17eee4d777cf702fbae911b232c7380"
+    },
+    {
+      "path": "Src/JsonSerializer.cs",
+      "sha256": "6d8bfc81dd40e5b658441db0d3587d910e9ad200ea49a9e95a00212bc946a26b"
+    },
+    {
+      "path": "Src/JsonSerializerSettings.cs",
+      "sha256": "d0133901e3e3a38b9adb9cad82ad2e093d9e74c35cf211de986348b2f26e11bf"
+    },
+    {
+      "path": "Src/JsonTextReader.Async.cs",
+      "sha256": "985c15ca9bcba27baa7f19ce9a55164f69fa5f6b28e3d10dc0fa2180718a6400"
+    },
+    {
+      "path": "Src/JsonTextReader.cs",
+      "sha256": "6f26626aae37f1fa9ae1e84088e8f63edafe5c6d9399bb6e094b2e491cf349ec"
+    },
+    {
+      "path": "Src/JsonTextWriter.Async.cs",
+      "sha256": "de2ef06cf71083a1b20f9c3139621734cfcaae378d7db92861ac2c7264b75fce"
+    },
+    {
+      "path": "Src/JsonTextWriter.cs",
+      "sha256": "733d902ad202afdd91c6374abd51d81be74deed85ce49f09951df8f7d2935eac"
+    },
+    {
+      "path": "Src/JsonToken.cs",
+      "sha256": "bb7d63e23396d4c319f0ab9b692a07f8e9ee7973b195d0e900f44c2c78a70e2a"
+    },
+    {
+      "path": "Src/JsonValidatingReader.cs",
+      "sha256": "2695430d190305be2f164f3c8cd5cfb36280711ea85d6e9e6e19c9a35bbdfcac"
+    },
+    {
+      "path": "Src/JsonWriter.Async.cs",
+      "sha256": "7c27e39760e89e3ca9575f8e2ae71f4c8f755c1dcc2aca582cad6c9e53263c0a"
+    },
+    {
+      "path": "Src/JsonWriter.cs",
+      "sha256": "510cd9c64f3d9afb418d2811e0b5a537286ab51d099968e6b953a0aa5093c706"
+    },
+    {
+      "path": "Src/JsonWriterException.cs",
+      "sha256": "b1a897bcb6069ad4f121ac5563435d9cbea081a55b48f55a21f1747a4a15c5a6"
+    },
+    {
+      "path": "Src/MemberSerialization.cs",
+      "sha256": "9f60e1e6fbfacee06a9dba0da427a443da5cda402214d1eb9494b1b820e20b72"
+    },
+    {
+      "path": "Src/MetadataPropertyHandling.cs",
+      "sha256": "d6755c9dfb25978f3b2d6c66d97e6a37d1df347e794c502ac922131f5ae3b96f"
+    },
+    {
+      "path": "Src/MissingMemberHandling.cs",
+      "sha256": "1856f8e9d92094ea971f4b6cb8111eef5a29f97344ce54197fee81414f5c7a9d"
+    },
+    {
+      "path": "Src/NullValueHandling.cs",
+      "sha256": "ad3e3c143dc274bf46b3cb4b5f5175fc9dd4e6b67c96d5ed2a37cdaa33fb6e00"
+    },
+    {
+      "path": "Src/ObjectCreationHandling.cs",
+      "sha256": "91d822f777439c6dcc5eae5021d3c25a33b26656a482e9d7ba865703c7ade82e"
+    },
+    {
+      "path": "Src/PreserveReferencesHandling.cs",
+      "sha256": "04334b5838600583ac784c141e2c9ae6955deb7a948259498977c11abddab220"
+    },
+    {
+      "path": "Src/ReferenceLoopHandling.cs",
+      "sha256": "8372d7d65b84052bbc5a8f6f5f4cb9b513d3b26c11779f175c339cf68e001561"
+    },
+    {
+      "path": "Src/Required.cs",
+      "sha256": "dcc852a579f2aa12a10c7d46be6e2aeedf2a3acad98ae299411e88a0f8df9286"
+    },
+    {
+      "path": "Src/SerializationBinder.cs",
+      "sha256": "1f3fb20c663fa14388df3ee2e3aaa329e7f2d8dcd48ced49ee36e749e8d049e7"
+    },
+    {
+      "path": "Src/StringEscapeHandling.cs",
+      "sha256": "86cfc2d923a3e740b52d32f03ab405872e70bbe639b1828f12ee952c41724a04"
+    },
+    {
+      "path": "Src/TraceLevel.cs",
+      "sha256": "435062fb60ba3fd0dca78d3e1966b901ce71af8f475fcf493917cc847e27511a"
+    },
+    {
+      "path": "Src/TypeNameAssemblyFormatHandling.cs",
+      "sha256": "0bc38e31d2ffd387af0467f12e3d000f0d74e19de0b7213de78cecb38cfa7db3"
+    },
+    {
+      "path": "Src/TypeNameHandling.cs",
+      "sha256": "c0c7c2c4dac6fe72928752d6bed57d71fc27f82d3622c5401fa82e76fdd3da84"
+    },
+    {
+      "path": "Src/WriteState.cs",
+      "sha256": "6de15b3ff8e8740a5c4ad83d1090492ecc7d53ae153e3bc354193f19488f1591"
+    },
+    {
+      "path": "Src/Bson/BsonBinaryType.cs",
+      "sha256": "692abc699214f29928a5347c07fb10c6756ea9cd5301fc37cd37527fa758afa7"
+    },
+    {
+      "path": "Src/Bson/BsonBinaryWriter.cs",
+      "sha256": "6802bc9572086e2be3dc2e6f36253193023db6c9cc9432988871d4ffa4e150e8"
+    },
+    {
+      "path": "Src/Bson/BsonObjectId.cs",
+      "sha256": "8e2bd437d5ef9808805a72a6da491b0056c1503503b18e2aafc71ba4348f1319"
+    },
+    {
+      "path": "Src/Bson/BsonReader.cs",
+      "sha256": "86ae7b1c97813dad7588cd248b9a1ee90155b1deea319bfe69c1b4169efdda44"
+    },
+    {
+      "path": "Src/Bson/BsonToken.cs",
+      "sha256": "b446bc7c72eb9ff232d35edf98dec19e6c7672a90001c43c76ffb5c91996548e"
+    },
+    {
+      "path": "Src/Bson/BsonType.cs",
+      "sha256": "e836993159ea5408d2290b55e11cddf9504dac5181b6e64ee46682bfb566bb00"
+    },
+    {
+      "path": "Src/Bson/BsonWriter.cs",
+      "sha256": "d18e3a2c32163a5fa1b0c90f093210018e077429016180056a8ae8095426cb3f"
+    },
+    {
+      "path": "Src/Converters/BinaryConverter.cs",
+      "sha256": "c9e076139ead24cf5796f0d39829abe2e7379f6e1cddefab706eb2428ea88da8"
+    },
+    {
+      "path": "Src/Converters/BsonObjectIdConverter.cs",
+      "sha256": "cf96412876013a5ac398b0bd663c2086295de754d16168bc3622ae7852fc6374"
+    },
+    {
+      "path": "Src/Converters/CustomCreationConverter.cs",
+      "sha256": "cbdc03b4fe7900698f7b3e85ad3e8a31d2ce7acf55522f90e4aa8a485077d91b"
+    },
+    {
+      "path": "Src/Converters/DataSetConverter.cs",
+      "sha256": "ac9ed407de6a121ae23df8056877ee1ffb6788759dadd88c9e9fc282c1b8f2e8"
+    },
+    {
+      "path": "Src/Converters/DataTableConverter.cs",
+      "sha256": "774b8b0215cbe34dd1ad09e8626a79003cc52ba69e190c5331f7d1c872fd0efd"
+    },
+    {
+      "path": "Src/Converters/DateTimeConverterBase.cs",
+      "sha256": "924c117c6c3a671974f808276ccc33c041138c079ca75c192c51ecaf7a0d6311"
+    },
+    {
+      "path": "Src/Converters/DiscriminatedUnionConverter.cs",
+      "sha256": "f821d37dcb06d8de7d2d4b0c37a4d8668693599b22082434f785d9942faab6b1"
+    },
+    {
+      "path": "Src/Converters/EntityKeyMemberConverter.cs",
+      "sha256": "3e4e870a24d629e76c5603ba892a56875f46861519b0373794e44c6922aa2c6f"
+    },
+    {
+      "path": "Src/Converters/ExpandoObjectConverter.cs",
+      "sha256": "acdc18b74ce389e3c8b7db1b04fe76697c6141b671c14e0435d5283058958760"
+    },
+    {
+      "path": "Src/Converters/IsoDateTimeConverter.cs",
+      "sha256": "73b0c817f9a68018c41795d9e5fef5742e0e2d1397c3f333e611b97edc9225da"
+    },
+    {
+      "path": "Src/Converters/JavaScriptDateTimeConverter.cs",
+      "sha256": "ca3639c4d6d4f2166645f6e7b52afe30e9515e4dfa7f336ba66a0242e6786f2b"
+    },
+    {
+      "path": "Src/Converters/KeyValuePairConverter.cs",
+      "sha256": "79f539b877768a39380e204003997e84dcd0c9c285e8bc49650bf695a606cb4c"
+    },
+    {
+      "path": "Src/Converters/RegexConverter.cs",
+      "sha256": "efde9c2ee3015c6a3f003d2e93a979b8268299867d3df7cad88ed124cbe9500b"
+    },
+    {
+      "path": "Src/Converters/StringEnumConverter.cs",
+      "sha256": "57eacb2a34957329c5a93c53734597ead0e88fc0d090a4b06d9b18205bb0dac8"
+    },
+    {
+      "path": "Src/Converters/UnixDateTimeConverter.cs",
+      "sha256": "24df80d9b2fd9a6c874ebb8d21decd7760e52ef551ea8956858da460d979b0ce"
+    },
+    {
+      "path": "Src/Converters/VersionConverter.cs",
+      "sha256": "3461665006159999f4fe0c5f7c475ba964d2495ee825dd6e4c48dedef117f086"
+    },
+    {
+      "path": "Src/Converters/XmlNodeConverter.cs",
+      "sha256": "bdc5c96de37ab8a51724a9f54331d18bf75cd44db0a3b827fdf8d6d117e55154"
+    },
+    {
+      "path": "Src/Linq/CommentHandling.cs",
+      "sha256": "3f9e198243e1ba1970931494327571dfc2fb5e6119efe4dda8377fa0a88ac367"
+    },
+    {
+      "path": "Src/Linq/DuplicatePropertyNameHandling.cs",
+      "sha256": "38610b2bcc4708baf8a32bac53709d90c5d993826a8f45ca197ccee455c6b365"
+    },
+    {
+      "path": "Src/Linq/Extensions.cs",
+      "sha256": "327e3a92ae94d90dc98b3fe2b7ca1c80d784c39d6b851fb0259e7804c3ae6928"
+    },
+    {
+      "path": "Src/Linq/IJEnumerable.cs",
+      "sha256": "e470ef845fef945ef5da6b7abf03e43341341e4cba91a071d500f21f4b04a4a6"
+    },
+    {
+      "path": "Src/Linq/JArray.Async.cs",
+      "sha256": "d2ff2ebed390702505c3151d27bcd502c0062db311609afe73e99cd79daec481"
+    },
+    {
+      "path": "Src/Linq/JArray.cs",
+      "sha256": "91da3b4c62246caa5a7b60af2c11c85e80e0a5769f005548c666e3be0c5279e4"
+    },
+    {
+      "path": "Src/Linq/JConstructor.Async.cs",
+      "sha256": "5b09c31638a950471aaa5ab980230fa4bace42d01bb03093a09173b5f58a6f95"
+    },
+    {
+      "path": "Src/Linq/JConstructor.cs",
+      "sha256": "c00ac59f0b328fa172555af78a3c4062006ca965db8f24daed391fde6537c45f"
+    },
+    {
+      "path": "Src/Linq/JContainer.Async.cs",
+      "sha256": "eb1f17f8cc8cb0ee271115db38e36a1e8aed93a18dd1256abf086a90ec1da29f"
+    },
+    {
+      "path": "Src/Linq/JContainer.cs",
+      "sha256": "5e4a4c7653ccbcdf4d784de5940063cc577257a429cc4479c959c08ac85c05e5"
+    },
+    {
+      "path": "Src/Linq/JEnumerable.cs",
+      "sha256": "d439f0459cbba4e378515436e1f945875c04de1f76b56d73fd8402e8f1575d0a"
+    },
+    {
+      "path": "Src/Linq/JObject.Async.cs",
+      "sha256": "7d3c9e8989206ef1c267aade9a29e8bcae69a794ab52be8d1c2cd0ba46282042"
+    },
+    {
+      "path": "Src/Linq/JObject.cs",
+      "sha256": "afe885a88c29cf543ee37ec9c3ef5236f59d0514f56c6cdd78c7c08d28aec9fa"
+    },
+    {
+      "path": "Src/Linq/JProperty.Async.cs",
+      "sha256": "210437689d089804470a5f5b769d5bb876093bebc3792ae19cce8b481ace1613"
+    },
+    {
+      "path": "Src/Linq/JProperty.cs",
+      "sha256": "692cecaec39e0c160b26290179b42388a2d015419bdffd5808417a9ff563d070"
+    },
+    {
+      "path": "Src/Linq/JPropertyDescriptor.cs",
+      "sha256": "96a3875e95edbeab13b22e7ef8742b450fe5c8f484b31377c620c5e5b4528463"
+    },
+    {
+      "path": "Src/Linq/JPropertyKeyedCollection.cs",
+      "sha256": "0cd39dff3dfb7484228127c9967e39dcf2855a13a78ddbab185f883181eb21f6"
+    },
+    {
+      "path": "Src/Linq/JRaw.Async.cs",
+      "sha256": "67fa639265e4dd979928acfd614de1337266537c2a3628ea030d5c66586eaf0a"
+    },
+    {
+      "path": "Src/Linq/JRaw.cs",
+      "sha256": "f9c0dafa27e2e80bf9088bff783e8826212a0c5a077b3d640461eb93087dc37f"
+    },
+    {
+      "path": "Src/Linq/JsonCloneSettings.cs",
+      "sha256": "d38e2f40cc6727f1f9e6aa793e685ee43135a41a0b419088134708d844e3318a"
+    },
+    {
+      "path": "Src/Linq/JsonLoadSettings.cs",
+      "sha256": "c974bfa61d5d41771d474792858b4b5b8876204f62e59139ea0158104ff6b9aa"
+    },
+    {
+      "path": "Src/Linq/JsonMergeSettings.cs",
+      "sha256": "e2dc4180c7be40dbb780efad83403d486f7727bf879d6073b7b66772d8252c5a"
+    },
+    {
+      "path": "Src/Linq/JsonSelectSettings.cs",
+      "sha256": "d8042ad3a940c8a163586d6cde6c05a0775796959c14c353e3db82fafea8acd5"
+    },
+    {
+      "path": "Src/Linq/JToken.Async.cs",
+      "sha256": "0ba39e227465e2574815a7ecb1229eb565f3ed23afca229009391e3336f861f0"
+    },
+    {
+      "path": "Src/Linq/JToken.cs",
+      "sha256": "12d77c1631b42e51bf5bfcf25e3016a5bc0255ef93fd0fc3019e7a5f20673b09"
+    },
+    {
+      "path": "Src/Linq/JTokenEqualityComparer.cs",
+      "sha256": "4a4ebd33271d1bf997d3931994f2172858fd3b7a82fcc89f68e364109ec0a3af"
+    },
+    {
+      "path": "Src/Linq/JTokenReader.cs",
+      "sha256": "56d04fff984450bc678fc1ff62f11704a6ccb03b2b20dc8aeda7e83848d577a7"
+    },
+    {
+      "path": "Src/Linq/JTokenType.cs",
+      "sha256": "2668762da4042a1dc1c9ea5a0c7b2a86ca08684c3922bed91f3720ef847629b6"
+    },
+    {
+      "path": "Src/Linq/JTokenWriter.Async.cs",
+      "sha256": "50842a97c4d14ece71ee6c4c53da7468b272208a6d49f45abb311dc1a7583961"
+    },
+    {
+      "path": "Src/Linq/JTokenWriter.cs",
+      "sha256": "1a4e2f709cbb1cc812278348186f6703d766c16f654847f8c6c103edae647a7c"
+    },
+    {
+      "path": "Src/Linq/JValue.Async.cs",
+      "sha256": "bd148dde5caea76da583cf78a6d4e9a0cf70297605a811b5df107e783779272c"
+    },
+    {
+      "path": "Src/Linq/JValue.cs",
+      "sha256": "244beed5c62a10c743096107804216a42aeb247446dd8e8d027f6126e2dfc3ea"
+    },
+    {
+      "path": "Src/Linq/LineInfoHandling.cs",
+      "sha256": "b7cd625bc7c5f0e3782db7770ecbe6aabf7329a265a190c5fb3ac43fa1f0bb85"
+    },
+    {
+      "path": "Src/Linq/MergeArrayHandling.cs",
+      "sha256": "8cc9140981a862ead4dd751a078dde887caabc6a2c043c55930e26335bd2001a"
+    },
+    {
+      "path": "Src/Linq/MergeNullValueHandling.cs",
+      "sha256": "3e98047b0ccaa6b2038befdf63766566d634b4d1ead39253c1fa85fcbcb462d0"
+    },
+    {
+      "path": "Src/Properties/AssemblyInfo.cs",
+      "sha256": "2532e9b3411f60112426a0a508fb32b5ae40c0b224e593a311c2b46e64ed9f54"
+    },
+    {
+      "path": "Src/Schema/Extensions.cs",
+      "sha256": "e4fc96dbd4a04f42c6c31666333adad02ca5af6160260109c7819e186c9d2e85"
+    },
+    {
+      "path": "Src/Schema/JsonSchema.cs",
+      "sha256": "2a67c72181f941a04e617644868ce9ca55cd813d183b69f79248766ef5ae35ed"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaBuilder.cs",
+      "sha256": "28ae0d2593eecd24720ad86346f1a8c25ff5a88f13630525280b033b428ccc49"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaConstants.cs",
+      "sha256": "9df823dc8ed3b7d84d0fb0610aff7b551d99fc048a4a6b5548c43cc4854cab22"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaException.cs",
+      "sha256": "4ef983d3dc5dc3732dcebc81cccc4dcba0cb92a65047deaf6c71bcc98d334a0a"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaGenerator.cs",
+      "sha256": "debf4bc915fc7c12e71c681c3dd625b1d9879e952cc1ca4a69a11496773c4a56"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaModel.cs",
+      "sha256": "ae0d978fb05669dd9fd97706aa2a30128e8d235550d8bcbed11d9331a7d30672"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaModelBuilder.cs",
+      "sha256": "f800d48e4bc88ed360c48b4cb91687b401b1636c1736e04205104a92cac34267"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaNode.cs",
+      "sha256": "c27f7b76beabe4c399106e7a48ef762d8e1ad0516f4b2f7e51dbadca30ad0092"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaNodeCollection.cs",
+      "sha256": "3419cc42080bfb63699a682a26b97d0f28adbe8de227107d770430f99931bd69"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaResolver.cs",
+      "sha256": "9927e0eb00427fbfc870d3a983005ff559826ddcf8c1c8c27d42d86555105389"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaType.cs",
+      "sha256": "c8951eea3d4c0d19aa2430fbc62ca86f0ea25b7675eccbb083278d3bdbbd6f72"
+    },
+    {
+      "path": "Src/Schema/JsonSchemaWriter.cs",
+      "sha256": "3a004516dacee7b453c1b4a4fa2e7b151a5c86544289f514a59a13764b62c5ae"
+    },
+    {
+      "path": "Src/Schema/UndefinedSchemaIdHandling.cs",
+      "sha256": "749ad0636afeec4919433c6a8832dcc97ab8bf091935f3cfd50a526452e98b8b"
+    },
+    {
+      "path": "Src/Schema/ValidationEventArgs.cs",
+      "sha256": "ad777741d2db7d1b5c1e02e162990756de362873c7a51c046dbdeff1490296af"
+    },
+    {
+      "path": "Src/Schema/ValidationEventHandler.cs",
+      "sha256": "961ce9ef917975e42f889b65b8cd980b5e700d69ba428f7d4ec9660b87f01327"
+    },
+    {
+      "path": "Src/Serialization/CachedAttributeGetter.cs",
+      "sha256": "3b25f0d638421ed212a0d2af9858f77c11014a56dd2dcd6d63c6510f4e4baa56"
+    },
+    {
+      "path": "Src/Serialization/CamelCaseNamingStrategy.cs",
+      "sha256": "8b0c33c76c1b4ce5003e92c9426e77372e63dc092fc0785c07f4318021c8afc8"
+    },
+    {
+      "path": "Src/Serialization/CamelCasePropertyNamesContractResolver.cs",
+      "sha256": "8eaa8d5335792ae22c931c38470a74e31c77a7481ca10d4b08a27f1ed6a25f60"
+    },
+    {
+      "path": "Src/Serialization/DefaultContractResolver.cs",
+      "sha256": "1ea717b2e04445a62283a6db81fa5870129ea5b0134f66125929673ccb23de12"
+    },
+    {
+      "path": "Src/Serialization/DefaultNamingStrategy.cs",
+      "sha256": "a13fc547b4ccd9291abf11d8f2ea350137696a591ad767f8326891a4ce54a472"
+    },
+    {
+      "path": "Src/Serialization/DefaultReferenceResolver.cs",
+      "sha256": "1b6bf976b040cd25fc7faab3a386d11ea83f3a04258407777783fc3f26f37ada"
+    },
+    {
+      "path": "Src/Serialization/DefaultSerializationBinder.cs",
+      "sha256": "017e5d3308bdeb5f04f4795d7297367ac299a1559558f0fa067aa203765f8559"
+    },
+    {
+      "path": "Src/Serialization/DiagnosticsTraceWriter.cs",
+      "sha256": "a4e217b744136718f6d2866cc602b7bcdd09a9eef56c70049ee3c08dd2036fae"
+    },
+    {
+      "path": "Src/Serialization/DynamicValueProvider.cs",
+      "sha256": "5499e4e4324f8ab27ce376f60a011bef890910f93c47858a73d83f305009d491"
+    },
+    {
+      "path": "Src/Serialization/ErrorContext.cs",
+      "sha256": "5dffc891ee8770b8a634deacdd1e99ae94aed7a5aee13ff4c55539a0d508b4d4"
+    },
+    {
+      "path": "Src/Serialization/ErrorEventArgs.cs",
+      "sha256": "f34eb8388d8111f6cbf8aed63ddd8ce50181d48c7157e0280dee94c04363287c"
+    },
+    {
+      "path": "Src/Serialization/ExpressionValueProvider.cs",
+      "sha256": "785762cdba887d43d720b7fe5b60535f4993ca4acc98004e2d791975a8a45546"
+    },
+    {
+      "path": "Src/Serialization/FormatterConverter.cs",
+      "sha256": "30b73f2ddd4ba6c61a8262de06fa37325eda2df7f76469a40b8937e75c01efef"
+    },
+    {
+      "path": "Src/Serialization/IAttributeProvider.cs",
+      "sha256": "baf19f0a6e7c47d3094b631f43f13828f07ae6a0d8b22ef35b34d11ed4766556"
+    },
+    {
+      "path": "Src/Serialization/IContractResolver.cs",
+      "sha256": "774f8bd66297b3232fb4227891c88829d88939755a69cb79d4e913b4c7f3f98d"
+    },
+    {
+      "path": "Src/Serialization/IReferenceResolver.cs",
+      "sha256": "625b73ef3bd46572c7542d0a58b189be443c3d07d87e6f93e7019931f26d083f"
+    },
+    {
+      "path": "Src/Serialization/ISerializationBinder.cs",
+      "sha256": "a829fe722ff7092988eb93596d8c2acb2698e2a2b2549bb51ed5943b8b9498f5"
+    },
+    {
+      "path": "Src/Serialization/ITraceWriter.cs",
+      "sha256": "73d9c1dc4d8c5cefde8e4b6e838b7a4c8c97ab58d040891c0d5b6c454c5f3c11"
+    },
+    {
+      "path": "Src/Serialization/IValueProvider.cs",
+      "sha256": "deaf514aedb4d71429badc128a6e650edb5bcfee1337284738ae54ef25e3fbb9"
+    },
+    {
+      "path": "Src/Serialization/JsonArrayContract.cs",
+      "sha256": "b463097bce4eeaa8ef4b582938b801c23ca54d5ce6eebf9a5e8f8b0a191af9bc"
+    },
+    {
+      "path": "Src/Serialization/JsonContainerContract.cs",
+      "sha256": "c4bb46f6b3f726bbd8d86de3e83e5fbc4d8a9c2e8cef750603cd8fe6677773fb"
+    },
+    {
+      "path": "Src/Serialization/JsonContract.cs",
+      "sha256": "2edff6d9b727470b060f8090e69d6c2a29710bf73bf19e6a53d40ddf97e944fa"
+    },
+    {
+      "path": "Src/Serialization/JsonDictionaryContract.cs",
+      "sha256": "ecac79b808389bc061fc2f74d839d1b495c5f5e020084089d109b95e346b2e8c"
+    },
+    {
+      "path": "Src/Serialization/JsonDynamicContract.cs",
+      "sha256": "115b8a48c32d03088c7537d2f18f4e0debe1b909946645082ae741a22747d3f8"
+    },
+    {
+      "path": "Src/Serialization/JsonFormatterConverter.cs",
+      "sha256": "b7374f9ea5b51ee1d0219f69d96deedac8bb922933543f425ad5a69587ba199a"
+    },
+    {
+      "path": "Src/Serialization/JsonISerializableContract.cs",
+      "sha256": "7e6f9124db2e21d7e228eb1d0139b0b8e02e8ca764cdfb19bb3c1fc8119ac337"
+    },
+    {
+      "path": "Src/Serialization/JsonLinqContract.cs",
+      "sha256": "71f79c841ddaaa165e61ad870f4ff5cb3007e10ee00df6ea48113d0cc59db7bf"
+    },
+    {
+      "path": "Src/Serialization/JsonObjectContract.cs",
+      "sha256": "9e753a1556e7aaaadb6f3a4a4208c81a3afdb0060d8395d4072f450c066b41ba"
+    },
+    {
+      "path": "Src/Serialization/JsonPrimitiveContract.cs",
+      "sha256": "a31d9f0792617f4a47dc0afe07509386c4377dc8d709c7ad8886180d4644d1cd"
+    },
+    {
+      "path": "Src/Serialization/JsonProperty.cs",
+      "sha256": "56a711abd40312feb1398f57cf0c236e19df5f1e8b3b2465a981ff1b289a545a"
+    },
+    {
+      "path": "Src/Serialization/JsonPropertyCollection.cs",
+      "sha256": "2f65abe866e6c727f90542a520565921f538a9501884a497af6729313345525f"
+    },
+    {
+      "path": "Src/Serialization/JsonSerializerInternalBase.cs",
+      "sha256": "982215aee25286cbc32fb2184f1e4475ba1e2035d2284ceb63ba99f8fcb7804f"
+    },
+    {
+      "path": "Src/Serialization/JsonSerializerInternalReader.cs",
+      "sha256": "52f3815551fa6e6d408ea7dbf6748f07efe35caea15eb53ee27ee1bb406d62c8"
+    },
+    {
+      "path": "Src/Serialization/JsonSerializerInternalWriter.cs",
+      "sha256": "d058a1541e6cf58b6e1fa23e45f00a77f241f2e84dcdf6cef8acc628922e64c4"
+    },
+    {
+      "path": "Src/Serialization/JsonSerializerProxy.cs",
+      "sha256": "424c7f2cc58d89f00e2c18ab5388cf1da70e968f87a8ee0d79485eb82e90df7c"
+    },
+    {
+      "path": "Src/Serialization/JsonStringContract.cs",
+      "sha256": "0670bb41b9bc386bae290cde7cd015a311e5fd39c7ed0ccfbbc156ba9469b085"
+    },
+    {
+      "path": "Src/Serialization/JsonTypeReflector.cs",
+      "sha256": "11eeb891004dd85ef9eb9a9fd585f5f69b0ef5f6b13692eefa8289bfa46c48e2"
+    },
+    {
+      "path": "Src/Serialization/KebabCaseNamingStrategy.cs",
+      "sha256": "5844bba1622d1cf986f6052ac4f57fce39aa64704b01a8825a707461c527e67e"
+    },
+    {
+      "path": "Src/Serialization/MemoryTraceWriter.cs",
+      "sha256": "2d39c7e8406a1c83fba029154f4332a98e26abd48dd05548779877abaf68a304"
+    },
+    {
+      "path": "Src/Serialization/NamingStrategy.cs",
+      "sha256": "bfe6d7ebbed9d30d8504a76aee4fdb9ee59579753e7230885a72fcd7521c3bde"
+    },
+    {
+      "path": "Src/Serialization/ObjectConstructor.cs",
+      "sha256": "f464785cf1e3530a3ed1d03c42b43a54da2fcc592eb138a4e9bfcbcc5e98d7dc"
+    },
+    {
+      "path": "Src/Serialization/OnErrorAttribute.cs",
+      "sha256": "2ef0a7416b04ccb6c0da1cac53d2ade977ac506d9e9c7fcb50b4e8846b3b44b3"
+    },
+    {
+      "path": "Src/Serialization/ReflectionAttributeProvider.cs",
+      "sha256": "595dbe8a4c8f955f6855790bed66d6d738466a58c9729f7674558786a36f1b35"
+    },
+    {
+      "path": "Src/Serialization/ReflectionValueProvider.cs",
+      "sha256": "36853baf6940373b2321727b0c49d974f8da3225ca46bfeee53c05a6b52f5cd6"
+    },
+    {
+      "path": "Src/Serialization/SerializationBinderAdapter.cs",
+      "sha256": "e9f8724fef22ea125cc1d4b6f30705a3a9f6ff1eddba17a96f784e898c203776"
+    },
+    {
+      "path": "Src/Serialization/SnakeCaseNamingStrategy.cs",
+      "sha256": "775629a897dac366bbc77a88fedda354cc29c7d5a0ccde7cb357dfe58470dc24"
+    },
+    {
+      "path": "Src/Serialization/TraceJsonReader.cs",
+      "sha256": "9217324cd17c89b67d861c2ac2cc113d97fb2caddee7a1ade8a3f1760969a317"
+    },
+    {
+      "path": "Src/Serialization/TraceJsonWriter.cs",
+      "sha256": "5eaa979bec9ab78fdb0a40c2d0861f1cd9015061ee49be64f00713a0aada0e4f"
+    },
+    {
+      "path": "Src/Utilities/AsyncUtils.cs",
+      "sha256": "36184c51c9cf1498223f2ba455e9644a1746cb9290981f3d4c8817fd90716ef8"
+    },
+    {
+      "path": "Src/Utilities/Base64Encoder.cs",
+      "sha256": "80800f79da2d6434665ebb120e4b3e55b8f76719156e3a66b8069ebd1ca7e740"
+    },
+    {
+      "path": "Src/Utilities/BidirectionalDictionary.cs",
+      "sha256": "018cda091d0513bd1cb23f18e79d670e1d1ec4d780ff4fbb26dc6fcae5bc5365"
+    },
+    {
+      "path": "Src/Utilities/BoxedPrimitives.cs",
+      "sha256": "74bbc00e15e5a1084900ad1eaf5e97b4be0aa5a5e1af31e737420cff89c38fec"
+    },
+    {
+      "path": "Src/Utilities/CollectionUtils.cs",
+      "sha256": "5e13c69fc290c707a2b93d90e1c930b8ef641b0e56894552a76912457eaa019a"
+    },
+    {
+      "path": "Src/Utilities/CollectionWrapper.cs",
+      "sha256": "0174be1cd25f6771a7d1f9797dbdd1212d7748192189bfb61f9096ca3e87efcb"
+    },
+    {
+      "path": "Src/Utilities/ConvertUtils.cs",
+      "sha256": "a9acb9d9e0d0aca3573836742932fa141d4fd1bfbd0c9537c017d85e23c4c977"
+    },
+    {
+      "path": "Src/Utilities/DateTimeParser.cs",
+      "sha256": "d0766c6b725191a3b0f7a5fac167d519d34062b583d126bd3fc7c3c3a3ab1d7e"
+    },
+    {
+      "path": "Src/Utilities/DateTimeUtils.cs",
+      "sha256": "dcef48dfe5adced7346e00f9e6431494a9fc1c0e4e8b0253a07cae764d5ccf71"
+    },
+    {
+      "path": "Src/Utilities/DictionaryWrapper.cs",
+      "sha256": "d639cbcb188677b62aa93af67e490365e85322d7ca01d9ba6670f3b021f5dc53"
+    },
+    {
+      "path": "Src/Utilities/DynamicallyAccessedMembersAttribute.cs",
+      "sha256": "545c0c1d304e0ed38be61218ed6c8a81546158dd759e4fefa358cf6c7cad0eb1"
+    },
+    {
+      "path": "Src/Utilities/DynamicallyAccessedMemberTypes.cs",
+      "sha256": "0f2552865cdd73d670dd708768778c54e66068d57691ce81c16156a9fbd4d4ee"
+    },
+    {
+      "path": "Src/Utilities/DynamicProxy.cs",
+      "sha256": "b334ec6be79a4c6108437b149dace0944b14a28390de5b05fea696db7b039bb0"
+    },
+    {
+      "path": "Src/Utilities/DynamicProxyMetaObject.cs",
+      "sha256": "d3ab851f5ca7034f1508505da6f2c77afa3c364f0ad63e412b04170f98bc4849"
+    },
+    {
+      "path": "Src/Utilities/DynamicReflectionDelegateFactory.cs",
+      "sha256": "924ee855a15328c8618d4cb070acdb15796b804987b0677148be49c550c26ca1"
+    },
+    {
+      "path": "Src/Utilities/DynamicUtils.cs",
+      "sha256": "088e277223053ce9c5111f5f8a12310fefb505eb95c1e06333ff6b16dd744510"
+    },
+    {
+      "path": "Src/Utilities/EnumInfo.cs",
+      "sha256": "20b7f14126d7c55a45d5df8f5291878842d14617a61adcac5663d761f6c9b598"
+    },
+    {
+      "path": "Src/Utilities/EnumUtils.cs",
+      "sha256": "7b2e047ee9b3f91696809b72336be81e8b8fc569bc1d083e3f379d5acece0d65"
+    },
+    {
+      "path": "Src/Utilities/ExpressionReflectionDelegateFactory.cs",
+      "sha256": "0c7a6ca3ab6de29f0fc1f49bb8f5cc1a02d7c6a71c0c6868648f93d17e3e7ab3"
+    },
+    {
+      "path": "Src/Utilities/FeatureGuardAttribute.cs",
+      "sha256": "f6c2d98069916a43c7b17406cc13557e77826dc0ffe192c5a8f31c3a7b09b489"
+    },
+    {
+      "path": "Src/Utilities/FeatureSwitchDefinitionAttribute.cs",
+      "sha256": "c3e384c9337da0c3693a520c91148e1d496f4e7ad32e075b77d6b5caca6367d5"
+    },
+    {
+      "path": "Src/Utilities/FSharpUtils.cs",
+      "sha256": "d6c5de5607fe2689d68c56d534c848f5b32832266b6f2a9339a7c98ee99a435d"
+    },
+    {
+      "path": "Src/Utilities/ILGeneratorExtensions.cs",
+      "sha256": "367daeb0c41986cb9ef6d45e8baedad73f71649d0360322dbeee8630337ad98e"
+    },
+    {
+      "path": "Src/Utilities/ImmutableCollectionsUtils.cs",
+      "sha256": "136d598f212a351b4a68e43f2ad99d91f0deddcfeb85020ab58e0ebdf9d25b78"
+    },
+    {
+      "path": "Src/Utilities/JavaScriptUtils.cs",
+      "sha256": "9cef7cb48b48d6ff5037a9036fef177211483edbccd988580daccf34da2de071"
+    },
+    {
+      "path": "Src/Utilities/JsonTokenUtils.cs",
+      "sha256": "3d73a6ffb401ad3fd8cfdb22ba71273fab1d2a000a92b834c9d0cf42e4a9c868"
+    },
+    {
+      "path": "Src/Utilities/LateBoundReflectionDelegateFactory.cs",
+      "sha256": "34a24a41b2979b325023e9bc12fea8bd3905d7ef2bb778eb860c2da238452b14"
+    },
+    {
+      "path": "Src/Utilities/LinqBridge.cs",
+      "sha256": "9d5f18956ef43369de8a8b61db1278a676b476d6b7471bade692bc170f4a15dc"
+    },
+    {
+      "path": "Src/Utilities/MathUtils.cs",
+      "sha256": "dbc642f556ff499a8fce9cde73c682ee8e74c035bf13a07fb18ff5084d498084"
+    },
+    {
+      "path": "Src/Utilities/MethodBinder.cs",
+      "sha256": "4ec4a27e70cf89f8cc3038ca8b3e8d6ebe8ff521a6e7fc5f93feee77bde7c060"
+    },
+    {
+      "path": "Src/Utilities/MethodCall.cs",
+      "sha256": "9046de4304fc4d402ed2cf22d033f39a23f247270b3188e60d9c2f8fd25fb52c"
+    },
+    {
+      "path": "Src/Utilities/MiscellaneousUtils.cs",
+      "sha256": "2c188203aac70622e8e92645ced09d73b9acfc06c2ece6c85456f70c359f883a"
+    },
+    {
+      "path": "Src/Utilities/NullableAttributes.cs",
+      "sha256": "f918c45bfd5854f61d660abaad835022e742d63d29d137b52932dbd617f0003d"
+    },
+    {
+      "path": "Src/Utilities/ReflectionDelegateFactory.cs",
+      "sha256": "880befa986dfe69370704f7613c986a3dcaaf4af717df324c87cc5ffa9018ffd"
+    },
+    {
+      "path": "Src/Utilities/ReflectionObject.cs",
+      "sha256": "4768a1d1a4a59249f7c2a0b49b52331ca2e91cdf307de59a8ac3950bc5b1063c"
+    },
+    {
+      "path": "Src/Utilities/ReflectionUtils.cs",
+      "sha256": "6eec04403a41210d1573b99332e43875b6cbd9da4050c36a151737a98ac5d31b"
+    },
+    {
+      "path": "Src/Utilities/RequiresDynamicCodeAttribute.cs",
+      "sha256": "68431d7160b1952d48f84283671b2a30c49855f3f6593db41b31ff179024ced6"
+    },
+    {
+      "path": "Src/Utilities/RequiresUnreferencedCodeAttribute.cs",
+      "sha256": "a7be17b685ed607384c34c2b3bf7338b83e16bce2be6f5b47803e3cd202b72f1"
+    },
+    {
+      "path": "Src/Utilities/StringBuffer.cs",
+      "sha256": "43a2f9b63c3c1ef5cfbd2fe1f565510d4b8303c1637fad617f6b67772d94ceee"
+    },
+    {
+      "path": "Src/Utilities/StringReference.cs",
+      "sha256": "ddf8d6b9adcb5308387108f3f7a765e851aac9469adcd3578c9be6f41950de5e"
+    },
+    {
+      "path": "Src/Utilities/StringUtils.cs",
+      "sha256": "9e1a09df323beb9565dc0bf06c1f45dfddd9c8f2037ab5937020c2b817909753"
+    },
+    {
+      "path": "Src/Utilities/StructMultiKey.cs",
+      "sha256": "abda7bfb0aed30c43b12656b95f133332f382eac6ff5fff849907697816f926f"
+    },
+    {
+      "path": "Src/Utilities/ThreadSafeStore.cs",
+      "sha256": "44395ba8c4b29a9f09f6a6bb2abad4c83b6b79453db9104be5c626edb284386a"
+    },
+    {
+      "path": "Src/Utilities/TypeExtensions.cs",
+      "sha256": "60b9b07b11ae678f77e456821c9bc97b9786c5b859143ad36c148935b1f8780a"
+    },
+    {
+      "path": "Src/Utilities/UnconditionalSuppressMessageAttribute.cs",
+      "sha256": "abfad70c5aacc5172d92fa182bde14e44ce04ae8c2ac0051344a047f912a3de9"
+    },
+    {
+      "path": "Src/Utilities/ValidationUtils.cs",
+      "sha256": "982b7aa07be88fd906f55c1e9bf60ec5d9ac010fd3a01d9a3344dabc943a4c72"
+    },
+    {
+      "path": "Src/Linq/JsonPath/ArrayIndexFilter.cs",
+      "sha256": "57b4591c19355a6db302c152a9682b4886b4866314ef6ea7221d05ab235203c9"
+    },
+    {
+      "path": "Src/Linq/JsonPath/ArrayMultipleIndexFilter.cs",
+      "sha256": "da00f021dd320df9dc4ed81b44b047713a59f96e097e107529a1ed18d52e2f2b"
+    },
+    {
+      "path": "Src/Linq/JsonPath/ArraySliceFilter.cs",
+      "sha256": "d6d06914b371d4571873d7396bced61c73b112f1824287a5166c1747c5b9c653"
+    },
+    {
+      "path": "Src/Linq/JsonPath/FieldFilter.cs",
+      "sha256": "3f1239f8026ca06b82c44c518aef297d012e53f5136e5e4318b4f6cf478688a4"
+    },
+    {
+      "path": "Src/Linq/JsonPath/FieldMultipleFilter.cs",
+      "sha256": "e92cc3ce01307b78c2edc76293602dc4eb5e9551b5a48910b748704c8adf06b3"
+    },
+    {
+      "path": "Src/Linq/JsonPath/JPath.cs",
+      "sha256": "5af620e95b2e8d13f91474f73e87a6a91bb7fa53d52a228ca30d8529c8028498"
+    },
+    {
+      "path": "Src/Linq/JsonPath/PathFilter.cs",
+      "sha256": "4fd73a02d00914ea9fec08f2663b7a00a0df5d1940e2bf07a172896ac00fc045"
+    },
+    {
+      "path": "Src/Linq/JsonPath/QueryExpression.cs",
+      "sha256": "0ac513c0af00976d92b75ebfbc9800e690985ad3092cd06a233b2a206cd748d4"
+    },
+    {
+      "path": "Src/Linq/JsonPath/QueryFilter.cs",
+      "sha256": "0d906620592d748defaf139dbf801f889974eb2ef8c2501461c234a6ac5f83ed"
+    },
+    {
+      "path": "Src/Linq/JsonPath/QueryScanFilter.cs",
+      "sha256": "debf37b53a727cf5e9e08c9235fd8c20e77313f6c2c5266299f9dcde168e8fa1"
+    },
+    {
+      "path": "Src/Linq/JsonPath/RootFilter.cs",
+      "sha256": "bb349b2a03173ef97840c8eb63727ae3d2f771a542f5bf7a16b14b921384d169"
+    },
+    {
+      "path": "Src/Linq/JsonPath/ScanFilter.cs",
+      "sha256": "baa74a3774669405c4bf2595d99442d13329a1798f91a26f6786d8c1a9dc88cf"
+    },
+    {
+      "path": "Src/Linq/JsonPath/ScanMultipleFilter.cs",
+      "sha256": "732f2cbceba00551ef697ae7c1b0e40054215a2d5e091d100422032c506189c8"
+    }
+  ]
+}

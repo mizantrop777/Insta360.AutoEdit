@@ -1,0 +1,119 @@
+// Wire schema restored from original2.34.7 DEX FileDescriptorProto; legacy fields retained.
+syntax = "proto3";
+package com.arashivision.algorithm.hybridEdit.proto;
+option csharp_namespace = "Insta360.AutoEdit.MobileCompat.HybridProtobuf";
+
+import "common_algo_data.proto";
+
+message StateView {
+  string id = 1;
+  int32 targetId = 2;
+  repeated double timeRatioScope = 3;
+  double yaw = 4;
+  double pitch = 5;
+  double roll = 6;
+  double fov = 7;
+  double distance = 8;
+}
+
+message TransitionView {
+  repeated double bezierCubic = 1;
+  string fromState = 2;
+  string toState = 3;
+}
+
+message TimescaleView {
+  double startTimeRatio = 1;
+  double endTimeRatio = 2;
+  double factor = 3;
+}
+
+message MotionView {
+  string transName = 1;
+  double startTimeMs = 2;
+  double endTimeMs = 3;
+  repeated .com.arashivision.algorithm.hybridEdit.proto.StateView cameraStatesTemplate = 4;
+  repeated .com.arashivision.algorithm.hybridEdit.proto.TransitionView cameraTransitions = 5;
+  repeated .com.arashivision.algorithm.hybridEdit.proto.TimescaleView timescaleConfigs = 6;
+}
+
+message MotionViewByAspect {
+  map<int32, .com.arashivision.algorithm.hybridEdit.proto.MotionView> aspects = 1;
+}
+
+message CorrectedMotion {
+  map<string, .com.arashivision.algorithm.hybridEdit.proto.MotionViewByAspect> packages = 1;
+}
+
+message VideoAdjustInfo {
+  int32 segmentIndex = 1;
+  .com.arashivision.algorithm.common.proto.CommonClipInfo commonClipInfo = 2;
+  .com.arashivision.algorithm.hybridEdit.proto.SceneSection fromSceneSection = 4;
+  int32 moveType = 5;
+  .com.arashivision.algorithm.hybridEdit.proto.ExtraInfo extraInfo = 6;
+  bool useApeiOneShot = 7;
+  string oneShotPbPath = 8;
+  .com.arashivision.algorithm.hybridEdit.proto.CorrectedMotion correctedMotion = 9;
+}
+
+message ExtraInfo {
+  string businessId = 1;
+}
+
+message HybridEditBackendMusicResult {
+  int32 loopTime = 1;
+  double musicRepeatStartInMs = 2;
+  double musicRepeatEndInMs = 3;
+  double finalMusicStartTimeInMs = 4;
+  double finalMusicEndTimeInMs = 5;
+  string musicID = 6;
+  string musicPath = 7;
+  repeated .com.arashivision.algorithm.hybridEdit.proto.VideoAdjustInfo videoAdjustInfo = 8;
+  int32 cutPointNum = 9;
+  string selectedMode = 10;
+  bool isUseDefaultResult = 11;
+  double maxTemplateDuration = 12;
+  int32 expandClipNum = 13;
+}
+
+message HybridEditBackendSceneResult {
+  string videoGroupScene = 1;
+  float currMaxOutputDurationMs = 2;
+  float dedupStrength = 3;
+  float currMaxOutputDurationAllowDuplicateMs = 4;
+  float currOutputDurationMs = 5;
+  string analysisVideoScene = 6;
+  string maxRatioVideoGroupScene = 7;
+  int32 currSectionSize = 8;
+}
+
+message AppInputInfo {
+  int32 fileManTrimStart = 1;
+  int32 fileManTrimEnd = 2;
+  string inputVideoName = 4;
+}
+
+message SceneSection {
+  string hashId = 1;
+  string animationJsonName = 2;
+  int32 panoSectionId = 3;
+  .com.arashivision.algorithm.common.proto.CommonClipInfo clipInfo = 4;
+  .com.arashivision.algorithm.common.proto.AnalyzeMediaContextInfo mediaContext = 5;
+  .com.arashivision.algorithm.hybridEdit.proto.AppInputInfo inputInfo = 6;
+}
+
+message HybridEditBackendResultPb {
+  .com.arashivision.algorithm.common.proto.AlgorithmContext algorithmContext = 1;
+  .com.arashivision.algorithm.hybridEdit.proto.HybridEditBackendSceneResult sceneResult = 2;
+  .com.arashivision.algorithm.hybridEdit.proto.HybridEditBackendMusicResult musicResult = 3;
+}
+
+enum ViewAspect {
+  VIEW_ASPECT_UNKNOWN = 0;
+  VIEW_ASPECT_16_9 = 1;
+  VIEW_ASPECT_4_3 = 2;
+  VIEW_ASPECT_2_35_1 = 4;
+  VIEW_ASPECT_9_16 = 8;
+  VIEW_ASPECT_1_1 = 16;
+  VIEW_ASPECT_3_4 = 32;
+}

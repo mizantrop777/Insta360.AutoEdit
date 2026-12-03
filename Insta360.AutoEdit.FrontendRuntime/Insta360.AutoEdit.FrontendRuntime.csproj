@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Insta360.AutoEdit.Core\Insta360.AutoEdit.Core.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.MobileCompat\Insta360.AutoEdit.MobileCompat.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.ModelRuntime\Insta360.AutoEdit.ModelRuntime.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.Stitching\Insta360.AutoEdit.Stitching.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/auto_pano_json/*.json" LogicalName="Insta360.AutoEdit.AutoPanoTemplates.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets/auto_frame/wavebeat_5292e734.FP16.ins" Link="assets/auto_frame/wavebeat_5292e734.FP16.ins" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets/auto_frame/Rocker Trap.mp3" Link="assets/auto_frame/Rocker Trap.mp3" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+<ItemGroup>
+<EmbeddedResource Include="Assets/music-tables/music-hann-2048-native.json" LogicalName="Insta360.AutoEdit.MusicTables.music-hann-2048-native.json" />
+<EmbeddedResource Include="Assets/music-tables/music-mel-filter-22050-native.json" LogicalName="Insta360.AutoEdit.MusicTables.music-mel-filter-22050-native.json" />
+</ItemGroup>
+<ItemGroup>
+  <ProjectReference Include="../Insta360.AutoEdit.JsonAot/Insta360.AutoEdit.JsonAot.csproj" />
+</ItemGroup><ItemGroup><InternalsVisibleTo Include="Insta360.AutoEdit.Tests" /><InternalsVisibleTo Include="Insta360.AutoEdit.ModelInspector" /></ItemGroup><ItemGroup><InternalsVisibleTo Include="Insta360.AutoEdit.AotSmoke" /></ItemGroup></Project>

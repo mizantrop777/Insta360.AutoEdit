@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup Condition="'$(Insta360NativeAotComponent)' == 'true'">
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <SuppressTrimAnalysisWarnings>false</SuppressTrimAnalysisWarnings>
+    <IlcTreatWarningsAsErrors>true</IlcTreatWarningsAsErrors>
+  </PropertyGroup>
+  <Target Name="RequireNativeAotPublication" BeforeTargets="PrepareForPublish" Condition="'$(Insta360NativeAotComponent)' == 'true'">
+    <Error Condition="'$(PublishAot)' != 'true'" Text="Own executable components must publish with Native AOT. Managed builds remain available for development and tests." />
+  </Target>
+</Project>

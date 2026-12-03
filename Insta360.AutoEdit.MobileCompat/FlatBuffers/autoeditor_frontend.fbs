@@ -1,0 +1,49 @@
+namespace Insta360.AutoEdit.MobileCompat.FlatBuffers;
+
+// Recovered from bva::autoeditor_v3::Serialize in the Android ARM64 library.
+// The three format markers are validated against 20221115 by the mobile code.
+struct VideoInfo (force_align: 4) {
+  // Mobile layout is packed to 4-byte alignment: int32@0, float64@4, float32@12.
+  // Represent it as raw bytes because current flatc rejects a down-aligned double.
+  data:[ubyte:16];
+}
+
+table ScoreInfo {
+  frame_ids:[int];
+  scores:[float];
+}
+
+table FeatItem {
+  values:[float];
+}
+
+table FeatInfo {
+  frame_ids:[int];
+  features:[FeatItem];
+}
+
+table FrontendResult {
+  format_marker0:int;
+  format_marker1:int;
+  format_marker2:int;
+  video_info:VideoInfo;
+  motion:ScoreInfo;
+  occlusion:ScoreInfo;
+  relic:ScoreInfo;
+  highlight:ScoreInfo;
+  animal:ScoreInfo;
+  baby:ScoreInfo;
+  emotion:ScoreInfo;
+  doing:ScoreInfo;
+  person:ScoreInfo;
+  vad:ScoreInfo;
+  places:ScoreInfo;
+  pov:ScoreInfo;
+  face:ScoreInfo;
+  dedup_feat:FeatInfo;
+  flag0:bool;
+  flag1:bool;
+  flag2:bool;
+}
+
+root_type FrontendResult;

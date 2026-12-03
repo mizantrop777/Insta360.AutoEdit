@@ -1,0 +1,580 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Insta360.AutoEdit.Desktop.ViewModels"
+        xmlns:templates="clr-namespace:Insta360.AutoEdit.MobileCompat.Templates;assembly=Insta360.AutoEdit.MobileCompat"
+        x:DataType="vm:MainViewModel"
+        xmlns:vlc="clr-namespace:LibVLCSharp.Avalonia;assembly=LibVLCSharp.Avalonia"
+        x:Class="Insta360.AutoEdit.Desktop.MainWindow"
+        Title="Insta Auto Edit"
+        Width="1200"
+        Height="800"
+        MinWidth="1080"
+        MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_OnClosing">
+  <Grid RowDefinitions="64,*,56">
+    <Border Grid.Row="0"
+            BorderBrush="#30383B"
+            BorderThickness="0,0,0,1"
+            Padding="22,0">
+      <Grid ColumnDefinitions="Auto,*,Auto"
+            VerticalAlignment="Center">
+        <StackPanel Spacing="1">
+          <TextBlock Text="INSTA AUTO EDIT"
+                     FontSize="17"
+                     FontWeight="Bold" />
+          <TextBlock Text="Локальный монтаж видео"
+                     FontSize="11"
+                     Foreground="#90999C" />
+        </StackPanel>
+
+        <TextBlock Grid.Column="1"
+                   Text="{Binding WorkspaceTitle}"
+                   HorizontalAlignment="Center"
+                   Foreground="#C1C8CA" />
+
+        <StackPanel Grid.Column="2"
+                    Orientation="Horizontal"
+                    Spacing="8">
+          <Button Classes="secondary"
+                  Content="‹ Альбом"
+                  IsVisible="{Binding IsPreviewWorkspace}"
+                  Click="BackToImport_OnClick" />
+          <Button Classes="secondary" Content="⋯" Width="44"
+                  IsVisible="{Binding IsEditorStage}" IsEnabled="{Binding CanRebuildAutoEdit}"
+                  ToolTip.Tip="Варианты автомонтажа">
+            <Button.Flyout>
+              <MenuFlyout>
+                <MenuItem Header="Собрать новый вариант" Click="RebuildAutoEdit_OnClick" />
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+          <Button Classes="primary"
+                  Content="Экспорт"
+                  IsVisible="{Binding IsEditorStage}"
+                  IsEnabled="{Binding CanRender}"
+                  Click="Render_OnClick" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" IsVisible="{Binding IsImportStage}" RowDefinitions="Auto,*" Margin="24">
+      <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Альбом" FontSize="28" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding VideoFolder}" Foreground="#9DA6A9" TextTrimming="CharacterEllipsis" />
+          <TextBlock Text="Выберите папку, затем нажмите на миниатюру записи" Foreground="#9DA6A9" />
+        </StackPanel>
+        <Button Grid.Column="1" Classes="primary" Content="Выбрать папку с видео"
+                IsEnabled="{Binding !IsBusy}" VerticalAlignment="Center" Click="ChooseFolder_OnClick" />
+      </Grid>
+      <Grid Grid.Row="1">
+      <StackPanel IsVisible="{Binding !HasMedia}" Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="Ваши видео" FontSize="28" HorizontalAlignment="Center" />
+        <TextBlock Text="Выберите папку, чтобы увидеть записи и миниатюры" Foreground="#9DA6A9" />
+      </StackPanel>
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl ItemsSource="{Binding Media}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:MediaItemViewModel">
+              <Button Width="280" Margin="0,0,16,18" Padding="0" Background="#202527"
+                      HorizontalContentAlignment="Stretch" Click="Thumbnail_OnClick">
+                <StackPanel>
+                  <Border Height="280" Background="#111111" ClipToBounds="True">
+                    <Grid>
+                      <TextBlock Text="▶" FontSize="28" Foreground="#647075"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
+                      <Border Background="#B0000000" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                              Margin="8" Padding="6,3" CornerRadius="3">
+                        <TextBlock Text="{Binding DurationLabel}" FontSize="12" />
+                      </Border>
+                    </Grid>
+                  </Border>
+                  <StackPanel Margin="12,10" Spacing="5">
+                    <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Details}" FontSize="11" Foreground="#9DA6A9"
+                               TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding ThumbnailError}" />
+                  </StackPanel>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      </Grid>
+    </Grid>
+
+    <Grid Grid.Row="1"
+          IsVisible="{Binding IsPreviewWorkspace}"
+          RowDefinitions="Auto,*">
+      <Border Grid.Row="0" IsVisible="{Binding IsSourcePreviewContext}" Padding="24,10"
+              Background="#191D20">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="24">
+          <StackPanel Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="Просмотр записи" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding AutoEditDescription}" TextWrapping="Wrap" Foreground="#9DA6A9" />
+          </StackPanel>
+          <Button Grid.Column="1" Content="Auto Edit" Classes="primary"
+                  IsEnabled="{Binding CanAnalyze}" Click="Analyze_OnClick" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+      <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+      <Grid RowDefinitions="*,64,Auto,Auto"
+            Margin="24,16,24,12">
+        <Border x:Name="PreviewSurface"
+                Background="#070909"
+                BorderBrush="#2E3538"
+                BorderThickness="1"
+                CornerRadius="4"
+                PointerPressed="PreviewSurface_OnPointerPressed"
+                PointerMoved="PreviewSurface_OnPointerMoved"
+                PointerReleased="PreviewSurface_OnPointerReleased"
+                PointerCaptureLost="PreviewSurface_OnPointerCaptureLost"
+                PointerWheelChanged="PreviewSurface_OnPointerWheelChanged">
+          <Grid>
+            <Image Source="{Binding PreviewImage}" IsVisible="{Binding IsPreviewPosterVisible}"
+                   Stretch="Uniform" />
+            <vlc:VideoView x:Name="NativeVideoSurface" MediaPlayer="{Binding VideoPlayer}" IsVisible="{Binding IsVideoSurfaceVisible}">
+              <Border Background="Transparent" IsVisible="{Binding IsSource360Video}"
+                      PointerPressed="SourceVideo_OnPointerPressed" PointerMoved="SourceVideo_OnPointerMoved"
+                      PointerReleased="PreviewSurface_OnPointerReleased" PointerCaptureLost="PreviewSurface_OnPointerCaptureLost"
+                      PointerWheelChanged="PreviewSurface_OnPointerWheelChanged" />
+            </vlc:VideoView>
+            <Border Background="#A0101517"
+                    IsVisible="{Binding IsPreviewLoading}"
+                    IsHitTestVisible="False">
+              <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10">
+                <TextBlock Text="{Binding PreviewLoadingText}" HorizontalAlignment="Center" />
+                <ProgressBar IsIndeterminate="True" Maximum="100" Width="180" Height="5" />
+              </StackPanel>
+            </Border>
+            <TextBlock Text="Выберите сцену для предпросмотра"
+                       IsVisible="{Binding !HasPlan}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Foreground="#697477" />
+            <Border HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,12"
+                    Padding="10,6"
+                    CornerRadius="4"
+                    Background="#C51A1E20"
+                    IsVisible="{Binding CanRotateSphere}">
+              <Grid ColumnDefinitions="Auto,Auto"
+                    ColumnSpacing="10">
+                <TextBlock Text="{Binding SphericalViewSummary}"
+                           FontSize="11"
+                           VerticalAlignment="Center"
+                           Foreground="#D4DADC" />
+                <Button Grid.Column="1"
+                        Classes="compact"
+                        Content="Сбросить вид"
+                        Click="ResetSphericalView_OnClick" />
+              </Grid>
+            </Border>
+          </Grid>
+        </Border>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="Auto,*,Auto"
+              ColumnSpacing="14"
+              VerticalAlignment="Center">
+          <Button Classes="secondary"
+                  Content="{Binding PreviewButtonText}"
+                  MinWidth="142"
+                  Click="Preview_OnClick" />
+          <Slider Grid.Column="1"
+                  Minimum="0"
+                  Maximum="{Binding PlanDurationSeconds}"
+                  Value="{Binding PreviewPositionSeconds, Mode=OneWay}"
+                  IsEnabled="{Binding !IsBusy}"
+                  ValueChanged="PreviewSeek_OnValueChanged" />
+          <TextBlock Grid.Column="2"
+                     Text="{Binding PreviewTime}"
+                     MinWidth="96"
+                     VerticalAlignment="Center"
+                     Foreground="#C5CCCE" />
+        </Grid>
+
+        <Grid Grid.Row="2"
+              IsVisible="{Binding IsEditorStage}"
+              Height="174" RowDefinitions="Auto,*">
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto"
+                ColumnSpacing="8">
+            <TextBlock Classes="pageTitle"
+                       Text="Сцены"
+                       VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1"
+                       Text="Переставляйте выбранные фрагменты в порядке ролика"
+                       VerticalAlignment="Center"
+                       Foreground="#859093"
+                       FontSize="11" />
+            <Button Grid.Column="2"
+                    Classes="compact"
+                    Content="Раньше"
+                    IsEnabled="{Binding CanMoveClipEarlier}"
+                    Click="MoveClipEarlier_OnClick" />
+            <Button Grid.Column="3"
+                    Classes="compact"
+                    Content="Позже"
+                    IsEnabled="{Binding CanMoveClipLater}"
+                    Click="MoveClipLater_OnClick" />
+            <Button Grid.Column="4"
+                    Classes="compactDanger"
+                    Content="Удалить"
+                    IsEnabled="{Binding CanEditClip}"
+                    Click="RemoveClip_OnClick" />
+          </Grid>
+
+          <ListBox x:Name="ClipList"
+                   Grid.Row="1"
+                   ItemsSource="{Binding PlanClips}"
+                   SelectedItem="{Binding SelectedClip}"
+                   Background="#00FFFFFF"
+                   BorderThickness="0"
+                   Margin="0,8,0,0"
+                   SelectionChanged="ClipList_OnSelectionChanged">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8" />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:ClipItemViewModel">
+                <Border Width="190"
+                        Height="92"
+                        BorderBrush="#354044"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Padding="10">
+                  <StackPanel Spacing="7">
+                    <TextBlock Text="{Binding Time}"
+                               Foreground="#FFD600"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Details}"
+                               FontSize="11"
+                               Foreground="#A3ADB0"
+                               TextWrapping="Wrap"
+                               MaxHeight="40" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+
+        <Grid Grid.Row="3"
+              IsVisible="{Binding IsResearchFallbackEnabled}"
+              RowDefinitions="Auto,*">
+          <TextBlock Classes="pageTitle"
+                     Text="Стиль монтажа" />
+          <ItemsControl Grid.Row="1"
+                        ItemsSource="{Binding EditingStyles}"
+                        IsEnabled="{Binding CanAnalyze}"
+                        Margin="0,9,0,0">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:EditingStyleViewModel">
+                <Button Width="230"
+                        Height="78"
+                        Classes="styleChoice"
+                        Tag="{Binding}"
+                    Click="EditingStyle_OnClick">
+                  <StackPanel Spacing="4"
+                              HorizontalAlignment="Left">
+                    <TextBlock Text="{Binding Name}"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Description}"
+                               FontSize="11"
+                               Foreground="#98A3A6"
+                               TextWrapping="Wrap" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+      </Grid>
+
+      <Border Grid.Column="1" Width="356" IsVisible="{Binding IsEditorStage}"
+              BorderBrush="#30383B" BorderThickness="1,0,0,0" Padding="16,12">
+        <Grid>
+          <TabControl x:Name="EditorTabs" IsVisible="{Binding HasRenderedMontage}" SelectionChanged="EditorTabs_OnSelectionChanged">
+            <TabItem Header="Шаблоны">
+              <ScrollViewer HorizontalScrollBarVisibility="Disabled" Margin="0,12,0,0">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="pageTitle" Text="Шаблон" />
+                <Button Grid.Column="1" Classes="compact" Content="Обновить" Click="ReloadTemplates_OnClick" />
+              </Grid>
+              <ComboBox ItemsSource="{Binding TemplateCategories}" SelectedItem="{Binding SelectedTemplateCategory}" SelectionChanged="TemplateCategory_OnSelectionChanged">
+                <ComboBox.ItemTemplate><DataTemplate x:DataType="templates:TemplateCategory"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBlock Text="{Binding TemplateStatus}" TextWrapping="Wrap" FontSize="11" Foreground="#AEB7BA" />
+              <ItemsControl ItemsSource="{Binding Templates}">
+                <ItemsControl.ItemTemplate><DataTemplate x:DataType="vm:TemplateChoiceViewModel">
+                  <Button Margin="0,4" HorizontalAlignment="Stretch" Tag="{Binding}" Click="Template_OnClick">
+                    <Grid ColumnDefinitions="64,*" ColumnSpacing="10">
+                      <Image Width="64" Height="72" Source="{Binding Cover}" Stretch="UniformToFill" />
+                      <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Caption}" FontSize="11" Foreground="#FFD600" />
+                      </StackPanel>
+                    </Grid>
+                  </Button>
+                </DataTemplate></ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+              </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Музыка">
+              <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12" Margin="0,12,0,0">
+                <Border Padding="14" Background="#191D1F" CornerRadius="8">
+                  <StackPanel Spacing="10">
+                    <TextBlock Text="Музыка монтажа" Classes="fieldLabel" />
+                    <TextBlock Text="{Binding SoundtrackDisplayName}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                      <Button Classes="compact" Content="Из файла…" IsEnabled="{Binding CanChooseMusic}" Click="ChooseMusic_OnClick" />
+                      <Button Grid.Column="1" Classes="compact" Content="Из шаблона" IsEnabled="{Binding CanUseTemplateMusic}" Click="UseTemplateMusic_OnClick" />
+                    </Grid>
+                    <Expander Header="Монтаж под ритм">
+                      <StackPanel Spacing="8">
+                        <TextBlock Text="Пересобрать сцены под выбранную музыку" Foreground="#AEB7BA" TextWrapping="Wrap" FontSize="12" />
+                        <Button Content="Смонтировать" IsEnabled="{Binding CanReeditMusic}" Click="ReeditMusic_OnClick" />
+                        <Button IsVisible="{Binding IsMusicMirrorMissing}" IsEnabled="{Binding CanRebuildMusicMirror}" Content="Пересоздать Auto Edit" Click="RebuildMusicMirror_OnClick" />
+                      </StackPanel>
+                    </Expander>
+                  </StackPanel>
+                </Border>
+                <StackPanel Grid.Row="1" Spacing="8">
+                  <TextBlock Text="Музыкальная библиотека" Classes="pageTitle" />
+                  <ComboBox ItemsSource="{Binding MusicCategories}" SelectedItem="{Binding SelectedMusicCategory}" HorizontalAlignment="Stretch" />
+                  <TextBox Text="{Binding MusicLibrarySearch}" PlaceholderText="Поиск по названию или исполнителю" />
+                  <ProgressBar IsVisible="{Binding IsMusicLibraryLoading}" IsIndeterminate="True" Height="3" />
+                  <TextBlock Text="{Binding MusicLibraryStatus}" TextWrapping="Wrap" FontSize="11" Foreground="#AEB7BA" />
+                </StackPanel>
+                <ListBox Classes="musicTracks" Grid.Row="2" ItemsSource="{Binding MusicLibraryTracks}" SelectedItem="{Binding SelectedMusicLibraryTrack}" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                  <ListBox.ItemTemplate><DataTemplate x:DataType="vm:MusicLibraryTrackViewModel">
+                    <StackPanel Spacing="4" Margin="4,6">
+                      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding Details}" FontSize="11" Foreground="#AEB7BA" TextTrimming="CharacterEllipsis" />
+                      <TextBlock IsVisible="{Binding HasAvailability}" Text="{Binding Availability}" FontSize="11" Foreground="#FFD600" />
+                    </StackPanel>
+                  </DataTemplate></ListBox.ItemTemplate>
+                </ListBox>
+                <Border Grid.Row="3" BorderBrush="#30383B" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+                  <StackPanel Spacing="8">
+                    <Border IsVisible="{Binding HasMusicLibrarySelection}"><Grid DataContext="{Binding SelectedMusicLibraryTrack}" ColumnDefinitions="*,*" ColumnSpacing="8">
+                      <Button x:DataType="vm:MusicLibraryTrackViewModel" Content="{Binding AuditionText}" IsEnabled="{Binding CanApply}" Tag="{Binding}" Click="AuditionMusicLibrary_OnClick" />
+                      <Button x:DataType="vm:MusicLibraryTrackViewModel" Grid.Column="1" Classes="primary" Content="{Binding ApplyText}" IsEnabled="{Binding CanApply}" Tag="{Binding}" Click="ApplyMusicLibrary_OnClick" />
+                    </Grid></Border>
+                    <Button IsVisible="{Binding IsMusicTrackDownloading}" Content="Отменить загрузку" Click="CancelMusicLibrary_OnClick" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </TabItem>
+          </TabControl>
+          <ScrollViewer IsVisible="{Binding !HasRenderedMontage}" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="10">
+            <TextBlock Classes="pageTitle"
+                       Text="Монтаж"
+                       Margin="0,0,0,4" />
+            <TextBlock Classes="fieldLabel"
+                       Text="Формат кадра" />
+            <ComboBox ItemsSource="{Binding AspectOptions}"
+                      SelectedItem="{Binding SelectedAspect}" IsEnabled="{Binding !HasRenderedMontage}" />
+            <TextBlock Classes="fieldLabel"
+                       Text="Длительность"
+                       Margin="0,5,0,0" />
+            <Grid ColumnDefinitions="*,108"
+                  ColumnSpacing="10">
+              <CheckBox Content="Авто"
+                        IsChecked="{Binding AutomaticDuration}"
+                        VerticalAlignment="Center" />
+              <NumericUpDown Grid.Column="1"
+                             Value="{Binding TargetSeconds}"
+                             Minimum="5"
+                             Maximum="86400"
+                             Increment="5"
+                             FormatString="0 с"
+                             IsEnabled="{Binding !AutomaticDuration}" />
+            </Grid>
+            <Button Classes="secondary"
+                    Content="Auto Edit"
+                    IsEnabled="{Binding CanAnalyze}"
+                    Click="Analyze_OnClick" />
+
+            <Border Height="1"
+                    Background="#30383B"
+                    Margin="0,8"
+                    IsVisible="{Binding Is360MediaSelected}" />
+            <StackPanel Spacing="7"
+                        IsVisible="{Binding Is360MediaSelected}">
+              <TextBlock Classes="pageTitle"
+                         Text="{Binding CalibrationTitle}"
+                         TextWrapping="Wrap" />
+              <TextBlock Classes="fieldLabel"
+                         Text="Профиль сшивки" />
+              <ComboBox ItemsSource="{Binding CalibrationOptions}"
+                        SelectedItem="{Binding SelectedCalibrationOption}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:StitchCalibrationOptionViewModel">
+                    <TextBlock Text="{Binding Name}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBlock Text="{Binding CalibrationSummary}"
+                         FontSize="11"
+                         Foreground="#8C979A" />
+              <TextBlock Classes="fieldLabel"
+                         Text="Вид сферы"
+                         Margin="0,5,0,0" />
+              <TextBlock Text="Перетаскивайте кадр мышью, колесо меняет угол обзора"
+                         FontSize="11"
+                         Foreground="#8C979A"
+                         TextWrapping="Wrap" />
+              <Grid ColumnDefinitions="*,*"
+                    RowDefinitions="Auto,Auto"
+                    ColumnSpacing="8"
+                    RowSpacing="7">
+                <NumericUpDown Value="{Binding ViewYaw}"
+                               Minimum="-180"
+                               Maximum="180"
+                               Increment="5"
+                               FormatString="0°"
+                               PlaceholderText="Поворот" />
+                <NumericUpDown Grid.Column="1"
+                               Value="{Binding ViewPitch}"
+                               Minimum="-89"
+                               Maximum="89"
+                               Increment="5"
+                               FormatString="0°"
+                               PlaceholderText="Наклон" />
+                <NumericUpDown Grid.Row="1"
+                               Value="{Binding ViewRoll}"
+                               Minimum="-180"
+                               Maximum="180"
+                               Increment="1"
+                               FormatString="0°"
+                               PlaceholderText="Горизонт" />
+                <NumericUpDown Grid.Row="1"
+                               Grid.Column="1"
+                               Value="{Binding ViewFieldOfView}"
+                               Minimum="30"
+                               Maximum="150"
+                               Increment="5"
+                               FormatString="0°"
+                               PlaceholderText="Угол обзора" />
+              </Grid>
+            </StackPanel>
+
+            <Border Height="1"
+                    Background="#30383B"
+                    Margin="0,8" />
+            <TextBlock Classes="pageTitle"
+                       Text="Звук" />
+            <CheckBox Content="Звук исходников"
+                      IsChecked="{Binding KeepOriginalAudio}" IsEnabled="{Binding !HasRenderedMontage}" />
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+      </Grid>
+    </Grid>
+
+    <Grid x:Name="ExportOverlay" Grid.Row="1"
+          IsVisible="{Binding IsExportingStage}"
+          Background="#E6101416">
+      <StackPanel Width="520"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Spacing="16">
+        <TextBlock Text="Экспорт видео"
+                   FontSize="28"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center" />
+        <TextBlock Text="{Binding ExportProgressCaption}" Foreground="#FFD600"
+                   FontSize="48" FontWeight="SemiBold" HorizontalAlignment="Center" />
+        <ProgressBar Value="{Binding Progress}"
+                     IsIndeterminate="{Binding IsExportProgressIndeterminate}"
+                     Minimum="0"
+                     Maximum="100"
+                     Height="8" />
+        <TextBlock Text="{Binding Status}"
+                   Foreground="#AEB7BA"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap" />
+        <Button Classes="secondary"
+                Content="Отменить"
+                HorizontalAlignment="Center"
+                Click="Cancel_OnClick" />
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="2"
+            BorderBrush="#30383B"
+            BorderThickness="0,1,0,0"
+            Padding="22,0">
+      <Grid ColumnDefinitions="Auto,*,Auto"
+            ColumnSpacing="14"
+            VerticalAlignment="Center">
+        <TextBlock Text="{Binding Stage}"
+                   FontWeight="SemiBold"
+                   Foreground="#FFD600" />
+        <TextBlock Grid.Column="1"
+                   Text="{Binding Status}"
+                   Foreground="#949FA2"
+                   TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="2"
+                   Text="Insta360 AutoEdit"
+                   FontSize="11"
+                   Foreground="#75C998" />
+      </Grid>
+    </Border>
+    <Grid x:Name="ProcessingOverlay" Grid.Row="0" Grid.RowSpan="3" Background="#B0000000"
+          IsVisible="{Binding IsProcessingStage}">
+      <Border Width="560" MaxWidth="720" Margin="24" Padding="32"
+              HorizontalAlignment="Center" VerticalAlignment="Center"
+              Background="#171D21" BorderBrush="#485258" BorderThickness="1" CornerRadius="16">
+      <StackPanel Spacing="18">
+        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+          <TextBlock Text="{Binding AnalysisStepCaption}" IsVisible="{Binding IsAnalyzingStage}" Foreground="#FFD600" />
+          <TextBlock Text="Анализ завершён  ›  Синтезация" IsVisible="{Binding IsSynthesizingStage}" Foreground="#FFD600" />
+        </StackPanel>
+        <TextBlock Text="{Binding ProcessingCaption}"
+                   Foreground="#FFFFFF" TextAlignment="Center" TextWrapping="Wrap"
+                   FontSize="28"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center" />
+        <TextBlock Text="{Binding Stage}" FontSize="17" Foreground="#FFFFFF" TextAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock Text="{Binding Status}"
+                   Foreground="#AEB7BA"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Stretch" />
+        <ProgressBar Value="{Binding ProcessingValue}" IsIndeterminate="{Binding IsProcessingIndeterminate}"
+                     Minimum="0"
+                     Maximum="100"
+                     Foreground="#FFD600" Background="#394249" Height="10" />
+        <TextBlock Text="{Binding ProcessingHint}"
+                   Foreground="#AEB7BA" FontSize="12" TextAlignment="Center" TextWrapping="Wrap" />
+        <Button Classes="secondary"
+                Content="Отменить обработку"
+                HorizontalAlignment="Center"
+                Click="Cancel_OnClick" />
+      </StackPanel>
+      </Border>
+    </Grid>
+
+  </Grid>
+</Window>

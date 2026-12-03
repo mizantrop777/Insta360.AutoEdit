@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package com.arashivision.arvbmg.apei.proto;
+option csharp_namespace = "Insta360.AutoEdit.MobileCompat.ApeiOneShotProtobuf";
+
+message View {
+  int32 frame_id = 1;
+  repeated double data = 2 [packed = true];
+  int32 deduplication = 3;
+}
+
+message Track {
+  int32 track_id = 1;
+  repeated View views = 2;
+}
+
+message ApeiOneShotRatio {
+  int32 ratio = 1;
+  repeated Track tracks = 2;
+}
+
+message ApeiOneShotResult {
+  repeated ApeiOneShotRatio ratios = 1;
+  string apei_front_pb_path = 2;
+}

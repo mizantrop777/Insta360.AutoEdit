@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Insta360NativeAotComponent>true</Insta360NativeAotComponent>
+    <PublishAot Condition="'$(PublishAot)' == ''">true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="LibVLCSharp.Avalonia" Version="3.10.1" />
+    <ProjectReference Include="../Insta360.AutoEdit.JsonAot/Insta360.AutoEdit.JsonAot.csproj" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.23.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Insta360.AutoEdit.Core\Insta360.AutoEdit.Core.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.FrontendRuntime\Insta360.AutoEdit.FrontendRuntime.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.MediaRuntime\Insta360.AutoEdit.MediaRuntime.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.Stitching\Insta360.AutoEdit.Stitching.csproj" />
+    <ProjectReference Include="../Insta360.AutoEdit.MeisheWorker/Insta360.AutoEdit.MeisheWorker.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../third-party/notices/**/*" Link="ThirdPartyNotices/vendor/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../InstaSDK/*.dll;../InstaSDK/*.lic" Link="runtime/meishe-sdk/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../runtime/mediasdk/**/*" Link="runtime/mediasdk/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../runtime/models/**/*" Link="models/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CopyMeisheWorker" AfterTargets="Build">
+    <ItemGroup>
+      <_MeisheWorkerFiles Include="../Insta360.AutoEdit.MeisheWorker/bin/$(Configuration)/$(TargetFramework)/**/*" Exclude="../Insta360.AutoEdit.MeisheWorker/bin/$(Configuration)/$(TargetFramework)/**/*.pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_MeisheWorkerFiles)" DestinationFiles="@(_MeisheWorkerFiles->'$(TargetDir)runtime/meishe/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishMeisheWorker" AfterTargets="Publish">
+    <PropertyGroup>
+      <_MeisheNativePublishDirectory>$(MSBuildProjectDirectory)/../Insta360.AutoEdit.MeisheWorker/bin/$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/publish/</_MeisheNativePublishDirectory>
+    </PropertyGroup>
+    <MSBuild Projects="../Insta360.AutoEdit.MeisheWorker/Insta360.AutoEdit.MeisheWorker.csproj"
+             Targets="Publish"
+             RemoveProperties="PublishDir;OutputPath;IntermediateOutputPath;PublishSingleFile"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);PublishAot=true;SelfContained=true" />
+    <Error Condition="!Exists('$(_MeisheNativePublishDirectory)studio-exporter-service.exe')" Text="Native Meishe publication did not produce the required worker executable." />
+    <ItemGroup>
+      <_MeisheWorkerPublishFiles Include="$(_MeisheNativePublishDirectory)**/*" Exclude="$(_MeisheNativePublishDirectory)**/*.pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_MeisheWorkerPublishFiles)" DestinationFiles="@(_MeisheWorkerPublishFiles->'$(PublishDir)runtime/meishe/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

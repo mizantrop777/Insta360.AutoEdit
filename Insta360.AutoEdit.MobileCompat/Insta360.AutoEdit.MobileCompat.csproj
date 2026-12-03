@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Insta360.AutoEdit.Core\Insta360.AutoEdit.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.FlatBuffers" Version="24.3.25" />
+    <PackageReference Include="Google.Protobuf" Version="$(GoogleProtobufVersion)" />
+    <PackageReference Include="Grpc.Tools" Version="2.64.0" PrivateAssets="All" />
+  </ItemGroup>
+  <ItemGroup>
+    <Protobuf Include="Protobuf\common_algo_data.proto" GrpcServices="None" ProtoRoot="Protobuf" />
+    <Protobuf Include="Protobuf\ApeiVideoSectionResult.proto" GrpcServices="None" ProtoRoot="Protobuf" />
+    <Protobuf Include="Protobuf\ApeiModelResult.proto" GrpcServices="None" ProtoRoot="Protobuf" />
+    <Protobuf Include="Protobuf\ApeiOneShotResult.proto" GrpcServices="None" ProtoRoot="Protobuf" />
+    <Protobuf Include="Protobuf\extra_info_autoclip.proto" GrpcServices="None" ProtoRoot="Protobuf" />
+    <Protobuf Include="Protobuf\hybrid_edit_backend_result.proto" GrpcServices="None" ProtoRoot="Protobuf" />
+    <Protobuf Include="Protobuf\proto_datas.proto" GrpcServices="None" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(AutoEditRepositoryRoot)/third-party/llvm/LICENSE.txt" Link="ThirdPartyNotices/LLVM-LICENSE.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(AutoEditRepositoryRoot)/third-party/llvm/NOTICE.txt" Link="ThirdPartyNotices/LLVM-NOTICE.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="FlatBuffers\autoeditor_frontend.fbs" />
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="ApeiOracleFixtures" /></ItemGroup>
+<ItemGroup><InternalsVisibleTo Include="Insta360.AutoEdit.AotSmoke" /></ItemGroup></Project>

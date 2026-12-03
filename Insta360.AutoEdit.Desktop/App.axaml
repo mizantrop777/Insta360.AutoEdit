@@ -1,0 +1,82 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Insta360.AutoEdit.Desktop.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#FFD600" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="Inter" />
+      <Setter Property="Background" Value="#080808" />
+      <Setter Property="Foreground" Value="#F3F6F7" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="16,10" />
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#FFD600" />
+      <Setter Property="Foreground" Value="#111111" />
+    </Style>
+    <Style Selector="Button.secondary">
+      <Setter Property="Background" Value="#283034" />
+      <Setter Property="Foreground" Value="#F3F6F7" />
+    </Style>
+    <Style Selector="Button.danger">
+      <Setter Property="Background" Value="#3B2528" />
+      <Setter Property="Foreground" Value="#FFB7BE" />
+    </Style>
+    <Style Selector="Button.compact">
+      <Setter Property="Background" Value="#252D30" />
+      <Setter Property="Foreground" Value="#E9EDEE" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style Selector="Button.compactDanger">
+      <Setter Property="Background" Value="#38272A" />
+      <Setter Property="Foreground" Value="#FFB9BF" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style Selector="Button.styleChoice">
+      <Setter Property="Background" Value="#1A2022" />
+      <Setter Property="BorderBrush" Value="#354044" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="12,9" />
+    </Style>
+    <Style Selector="TextBox, ComboBox, NumericUpDown">
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="CornerRadius" Value="5" />
+    </Style>
+    <Style Selector="TextBlock.sectionTitle">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#A8B3B8" />
+    </Style>
+    <Style Selector="TextBlock.pageTitle">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#F0F3F4" />
+    </Style>
+    <Style Selector="TextBlock.fieldLabel">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#A8B2B5" />
+    </Style>
+    <Style Selector="Border.panelDivider">
+      <Setter Property="BorderBrush" Value="#2A3236" />
+    </Style>
+    <Style Selector="ListBox.musicTracks ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="#292614" />
+      <Setter Property="BorderBrush" Value="#FFD600" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+  </Application.Styles>
+</Application>
+

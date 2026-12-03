@@ -1,0 +1,318 @@
+{
+  "librarySha256": "d0bd071f9ad6eb390a6263d58b7db5c1c374a06a5a534b22d71ccf2404341734",
+  "scope": "Whole current GetCammovListFromtVertical -> GetCammovList on empty sections.\nOriginal rounding, copy, child call and cleanup run; entry hook only observes\nwindow arguments. Empty controlled input does not prove nonempty motion rules.\n",
+  "rows": [
+    {
+      "videoFps": 12.0,
+      "float32Fps": 12.0,
+      "flag": 0,
+      "childWindows": [
+        24,
+        24,
+        24
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 12.0,
+      "float32Fps": 12.0,
+      "flag": 1,
+      "childWindows": [
+        24,
+        24,
+        24
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 24.5,
+      "float32Fps": 24.5,
+      "flag": 0,
+      "childWindows": [
+        48,
+        48,
+        48
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 24.5,
+      "float32Fps": 24.5,
+      "flag": 1,
+      "childWindows": [
+        48,
+        48,
+        48
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 25.5,
+      "float32Fps": 25.5,
+      "flag": 0,
+      "childWindows": [
+        52,
+        52,
+        52
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 25.5,
+      "float32Fps": 25.5,
+      "flag": 1,
+      "childWindows": [
+        52,
+        52,
+        52
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 29.97,
+      "float32Fps": 29.969999313354492,
+      "flag": 0,
+      "childWindows": [
+        60,
+        60,
+        60
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 29.97,
+      "float32Fps": 29.969999313354492,
+      "flag": 1,
+      "childWindows": [
+        60,
+        60,
+        60
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 30.0,
+      "float32Fps": 30.0,
+      "flag": 0,
+      "childWindows": [
+        60,
+        60,
+        60
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 30.0,
+      "float32Fps": 30.0,
+      "flag": 1,
+      "childWindows": [
+        60,
+        60,
+        60
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 59.94,
+      "float32Fps": 59.939998626708984,
+      "flag": 0,
+      "childWindows": [
+        120,
+        120,
+        120
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 59.94,
+      "float32Fps": 59.939998626708984,
+      "flag": 1,
+      "childWindows": [
+        120,
+        120,
+        120
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 60.0,
+      "float32Fps": 60.0,
+      "flag": 0,
+      "childWindows": [
+        120,
+        120,
+        120
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 60.0,
+      "float32Fps": 60.0,
+      "flag": 1,
+      "childWindows": [
+        120,
+        120,
+        120
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 120.0,
+      "float32Fps": 120.0,
+      "flag": 0,
+      "childWindows": [
+        240,
+        240,
+        240
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 120.0,
+      "float32Fps": 120.0,
+      "flag": 1,
+      "childWindows": [
+        240,
+        240,
+        240
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 240.0,
+      "float32Fps": 240.0,
+      "flag": 0,
+      "childWindows": [
+        480,
+        480,
+        480
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 240.0,
+      "float32Fps": 240.0,
+      "flag": 1,
+      "childWindows": [
+        480,
+        480,
+        480
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 24.499999,
+      "float32Fps": 24.499998092651367,
+      "flag": 0,
+      "childWindows": [
+        48,
+        48,
+        48
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 24.499999,
+      "float32Fps": 24.499998092651367,
+      "flag": 1,
+      "childWindows": [
+        48,
+        48,
+        48
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 24.500001,
+      "float32Fps": 24.500001907348633,
+      "flag": 0,
+      "childWindows": [
+        48,
+        48,
+        48
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 24.500001,
+      "float32Fps": 24.500001907348633,
+      "flag": 1,
+      "childWindows": [
+        48,
+        48,
+        48
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 25.499999,
+      "float32Fps": 25.499998092651367,
+      "flag": 0,
+      "childWindows": [
+        52,
+        52,
+        52
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 25.499999,
+      "float32Fps": 25.499998092651367,
+      "flag": 1,
+      "childWindows": [
+        52,
+        52,
+        52
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 25.500001,
+      "float32Fps": 25.500001907348633,
+      "flag": 0,
+      "childWindows": [
+        52,
+        52,
+        52
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    },
+    {
+      "videoFps": 25.500001,
+      "float32Fps": 25.500001907348633,
+      "flag": 1,
+      "childWindows": [
+        52,
+        52,
+        52
+      ],
+      "resultCount": 0,
+      "inputUnchanged": true
+    }
+  ]
+}

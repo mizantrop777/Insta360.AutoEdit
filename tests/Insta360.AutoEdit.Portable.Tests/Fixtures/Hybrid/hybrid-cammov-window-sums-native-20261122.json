@@ -1,0 +1,7388 @@
+{
+  "librarySha256": "d0bd071f9ad6eb390a6263d58b7db5c1c374a06a5a534b22d71ccf2404341734",
+  "scope": "Whole original ComputeWindowSums on bounded score vectors and window bounds.\nNo algorithm hooks, no model/decoder/phone. Exact return bits and source buffers\nare checked. Relative array indices follow current ARM64 instructions.\n",
+  "rows": [
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        3,
+        3,
+        0,
+        11,
+        7,
+        19
+      ],
+      "indices": [
+        3,
+        3,
+        7,
+        9
+      ],
+      "scoreBits": "0000000000001040",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        85.0,
+        0.0,
+        1e+16,
+        85.0,
+        1e+16,
+        1.0,
+        70.0
+      ],
+      "secondScores": [
+        1.0,
+        -1e+16,
+        1.0,
+        1e+16,
+        70.0,
+        -10000.0,
+        -3.25
+      ],
+      "arguments": [
+        2,
+        2,
+        2,
+        -2,
+        0,
+        4,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        0.0,
+        1e+16,
+        1.0,
+        -1e+16,
+        -3.25
+      ],
+      "secondScores": [
+        85.0,
+        85.0,
+        1e+16,
+        0.0
+      ],
+      "arguments": [
+        4,
+        4,
+        3,
+        1,
+        12,
+        1,
+        7
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1.0,
+        1e+16,
+        0.0,
+        0.0,
+        70.0,
+        1e+16
+      ],
+      "arguments": [
+        -1,
+        1,
+        5,
+        -3,
+        3,
+        -2,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "1280e03779c35143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        4,
+        5,
+        1,
+        2,
+        -3,
+        7
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        1.0,
+        70.0,
+        -3.25,
+        -3.25,
+        1e+16
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        -1e+16,
+        1.0
+      ],
+      "arguments": [
+        4,
+        2,
+        4,
+        -2,
+        8,
+        5,
+        15
+      ],
+      "indices": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "scoreBits": "0080e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        -1e+16,
+        85.0,
+        -3.25,
+        1e+16,
+        1e+16
+      ],
+      "secondScores": [],
+      "arguments": [
+        4,
+        1,
+        -1,
+        3,
+        6,
+        1,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1e+16,
+        1.0,
+        1e+16,
+        -10000.0,
+        1e+16,
+        0.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        3,
+        -3,
+        -1,
+        0,
+        0,
+        -4,
+        2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        5,
+        1,
+        -1,
+        1,
+        5,
+        3,
+        10
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        -1e+16,
+        85.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        5,
+        -3,
+        5,
+        3,
+        9,
+        2,
+        10
+      ],
+      "indices": [
+        3,
+        7,
+        5,
+        9
+      ],
+      "scoreBits": "d67fe03779c341c3",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        -1e+16,
+        70.0,
+        -1e+16,
+        0.0,
+        -10000.0
+      ],
+      "arguments": [
+        2,
+        0,
+        2,
+        4,
+        12,
+        -1,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        85.0,
+        1.0,
+        -3.25,
+        -10000.0,
+        1.0,
+        -3.25,
+        70.0
+      ],
+      "arguments": [
+        4,
+        2,
+        4,
+        1,
+        13,
+        3,
+        7
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        2,
+        0,
+        4,
+        -1,
+        7,
+        -3,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "0000000000000840",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        2,
+        5,
+        4,
+        0,
+        0,
+        6,
+        17
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0
+      ],
+      "secondScores": [
+        -10000.0,
+        -3.25,
+        -3.25,
+        -3.25,
+        1.0,
+        85.0,
+        -10000.0
+      ],
+      "arguments": [
+        0,
+        0,
+        1,
+        3,
+        7,
+        3,
+        11
+      ],
+      "indices": [
+        7,
+        6,
+        7,
+        7
+      ],
+      "scoreBits": "000000000000f03f",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        1.0
+      ],
+      "secondScores": [
+        -10000.0,
+        1e+16,
+        -3.25,
+        85.0
+      ],
+      "arguments": [
+        5,
+        4,
+        -1,
+        4,
+        15,
+        -1,
+        -1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        0,
+        0,
+        -1,
+        3,
+        10,
+        1,
+        10
+      ],
+      "indices": [
+        3,
+        2,
+        3,
+        1
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        1.0,
+        -1e+16,
+        -1e+16
+      ],
+      "secondScores": [
+        1.0,
+        -10000.0,
+        85.0,
+        -10000.0,
+        70.0,
+        85.0,
+        70.0,
+        70.0
+      ],
+      "arguments": [
+        0,
+        -1,
+        0,
+        -1,
+        10,
+        -2,
+        9
+      ],
+      "indices": [
+        0,
+        -1,
+        -1,
+        -2
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        70.0,
+        70.0
+      ],
+      "secondScores": [
+        -1e+16,
+        70.0,
+        -10000.0,
+        1.0,
+        85.0,
+        1e+16
+      ],
+      "arguments": [
+        3,
+        -1,
+        -1,
+        0,
+        10,
+        -2,
+        7
+      ],
+      "indices": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "scoreBits": "0000000000806140",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0
+      ],
+      "secondScores": [
+        -1e+16,
+        1e+16,
+        1e+16,
+        1.0,
+        -3.25,
+        -3.25,
+        0.0
+      ],
+      "arguments": [
+        3,
+        4,
+        0,
+        3,
+        14,
+        1,
+        11
+      ],
+      "indices": [
+        3,
+        5,
+        10,
+        9
+      ],
+      "scoreBits": "0000000000805140",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0
+      ],
+      "arguments": [
+        1,
+        -2,
+        2,
+        0,
+        8,
+        0,
+        3
+      ],
+      "indices": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "scoreBits": "0000000000000040",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        -3.25,
+        -10000.0,
+        -3.25
+      ],
+      "secondScores": [
+        -1e+16,
+        -10000.0,
+        -10000.0,
+        -1e+16,
+        -3.25,
+        85.0,
+        -3.25,
+        -10000.0
+      ],
+      "arguments": [
+        4,
+        4,
+        5,
+        1,
+        9,
+        -2,
+        6
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        1.0,
+        -1e+16,
+        -1e+16,
+        -10000.0,
+        -1e+16,
+        -3.25
+      ],
+      "secondScores": [
+        -3.25,
+        -1e+16,
+        85.0,
+        1e+16,
+        1.0,
+        -3.25,
+        70.0
+      ],
+      "arguments": [
+        -1,
+        -3,
+        1,
+        1,
+        4,
+        2,
+        14
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        -1e+16,
+        -3.25,
+        0.0,
+        -10000.0
+      ],
+      "secondScores": [
+        -3.25
+      ],
+      "arguments": [
+        -1,
+        1,
+        2,
+        -1,
+        -1,
+        4,
+        15
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        -1,
+        4,
+        2,
+        4,
+        0,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -3.25,
+        -1e+16,
+        1.0,
+        -10000.0,
+        85.0,
+        1.0
+      ],
+      "secondScores": [
+        0.0,
+        1e+16,
+        0.0
+      ],
+      "arguments": [
+        4,
+        1,
+        2,
+        -2,
+        9,
+        4,
+        13
+      ],
+      "indices": [
+        3,
+        6,
+        8,
+        9
+      ],
+      "scoreBits": "0000000000805540",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        70.0,
+        1e+16,
+        70.0,
+        0.0,
+        70.0,
+        -10000.0,
+        -3.25
+      ],
+      "secondScores": [
+        -10000.0
+      ],
+      "arguments": [
+        -1,
+        2,
+        1,
+        1,
+        2,
+        -4,
+        4
+      ],
+      "indices": [
+        1,
+        -1,
+        2,
+        2
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        0.0,
+        -1e+16,
+        -1e+16,
+        0.0,
+        -10000.0,
+        -3.25
+      ],
+      "secondScores": [
+        70.0,
+        0.0,
+        -1e+16,
+        85.0
+      ],
+      "arguments": [
+        1,
+        1,
+        5,
+        0,
+        7,
+        5,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0
+      ],
+      "arguments": [
+        3,
+        0,
+        3,
+        -3,
+        2,
+        3,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        1.0,
+        70.0
+      ],
+      "secondScores": [
+        0.0,
+        -1e+16
+      ],
+      "arguments": [
+        1,
+        -1,
+        3,
+        -1,
+        5,
+        3,
+        8
+      ],
+      "indices": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "scoreBits": "0080e03779c341c3",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        -10000.0,
+        -1e+16,
+        -1e+16,
+        -10000.0,
+        -3.25,
+        85.0
+      ],
+      "secondScores": [
+        -1e+16,
+        85.0,
+        0.0,
+        0.0,
+        85.0
+      ],
+      "arguments": [
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        17
+      ],
+      "indices": [
+        0,
+        3,
+        7,
+        11
+      ],
+      "scoreBits": "b089e03779c351c3",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        0.0
+      ],
+      "secondScores": [
+        0.0,
+        1e+16,
+        1.0,
+        -10000.0
+      ],
+      "arguments": [
+        1,
+        5,
+        4,
+        -1,
+        -1,
+        4,
+        6
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        -3,
+        -1,
+        -4,
+        1,
+        5,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -1e+16
+      ],
+      "secondScores": [
+        85.0
+      ],
+      "arguments": [
+        2,
+        -2,
+        3,
+        -1,
+        9,
+        3,
+        3
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        -10000.0,
+        0.0,
+        -3.25,
+        70.0
+      ],
+      "secondScores": [
+        70.0,
+        -1e+16,
+        85.0,
+        -10000.0
+      ],
+      "arguments": [
+        1,
+        4,
+        2,
+        -2,
+        9,
+        6,
+        11
+      ],
+      "indices": [
+        5,
+        5,
+        10,
+        11
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        0.0,
+        70.0,
+        -10000.0,
+        -3.25,
+        70.0,
+        -3.25,
+        1.0
+      ],
+      "secondScores": [
+        -1e+16,
+        -1e+16,
+        70.0,
+        -3.25,
+        70.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "arguments": [
+        5,
+        -1,
+        0,
+        -2,
+        1,
+        4,
+        12
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        5,
+        -1,
+        -3,
+        8,
+        1,
+        6
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        0.0,
+        85.0,
+        70.0,
+        1.0,
+        0.0,
+        -1e+16
+      ],
+      "secondScores": [
+        1.0,
+        0.0
+      ],
+      "arguments": [
+        1,
+        3,
+        3,
+        1,
+        9,
+        4,
+        7
+      ],
+      "indices": [
+        1,
+        1,
+        5,
+        7
+      ],
+      "scoreBits": "0080e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        -1e+16
+      ],
+      "secondScores": [
+        -3.25,
+        70.0,
+        -3.25,
+        -1e+16,
+        70.0,
+        -1e+16,
+        70.0
+      ],
+      "arguments": [
+        0,
+        -2,
+        5,
+        -3,
+        0,
+        -1,
+        0
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        85.0,
+        0.0,
+        70.0,
+        -10000.0,
+        1.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        -1,
+        0,
+        1,
+        0,
+        8,
+        2,
+        12
+      ],
+      "indices": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        -2,
+        4,
+        4,
+        8,
+        6,
+        16
+      ],
+      "indices": [
+        5,
+        7,
+        6,
+        9
+      ],
+      "scoreBits": "0000000000001440",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0
+      ],
+      "secondScores": [
+        85.0,
+        1.0,
+        0.0,
+        0.0,
+        -3.25,
+        85.0,
+        1e+16,
+        1e+16
+      ],
+      "arguments": [
+        2,
+        1,
+        2,
+        4,
+        14,
+        -1,
+        2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        70.0,
+        85.0,
+        85.0,
+        -1e+16,
+        1e+16,
+        1.0
+      ],
+      "secondScores": [
+        1e+16,
+        -1e+16,
+        85.0
+      ],
+      "arguments": [
+        2,
+        -2,
+        1,
+        3,
+        8,
+        -3,
+        8
+      ],
+      "indices": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "scoreBits": "2380e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        85.0,
+        -3.25,
+        85.0,
+        1.0,
+        70.0,
+        -3.25,
+        -10000.0
+      ],
+      "secondScores": [
+        -3.25,
+        -3.25,
+        1.0,
+        -3.25,
+        0.0
+      ],
+      "arguments": [
+        4,
+        4,
+        3,
+        -4,
+        -2,
+        7,
+        9
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        5,
+        1,
+        0,
+        7,
+        6,
+        14
+      ],
+      "indices": [
+        0,
+        4,
+        10,
+        10
+      ],
+      "scoreBits": "000000000000f03f",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        -3.25,
+        1.0,
+        -1e+16,
+        70.0,
+        1e+16,
+        1e+16
+      ],
+      "secondScores": [
+        1.0,
+        -10000.0,
+        -10000.0,
+        -1e+16,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        3,
+        -1,
+        3,
+        14,
+        0,
+        6
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1e+16
+      ],
+      "arguments": [
+        4,
+        -2,
+        3,
+        -1,
+        2,
+        -2,
+        6
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        70.0
+      ],
+      "secondScores": [
+        1e+16,
+        0.0
+      ],
+      "arguments": [
+        5,
+        -1,
+        3,
+        -4,
+        2,
+        -2,
+        4
+      ],
+      "indices": [
+        -4,
+        0,
+        0,
+        2
+      ],
+      "scoreBits": "0000000000805140",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        4,
+        -3,
+        -1,
+        2,
+        9,
+        6,
+        17
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        0.0,
+        -3.25
+      ],
+      "secondScores": [],
+      "arguments": [
+        3,
+        4,
+        1,
+        -3,
+        0,
+        1,
+        10
+      ],
+      "indices": [
+        -3,
+        -1,
+        4,
+        4
+      ],
+      "scoreBits": "0000000000001ac0",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        1e+16,
+        0.0
+      ],
+      "secondScores": [
+        1.0,
+        1e+16,
+        1e+16,
+        1.0,
+        -10000.0
+      ],
+      "arguments": [
+        4,
+        -2,
+        1,
+        3,
+        3,
+        6,
+        18
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        1e+16,
+        85.0,
+        -10000.0,
+        1.0,
+        70.0,
+        0.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        0,
+        3,
+        1,
+        4,
+        13,
+        3,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        4,
+        3,
+        3,
+        -4,
+        -1,
+        4,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        1.0
+      ],
+      "secondScores": [
+        -3.25
+      ],
+      "arguments": [
+        2,
+        3,
+        3,
+        0,
+        1,
+        -2,
+        -1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        -3.25
+      ],
+      "secondScores": [
+        -1e+16,
+        -10000.0,
+        0.0,
+        1e+16
+      ],
+      "arguments": [
+        0,
+        3,
+        4,
+        0,
+        12,
+        -3,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1.0,
+        85.0,
+        0.0,
+        -10000.0,
+        -10000.0
+      ],
+      "arguments": [
+        4,
+        -3,
+        3,
+        -2,
+        2,
+        7,
+        12
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        2,
+        1,
+        1,
+        3,
+        1,
+        10
+      ],
+      "indices": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "scoreBits": "0000000000000040",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        1e+16,
+        1e+16,
+        -1e+16
+      ],
+      "secondScores": [
+        1.0,
+        85.0,
+        70.0,
+        -1e+16,
+        -3.25
+      ],
+      "arguments": [
+        1,
+        -3,
+        5,
+        3,
+        13,
+        4,
+        16
+      ],
+      "indices": [
+        11,
+        11,
+        9,
+        13
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        70.0,
+        -3.25,
+        1e+16,
+        1e+16
+      ],
+      "secondScores": [
+        -10000.0,
+        1.0,
+        85.0
+      ],
+      "arguments": [
+        -1,
+        0,
+        1,
+        1,
+        7,
+        3,
+        15
+      ],
+      "indices": [
+        6,
+        4,
+        5,
+        5
+      ],
+      "scoreBits": "0000000000405540",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        -1e+16,
+        0.0,
+        -10000.0,
+        70.0,
+        70.0
+      ],
+      "arguments": [
+        5,
+        -2,
+        4,
+        2,
+        8,
+        -4,
+        6
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        3,
+        5,
+        0,
+        -3,
+        1,
+        6,
+        13
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1e+16,
+        85.0,
+        1e+16,
+        85.0,
+        -1e+16
+      ],
+      "arguments": [
+        3,
+        -1,
+        -1,
+        -2,
+        4,
+        6,
+        13
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1.0,
+        0.0,
+        1e+16,
+        0.0
+      ],
+      "arguments": [
+        5,
+        3,
+        2,
+        0,
+        5,
+        -4,
+        -1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        1.0,
+        85.0,
+        -3.25,
+        85.0
+      ],
+      "secondScores": [
+        -3.25,
+        1e+16,
+        0.0,
+        0.0
+      ],
+      "arguments": [
+        3,
+        -2,
+        3,
+        -4,
+        7,
+        7,
+        13
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        4,
+        0,
+        -2,
+        6,
+        -2,
+        7
+      ],
+      "indices": [
+        -2,
+        -2,
+        3,
+        2
+      ],
+      "scoreBits": "000000000000f03f",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        -1e+16,
+        85.0,
+        85.0,
+        1.0
+      ],
+      "secondScores": [
+        -10000.0,
+        70.0,
+        85.0,
+        85.0,
+        70.0,
+        -10000.0,
+        0.0
+      ],
+      "arguments": [
+        4,
+        -2,
+        3,
+        3,
+        11,
+        0,
+        12
+      ],
+      "indices": [
+        5,
+        8,
+        7,
+        9
+      ],
+      "scoreBits": "0000000000606540",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        1.0,
+        85.0,
+        -10000.0,
+        70.0,
+        1.0,
+        -10000.0
+      ],
+      "secondScores": [
+        -1e+16
+      ],
+      "arguments": [
+        5,
+        1,
+        2,
+        2,
+        13,
+        6,
+        12
+      ],
+      "indices": [
+        3,
+        7,
+        9,
+        10
+      ],
+      "scoreBits": "000000008039c3c0",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        -3.25,
+        1e+16,
+        85.0,
+        -10000.0,
+        -3.25,
+        -10000.0
+      ],
+      "secondScores": [
+        -3.25,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        -10000.0,
+        70.0
+      ],
+      "arguments": [
+        2,
+        -1,
+        4,
+        3,
+        9,
+        2,
+        12
+      ],
+      "indices": [
+        5,
+        6,
+        6,
+        9
+      ],
+      "scoreBits": "c66ce03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        2,
+        5,
+        3,
+        -1,
+        5,
+        6,
+        16
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "0000000000001040",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        1.0
+      ],
+      "secondScores": [
+        85.0,
+        1e+16,
+        1.0,
+        0.0,
+        70.0,
+        70.0
+      ],
+      "arguments": [
+        1,
+        1,
+        0,
+        -2,
+        6,
+        6,
+        13
+      ],
+      "indices": [
+        5,
+        5,
+        7,
+        6
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "secondScores": [
+        1.0,
+        1e+16,
+        85.0,
+        85.0,
+        1e+16,
+        1e+16
+      ],
+      "arguments": [
+        4,
+        2,
+        2,
+        0,
+        3,
+        3,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        -3.25,
+        -1e+16,
+        1e+16,
+        1e+16,
+        1.0
+      ],
+      "arguments": [
+        2,
+        -1,
+        3,
+        1,
+        4,
+        6,
+        9
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        2,
+        5,
+        0,
+        4,
+        16,
+        -1,
+        11
+      ],
+      "indices": [
+        4,
+        5,
+        11,
+        10
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        85.0,
+        1.0,
+        0.0
+      ],
+      "secondScores": [
+        -1e+16,
+        0.0,
+        70.0,
+        -3.25,
+        -1e+16,
+        -3.25,
+        1.0
+      ],
+      "arguments": [
+        3,
+        -2,
+        1,
+        3,
+        11,
+        -4,
+        2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        -3.25,
+        70.0,
+        -10000.0,
+        1.0
+      ],
+      "secondScores": [
+        -1e+16,
+        1e+16,
+        1e+16,
+        85.0
+      ],
+      "arguments": [
+        -1,
+        2,
+        5,
+        -2,
+        -1,
+        -3,
+        9
+      ],
+      "indices": [
+        -2,
+        -4,
+        -1,
+        3
+      ],
+      "scoreBits": "2a80e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -1e+16,
+        -10000.0,
+        -10000.0,
+        -3.25
+      ],
+      "secondScores": [
+        1.0,
+        -1e+16,
+        1e+16,
+        1e+16,
+        0.0,
+        0.0
+      ],
+      "arguments": [
+        4,
+        2,
+        0,
+        -3,
+        0,
+        4,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0
+      ],
+      "arguments": [
+        3,
+        5,
+        0,
+        1,
+        2,
+        5,
+        10
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        -1e+16,
+        1e+16,
+        1e+16,
+        -10000.0,
+        1e+16,
+        -3.25,
+        85.0
+      ],
+      "secondScores": [
+        1.0,
+        85.0,
+        -3.25,
+        -1e+16
+      ],
+      "arguments": [
+        1,
+        5,
+        1,
+        -1,
+        3,
+        5,
+        6
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "0000000000c05140",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        -3.25,
+        0.0,
+        0.0,
+        85.0,
+        -3.25,
+        -3.25
+      ],
+      "secondScores": [
+        -1e+16,
+        0.0,
+        0.0,
+        85.0,
+        1.0,
+        -1e+16
+      ],
+      "arguments": [
+        0,
+        -1,
+        5,
+        -4,
+        7,
+        5,
+        12
+      ],
+      "indices": [
+        7,
+        6,
+        6,
+        10
+      ],
+      "scoreBits": "d57fe03779c341c3",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        1.0,
+        70.0,
+        0.0,
+        -10000.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        70.0,
+        1.0,
+        0.0
+      ],
+      "arguments": [
+        2,
+        5,
+        -1,
+        3,
+        12,
+        1,
+        12
+      ],
+      "indices": [
+        3,
+        4,
+        10,
+        8
+      ],
+      "scoreBits": "0080e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        -3,
+        3,
+        -3,
+        3,
+        4,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        0.0,
+        85.0,
+        70.0,
+        70.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        70.0,
+        85.0,
+        70.0,
+        -1e+16
+      ],
+      "arguments": [
+        5,
+        3,
+        -1,
+        -4,
+        8,
+        7,
+        14
+      ],
+      "indices": [
+        1,
+        5,
+        9,
+        7
+      ],
+      "scoreBits": "000000000000f03f",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        1.0,
+        1.0,
+        1e+16,
+        -10000.0,
+        -1e+16
+      ],
+      "secondScores": [
+        85.0,
+        0.0,
+        -1e+16,
+        1e+16,
+        0.0,
+        70.0
+      ],
+      "arguments": [
+        -1,
+        1,
+        0,
+        4,
+        4,
+        4,
+        16
+      ],
+      "indices": [
+        5,
+        3,
+        5,
+        4
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        85.0
+      ],
+      "secondScores": [
+        85.0,
+        0.0,
+        0.0,
+        -1e+16
+      ],
+      "arguments": [
+        0,
+        2,
+        5,
+        4,
+        15,
+        4,
+        14
+      ],
+      "indices": [
+        6,
+        5,
+        8,
+        12
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        2,
+        4,
+        -3,
+        -1,
+        -3,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        -3.25
+      ],
+      "secondScores": [
+        -1e+16,
+        -10000.0,
+        1e+16,
+        1e+16,
+        85.0,
+        1e+16,
+        70.0,
+        -3.25
+      ],
+      "arguments": [
+        -1,
+        3,
+        -1,
+        2,
+        6,
+        4,
+        13
+      ],
+      "indices": [
+        4,
+        2,
+        6,
+        4
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        1e+16,
+        85.0,
+        1.0,
+        0.0,
+        70.0,
+        0.0
+      ],
+      "secondScores": [
+        0.0,
+        0.0,
+        1.0,
+        -3.25,
+        85.0,
+        85.0,
+        -10000.0
+      ],
+      "arguments": [
+        5,
+        -2,
+        0,
+        0,
+        4,
+        -4,
+        -2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1e+16,
+        -3.25,
+        -1e+16
+      ],
+      "secondScores": [],
+      "arguments": [
+        2,
+        0,
+        4,
+        -2,
+        5,
+        6,
+        11
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        5,
+        -1,
+        -2,
+        8,
+        2,
+        6
+      ],
+      "indices": [
+        -2,
+        -2,
+        4,
+        2
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        0.0
+      ],
+      "secondScores": [
+        1e+16,
+        -10000.0,
+        85.0,
+        -10000.0,
+        1e+16
+      ],
+      "arguments": [
+        5,
+        5,
+        -1,
+        3,
+        13,
+        -2,
+        7
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        0.0,
+        85.0
+      ],
+      "secondScores": [
+        -10000.0,
+        85.0,
+        85.0,
+        0.0,
+        1e+16,
+        -1e+16,
+        -1e+16,
+        -3.25
+      ],
+      "arguments": [
+        3,
+        3,
+        3,
+        1,
+        3,
+        5,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        -1e+16,
+        1e+16
+      ],
+      "secondScores": [
+        70.0,
+        1.0,
+        85.0,
+        -10000.0
+      ],
+      "arguments": [
+        4,
+        1,
+        0,
+        -4,
+        1,
+        6,
+        13
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        1,
+        2,
+        -2,
+        0,
+        -2,
+        1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        -10000.0,
+        0.0,
+        70.0
+      ],
+      "arguments": [
+        2,
+        4,
+        4,
+        -4,
+        7,
+        -4,
+        5
+      ],
+      "indices": [
+        -4,
+        -3,
+        2,
+        5
+      ],
+      "scoreBits": "0000000000000040",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        1.0,
+        -10000.0,
+        0.0,
+        -1e+16,
+        -10000.0,
+        1.0
+      ],
+      "secondScores": [
+        -3.25
+      ],
+      "arguments": [
+        5,
+        3,
+        1,
+        -1,
+        8,
+        2,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [],
+      "arguments": [
+        1,
+        -1,
+        0,
+        -2,
+        0,
+        6,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1.0
+      ],
+      "arguments": [
+        2,
+        4,
+        -1,
+        3,
+        15,
+        -4,
+        -1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        70.0,
+        -3.25,
+        85.0,
+        0.0,
+        1.0,
+        70.0
+      ],
+      "secondScores": [
+        85.0,
+        0.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        -2,
+        -1,
+        -1,
+        1,
+        -1,
+        9
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        -3.25,
+        1.0,
+        1e+16,
+        85.0,
+        -1e+16,
+        70.0,
+        -1e+16
+      ],
+      "secondScores": [
+        85.0
+      ],
+      "arguments": [
+        2,
+        -2,
+        4,
+        0,
+        6,
+        -4,
+        5
+      ],
+      "indices": [
+        2,
+        3,
+        2,
+        5
+      ],
+      "scoreBits": "0080e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        -1e+16,
+        -10000.0,
+        0.0,
+        -3.25
+      ],
+      "secondScores": [
+        70.0,
+        1e+16,
+        -3.25,
+        85.0,
+        -3.25,
+        1.0,
+        0.0,
+        1e+16
+      ],
+      "arguments": [
+        5,
+        0,
+        4,
+        -2,
+        5,
+        4,
+        15
+      ],
+      "indices": [
+        0,
+        4,
+        5,
+        8
+      ],
+      "scoreBits": "9c6ce03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        2,
+        -1,
+        1,
+        2,
+        9,
+        3,
+        3
+      ],
+      "indices": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "scoreBits": "0000000000000840",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0
+      ],
+      "secondScores": [
+        -1e+16,
+        1.0,
+        -3.25,
+        1e+16
+      ],
+      "arguments": [
+        2,
+        5,
+        4,
+        0,
+        5,
+        4,
+        15
+      ],
+      "indices": [
+        0,
+        1,
+        7,
+        10
+      ],
+      "scoreBits": "2a80e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -1e+16,
+        -3.25,
+        1.0,
+        0.0
+      ],
+      "secondScores": [
+        1.0,
+        70.0,
+        0.0,
+        -1e+16,
+        85.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        -2,
+        0,
+        -3,
+        7,
+        4,
+        5
+      ],
+      "indices": [
+        8,
+        6,
+        5,
+        4
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        -10000.0
+      ],
+      "arguments": [
+        -1,
+        1,
+        -1,
+        -2,
+        2,
+        5,
+        15
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        5,
+        4,
+        -4,
+        4,
+        -1,
+        11
+      ],
+      "indices": [
+        -4,
+        -2,
+        4,
+        7
+      ],
+      "scoreBits": "0000000000001840",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        85.0,
+        -3.25,
+        1e+16,
+        70.0,
+        -1e+16
+      ],
+      "secondScores": [
+        1.0,
+        70.0,
+        -10000.0,
+        1.0,
+        85.0
+      ],
+      "arguments": [
+        4,
+        -1,
+        5,
+        0,
+        5,
+        7,
+        9
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1e+16,
+        85.0,
+        -3.25,
+        85.0,
+        0.0,
+        1e+16
+      ],
+      "secondScores": [
+        -10000.0,
+        1.0,
+        85.0,
+        -3.25,
+        0.0,
+        -1e+16
+      ],
+      "arguments": [
+        1,
+        -3,
+        2,
+        1,
+        7,
+        1,
+        10
+      ],
+      "indices": [
+        5,
+        5,
+        3,
+        4
+      ],
+      "scoreBits": "0000000000d86440",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16
+      ],
+      "secondScores": [],
+      "arguments": [
+        3,
+        5,
+        0,
+        -4,
+        7,
+        -2,
+        -1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        4,
+        1,
+        0,
+        2,
+        14,
+        -2,
+        7
+      ],
+      "indices": [
+        2,
+        5,
+        7,
+        6
+      ],
+      "scoreBits": "0000000000001040",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        1e+16,
+        70.0
+      ],
+      "secondScores": [
+        85.0,
+        1e+16,
+        -10000.0
+      ],
+      "arguments": [
+        2,
+        1,
+        5,
+        2,
+        12,
+        0,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        85.0
+      ],
+      "secondScores": [
+        85.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        4,
+        -1,
+        3,
+        15,
+        5,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        70.0,
+        1.0,
+        0.0
+      ],
+      "secondScores": [
+        -10000.0,
+        -3.25,
+        70.0
+      ],
+      "arguments": [
+        3,
+        -3,
+        5,
+        2,
+        2,
+        5,
+        10
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        1,
+        3,
+        4,
+        -4,
+        0,
+        5,
+        11
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        0.0,
+        1e+16,
+        85.0,
+        1e+16,
+        70.0,
+        0.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        5,
+        2,
+        0,
+        1,
+        6,
+        7,
+        10
+      ],
+      "indices": [
+        1,
+        5,
+        8,
+        7
+      ],
+      "scoreBits": "15c0d0d335a55a43",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        70.0,
+        -1e+16,
+        1.0,
+        1e+16,
+        -10000.0,
+        1e+16
+      ],
+      "secondScores": [
+        70.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        -3,
+        -1,
+        4,
+        10,
+        -4,
+        7
+      ],
+      "indices": [
+        8,
+        8,
+        6,
+        4
+      ],
+      "scoreBits": "0080e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1e+16,
+        1.0,
+        -3.25,
+        0.0
+      ],
+      "arguments": [
+        0,
+        -2,
+        -1,
+        -2,
+        6,
+        3,
+        10
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        -1,
+        -1,
+        -1,
+        2,
+        12,
+        7,
+        15
+      ],
+      "indices": [
+        11,
+        9,
+        9,
+        7
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        -10000.0,
+        1e+16,
+        70.0
+      ],
+      "secondScores": [
+        -1e+16,
+        1.0,
+        -3.25,
+        0.0,
+        -3.25
+      ],
+      "arguments": [
+        -1,
+        4,
+        4,
+        3,
+        3,
+        0,
+        11
+      ],
+      "indices": [
+        3,
+        1,
+        6,
+        9
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -10000.0
+      ],
+      "secondScores": [
+        -3.25,
+        -1e+16
+      ],
+      "arguments": [
+        4,
+        0,
+        4,
+        1,
+        12,
+        -1,
+        8
+      ],
+      "indices": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "scoreBits": "000000000088d3c0",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        85.0,
+        70.0
+      ],
+      "secondScores": [
+        70.0,
+        -10000.0,
+        -3.25
+      ],
+      "arguments": [
+        -1,
+        2,
+        0,
+        -4,
+        -4,
+        2,
+        12
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        5,
+        -1,
+        2,
+        4,
+        4,
+        13
+      ],
+      "indices": [
+        2,
+        2,
+        8,
+        6
+      ],
+      "scoreBits": "000000000000f03f",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        0.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        3,
+        0,
+        0,
+        3,
+        10,
+        2,
+        7
+      ],
+      "indices": [
+        3,
+        5,
+        6,
+        5
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        0.0,
+        -1e+16,
+        1.0,
+        70.0,
+        0.0
+      ],
+      "secondScores": [
+        1e+16,
+        1.0,
+        -10000.0
+      ],
+      "arguments": [
+        3,
+        5,
+        -1,
+        1,
+        10,
+        0,
+        0
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        85.0,
+        1e+16
+      ],
+      "arguments": [
+        2,
+        4,
+        4,
+        3,
+        14,
+        1,
+        7
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        2,
+        5,
+        2,
+        8,
+        -2,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        -10000.0,
+        -10000.0
+      ],
+      "secondScores": [
+        0.0
+      ],
+      "arguments": [
+        3,
+        0,
+        2,
+        -4,
+        -2,
+        2,
+        11
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "secondScores": [
+        -3.25,
+        -10000.0,
+        70.0,
+        70.0,
+        1.0,
+        1.0,
+        70.0
+      ],
+      "arguments": [
+        3,
+        -2,
+        -1,
+        0,
+        5,
+        7,
+        7
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        0.0,
+        -3.25
+      ],
+      "secondScores": [
+        70.0
+      ],
+      "arguments": [
+        -1,
+        4,
+        2,
+        3,
+        8,
+        -3,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        -3,
+        1,
+        3,
+        13,
+        4,
+        11
+      ],
+      "indices": [
+        8,
+        6,
+        4,
+        4
+      ],
+      "scoreBits": "000000000000f03f",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        85.0,
+        0.0,
+        1.0,
+        85.0,
+        0.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        -2,
+        -1,
+        2,
+        4,
+        1,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        70.0,
+        70.0,
+        1.0,
+        70.0,
+        1e+16,
+        -3.25,
+        85.0
+      ],
+      "secondScores": [
+        85.0,
+        1.0,
+        85.0
+      ],
+      "arguments": [
+        2,
+        -1,
+        2,
+        1,
+        11,
+        -1,
+        1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        85.0,
+        0.0,
+        -3.25,
+        -1e+16
+      ],
+      "secondScores": [
+        -1e+16,
+        85.0,
+        -3.25,
+        0.0,
+        -3.25
+      ],
+      "arguments": [
+        -1,
+        -3,
+        -1,
+        2,
+        8,
+        6,
+        13
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        0,
+        4,
+        -4,
+        3,
+        -2,
+        2
+      ],
+      "indices": [
+        -4,
+        -2,
+        -1,
+        2
+      ],
+      "scoreBits": "0000000000001040",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        1.0,
+        -1e+16
+      ],
+      "secondScores": [],
+      "arguments": [
+        -1,
+        -2,
+        0,
+        1,
+        9,
+        4,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        85.0,
+        -3.25,
+        1.0,
+        1e+16,
+        1e+16,
+        -1e+16,
+        1e+16
+      ],
+      "secondScores": [
+        -10000.0,
+        -3.25,
+        1.0,
+        70.0,
+        1e+16,
+        -1e+16,
+        -3.25,
+        -3.25
+      ],
+      "arguments": [
+        3,
+        5,
+        3,
+        2,
+        14,
+        1,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -1e+16,
+        1.0
+      ],
+      "secondScores": [
+        -10000.0,
+        -1e+16,
+        -1e+16
+      ],
+      "arguments": [
+        4,
+        3,
+        1,
+        -2,
+        5,
+        -4,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        -2,
+        2,
+        0,
+        5,
+        1,
+        10
+      ],
+      "indices": [
+        0,
+        4,
+        3,
+        4
+      ],
+      "scoreBits": "0000000000001c40",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0
+      ],
+      "secondScores": [
+        1.0,
+        85.0,
+        0.0,
+        85.0
+      ],
+      "arguments": [
+        1,
+        2,
+        2,
+        4,
+        4,
+        7,
+        15
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -10000.0,
+        1e+16
+      ],
+      "secondScores": [
+        -3.25,
+        85.0
+      ],
+      "arguments": [
+        3,
+        4,
+        2,
+        0,
+        3,
+        1,
+        3
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        1e+16,
+        70.0,
+        0.0,
+        1.0,
+        85.0,
+        -3.25
+      ],
+      "secondScores": [
+        -3.25,
+        1.0,
+        -3.25,
+        -1e+16,
+        85.0,
+        -3.25,
+        1.0,
+        85.0
+      ],
+      "arguments": [
+        5,
+        2,
+        3,
+        -3,
+        2,
+        1,
+        6
+      ],
+      "indices": [
+        -3,
+        1,
+        4,
+        6
+      ],
+      "scoreBits": "0000000000006340",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        4,
+        -3,
+        1,
+        -2,
+        10,
+        2,
+        3
+      ],
+      "indices": [
+        1,
+        4,
+        2,
+        2
+      ],
+      "scoreBits": "0000000000001440",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        -3.25
+      ],
+      "secondScores": [
+        1e+16,
+        85.0,
+        -10000.0,
+        -3.25,
+        0.0
+      ],
+      "arguments": [
+        5,
+        -3,
+        4,
+        1,
+        5,
+        4,
+        16
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        85.0,
+        1e+16,
+        70.0,
+        85.0
+      ],
+      "secondScores": [
+        -1e+16,
+        70.0,
+        1.0,
+        -10000.0,
+        0.0,
+        1e+16,
+        -1e+16
+      ],
+      "arguments": [
+        -1,
+        0,
+        5,
+        -3,
+        7,
+        7,
+        15
+      ],
+      "indices": [
+        8,
+        6,
+        7,
+        11
+      ],
+      "scoreBits": "6493e03779c341c3",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        0.0,
+        1e+16,
+        -10000.0
+      ],
+      "secondScores": [
+        -10000.0,
+        1e+16,
+        -1e+16,
+        -10000.0
+      ],
+      "arguments": [
+        5,
+        3,
+        -1,
+        1,
+        10,
+        4,
+        10
+      ],
+      "indices": [
+        1,
+        5,
+        9,
+        7
+      ],
+      "scoreBits": "3c76e03779c35143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        -1,
+        0,
+        -3,
+        6,
+        1,
+        3
+      ],
+      "indices": [
+        4,
+        2,
+        2,
+        1
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        85.0,
+        -1e+16,
+        1e+16,
+        0.0,
+        -3.25,
+        -3.25,
+        70.0
+      ],
+      "secondScores": [
+        0.0,
+        85.0,
+        85.0,
+        85.0,
+        0.0,
+        1.0,
+        -1e+16,
+        -10000.0
+      ],
+      "arguments": [
+        0,
+        2,
+        4,
+        -2,
+        6,
+        -3,
+        9
+      ],
+      "indices": [
+        3,
+        2,
+        5,
+        8
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        85.0,
+        70.0,
+        -10000.0
+      ],
+      "secondScores": [
+        -1e+16,
+        -10000.0,
+        85.0,
+        85.0,
+        70.0
+      ],
+      "arguments": [
+        2,
+        1,
+        3,
+        4,
+        7,
+        -4,
+        -3
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        -10000.0,
+        -1e+16,
+        1e+16,
+        1e+16,
+        85.0,
+        85.0
+      ],
+      "secondScores": [
+        85.0
+      ],
+      "arguments": [
+        1,
+        2,
+        2,
+        -3,
+        6,
+        2,
+        2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        2,
+        0,
+        4,
+        15,
+        -1,
+        2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        -1e+16,
+        70.0,
+        1.0,
+        -10000.0,
+        -3.25,
+        70.0
+      ],
+      "secondScores": [
+        70.0,
+        0.0
+      ],
+      "arguments": [
+        0,
+        1,
+        4,
+        0,
+        3,
+        1,
+        10
+      ],
+      "indices": [
+        0,
+        -1,
+        1,
+        4
+      ],
+      "scoreBits": "0000000000805140",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        70.0,
+        -10000.0,
+        85.0,
+        70.0,
+        1.0
+      ],
+      "secondScores": [
+        0.0,
+        70.0,
+        1.0,
+        70.0,
+        0.0,
+        -10000.0,
+        70.0
+      ],
+      "arguments": [
+        1,
+        1,
+        2,
+        -3,
+        2,
+        -1,
+        4
+      ],
+      "indices": [
+        -3,
+        -3,
+        -1,
+        0
+      ],
+      "scoreBits": "0000000000606340",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        3,
+        2,
+        2,
+        -2,
+        7,
+        1,
+        1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        -2,
+        0,
+        0,
+        3,
+        7,
+        16
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        -1e+16
+      ],
+      "secondScores": [
+        -1e+16
+      ],
+      "arguments": [
+        0,
+        0,
+        3,
+        3,
+        7,
+        3,
+        7
+      ],
+      "indices": [
+        4,
+        3,
+        4,
+        6
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        -3.25,
+        1e+16,
+        -3.25,
+        0.0
+      ],
+      "secondScores": [
+        70.0,
+        1.0,
+        70.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "arguments": [
+        1,
+        -3,
+        4,
+        -3,
+        3,
+        2,
+        11
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        1.0,
+        1e+16,
+        85.0,
+        70.0
+      ],
+      "secondScores": [
+        -1e+16,
+        85.0,
+        70.0,
+        1e+16,
+        0.0
+      ],
+      "arguments": [
+        1,
+        -2,
+        3,
+        4,
+        14,
+        -2,
+        7
+      ],
+      "indices": [
+        6,
+        6,
+        5,
+        7
+      ],
+      "scoreBits": "0080e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        0,
+        3,
+        3,
+        15,
+        -3,
+        8
+      ],
+      "indices": [
+        3,
+        1,
+        2,
+        4
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        1e+16,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "secondScores": [
+        70.0,
+        1e+16,
+        1e+16,
+        70.0,
+        0.0
+      ],
+      "arguments": [
+        4,
+        4,
+        -1,
+        -1,
+        6,
+        6,
+        16
+      ],
+      "indices": [
+        0,
+        3,
+        8,
+        6
+      ],
+      "scoreBits": "0080e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        1e+16,
+        1e+16,
+        -3.25
+      ],
+      "secondScores": [
+        1e+16,
+        0.0,
+        0.0,
+        1e+16
+      ],
+      "arguments": [
+        2,
+        -3,
+        2,
+        0,
+        3,
+        6,
+        12
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        -1e+16,
+        -1e+16,
+        1.0,
+        70.0,
+        -1e+16
+      ],
+      "secondScores": [
+        85.0,
+        -3.25,
+        85.0,
+        1.0
+      ],
+      "arguments": [
+        2,
+        2,
+        4,
+        -1,
+        2,
+        3,
+        13
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "ac7fe03779c341c3",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        2,
+        4,
+        -1,
+        3,
+        4,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        85.0,
+        1.0,
+        1.0,
+        -10000.0,
+        -10000.0
+      ],
+      "secondScores": [
+        0.0
+      ],
+      "arguments": [
+        4,
+        5,
+        5,
+        3,
+        8,
+        0,
+        11
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        -1e+16,
+        -3.25
+      ],
+      "secondScores": [
+        -1e+16,
+        70.0
+      ],
+      "arguments": [
+        2,
+        -1,
+        -1,
+        3,
+        11,
+        -3,
+        9
+      ],
+      "indices": [
+        6,
+        7,
+        7,
+        5
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        1e+16,
+        70.0,
+        -3.25,
+        -1e+16
+      ],
+      "secondScores": [
+        1e+16
+      ],
+      "arguments": [
+        -1,
+        2,
+        4,
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        2,
+        -3,
+        3,
+        1,
+        9,
+        -1,
+        1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        1.0,
+        -3.25,
+        70.0,
+        -10000.0,
+        70.0
+      ],
+      "secondScores": [
+        1e+16,
+        -10000.0,
+        -1e+16
+      ],
+      "arguments": [
+        5,
+        3,
+        4,
+        3,
+        4,
+        7,
+        12
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [],
+      "arguments": [
+        3,
+        4,
+        3,
+        -4,
+        4,
+        6,
+        18
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        -10000.0
+      ],
+      "secondScores": [
+        70.0,
+        -3.25,
+        1.0,
+        70.0,
+        1.0,
+        1.0,
+        -3.25,
+        -10000.0
+      ],
+      "arguments": [
+        0,
+        0,
+        1,
+        3,
+        12,
+        -4,
+        -4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        4,
+        3,
+        -3,
+        -2,
+        0,
+        10
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        0.0,
+        -10000.0
+      ],
+      "secondScores": [
+        -3.25,
+        -1e+16
+      ],
+      "arguments": [
+        1,
+        5,
+        0,
+        0,
+        5,
+        -1,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        -1e+16,
+        70.0
+      ],
+      "secondScores": [
+        0.0,
+        0.0,
+        -1e+16
+      ],
+      "arguments": [
+        3,
+        3,
+        3,
+        3,
+        9,
+        -4,
+        0
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        85.0,
+        70.0,
+        0.0,
+        -3.25,
+        -10000.0,
+        -1e+16,
+        -10000.0
+      ],
+      "secondScores": [
+        -1e+16,
+        1.0,
+        1e+16,
+        70.0,
+        -10000.0,
+        -10000.0
+      ],
+      "arguments": [
+        -1,
+        3,
+        1,
+        1,
+        10,
+        1,
+        6
+      ],
+      "indices": [
+        1,
+        -1,
+        3,
+        3
+      ],
+      "scoreBits": "0080e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        3,
+        4,
+        4,
+        15,
+        7,
+        10
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        0.0,
+        1e+16,
+        -1e+16
+      ],
+      "arguments": [
+        4,
+        5,
+        0,
+        -1,
+        11,
+        7,
+        9
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        70.0,
+        -1e+16,
+        -10000.0,
+        -1e+16,
+        85.0,
+        1.0,
+        70.0
+      ],
+      "arguments": [
+        0,
+        -3,
+        1,
+        -2,
+        4,
+        5,
+        13
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        1.0,
+        -10000.0,
+        70.0,
+        -3.25,
+        0.0
+      ],
+      "secondScores": [
+        0.0
+      ],
+      "arguments": [
+        -1,
+        0,
+        -1,
+        -2,
+        10,
+        5,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        -3,
+        0,
+        -3,
+        5,
+        -3,
+        9
+      ],
+      "indices": [
+        0,
+        0,
+        -2,
+        -3
+      ],
+      "scoreBits": "000000000000f03f",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        70.0,
+        1e+16,
+        1.0,
+        1e+16
+      ],
+      "secondScores": [
+        1.0,
+        1e+16,
+        1.0,
+        85.0,
+        0.0,
+        0.0,
+        85.0,
+        1e+16
+      ],
+      "arguments": [
+        1,
+        0,
+        5,
+        2,
+        5,
+        3,
+        3
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        -3.25
+      ],
+      "secondScores": [],
+      "arguments": [
+        1,
+        0,
+        3,
+        1,
+        5,
+        7,
+        17
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        70.0
+      ],
+      "secondScores": [
+        1e+16,
+        -10000.0
+      ],
+      "arguments": [
+        0,
+        -3,
+        3,
+        3,
+        10,
+        2,
+        13
+      ],
+      "indices": [
+        5,
+        4,
+        2,
+        4
+      ],
+      "scoreBits": "786ce03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [],
+      "arguments": [
+        2,
+        -1,
+        2,
+        3,
+        15,
+        2,
+        13
+      ],
+      "indices": [
+        3,
+        4,
+        4,
+        5
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        1.0,
+        -3.25
+      ],
+      "secondScores": [
+        -10000.0,
+        1e+16,
+        1.0,
+        70.0
+      ],
+      "arguments": [
+        4,
+        2,
+        2,
+        -3,
+        3,
+        1,
+        7
+      ],
+      "indices": [
+        -2,
+        1,
+        4,
+        5
+      ],
+      "scoreBits": "0000000000f05040",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        -10000.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "secondScores": [
+        0.0,
+        -1e+16,
+        1.0,
+        0.0,
+        70.0,
+        0.0,
+        1e+16
+      ],
+      "arguments": [
+        4,
+        -2,
+        1,
+        2,
+        8,
+        5,
+        8
+      ],
+      "indices": [
+        3,
+        6,
+        5,
+        5
+      ],
+      "scoreBits": "000000000087c3c0",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        85.0,
+        -3.25,
+        -1e+16,
+        1.0,
+        85.0,
+        -1e+16,
+        1.0
+      ],
+      "arguments": [
+        5,
+        -2,
+        3,
+        4,
+        5,
+        1,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        5,
+        4,
+        -4,
+        2,
+        -1,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        0.0,
+        0.0
+      ],
+      "secondScores": [
+        -3.25,
+        1.0,
+        0.0,
+        0.0,
+        1e+16,
+        0.0,
+        -10000.0
+      ],
+      "arguments": [
+        1,
+        -1,
+        0,
+        0,
+        6,
+        1,
+        2
+      ],
+      "indices": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        1e+16,
+        -10000.0,
+        85.0,
+        -10000.0,
+        -1e+16,
+        1.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        3,
+        -2,
+        3,
+        3,
+        4,
+        4,
+        9
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        -3.25
+      ],
+      "secondScores": [
+        85.0,
+        85.0,
+        -1e+16,
+        1.0
+      ],
+      "arguments": [
+        3,
+        1,
+        3,
+        -4,
+        5,
+        5,
+        7
+      ],
+      "indices": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "scoreBits": "ab7fe03779c341c3",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        -1,
+        -1,
+        -3,
+        6,
+        -3,
+        5
+      ],
+      "indices": [
+        1,
+        -1,
+        -1,
+        -3
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        85.0,
+        1.0,
+        0.0,
+        -1e+16,
+        1e+16,
+        0.0,
+        70.0
+      ],
+      "secondScores": [
+        -3.25,
+        1.0,
+        1.0,
+        1.0,
+        -10000.0,
+        85.0,
+        70.0
+      ],
+      "arguments": [
+        2,
+        -3,
+        4,
+        0,
+        7,
+        1,
+        7
+      ],
+      "indices": [
+        5,
+        6,
+        4,
+        7
+      ],
+      "scoreBits": "c66ce03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -10000.0,
+        -3.25,
+        0.0,
+        85.0,
+        0.0
+      ],
+      "secondScores": [
+        -3.25,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        -1e+16,
+        85.0
+      ],
+      "arguments": [
+        2,
+        0,
+        3,
+        -1,
+        2,
+        -4,
+        3
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "e6a6e03779c341c3",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        -3.25,
+        85.0,
+        1e+16,
+        -1e+16
+      ],
+      "secondScores": [
+        1e+16,
+        -3.25,
+        0.0,
+        0.0,
+        0.0,
+        70.0,
+        -10000.0
+      ],
+      "arguments": [
+        0,
+        0,
+        4,
+        -3,
+        -3,
+        -1,
+        6
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        2,
+        0,
+        -4,
+        -4,
+        4,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        0.0,
+        1e+16,
+        1e+16
+      ],
+      "secondScores": [
+        0.0,
+        -10000.0,
+        0.0
+      ],
+      "arguments": [
+        -1,
+        -3,
+        2,
+        4,
+        6,
+        -1,
+        0
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        -1e+16,
+        -1e+16,
+        1.0,
+        -3.25,
+        70.0
+      ],
+      "secondScores": [
+        70.0,
+        0.0,
+        1e+16,
+        85.0,
+        -1e+16,
+        85.0,
+        85.0,
+        70.0
+      ],
+      "arguments": [
+        0,
+        -1,
+        0,
+        4,
+        8,
+        -2,
+        6
+      ],
+      "indices": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -3.25,
+        -1e+16,
+        70.0
+      ],
+      "secondScores": [
+        85.0,
+        70.0,
+        -1e+16,
+        70.0,
+        1.0,
+        -10000.0,
+        -10000.0,
+        -3.25
+      ],
+      "arguments": [
+        1,
+        -2,
+        5,
+        0,
+        6,
+        7,
+        11
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        5,
+        5,
+        -3,
+        6,
+        7,
+        15
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "0000000000001440",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [],
+      "arguments": [
+        2,
+        -1,
+        1,
+        -1,
+        3,
+        -1,
+        7
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        0.0,
+        1e+16,
+        -10000.0
+      ],
+      "secondScores": [
+        1e+16,
+        -1e+16,
+        1.0
+      ],
+      "arguments": [
+        4,
+        1,
+        5,
+        3,
+        14,
+        -3,
+        -2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16
+      ],
+      "secondScores": [
+        -10000.0,
+        1e+16,
+        1e+16
+      ],
+      "arguments": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        -2,
+        9
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        -1,
+        5,
+        -3,
+        4,
+        1,
+        1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        1e+16
+      ],
+      "secondScores": [
+        70.0,
+        85.0,
+        70.0,
+        70.0,
+        1.0,
+        0.0
+      ],
+      "arguments": [
+        4,
+        2,
+        4,
+        1,
+        3,
+        5,
+        14
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        1.0,
+        85.0,
+        70.0,
+        1e+16,
+        1.0,
+        -10000.0
+      ],
+      "secondScores": [
+        85.0
+      ],
+      "arguments": [
+        1,
+        5,
+        0,
+        2,
+        12,
+        4,
+        14
+      ],
+      "indices": [
+        6,
+        6,
+        12,
+        11
+      ],
+      "scoreBits": "0080e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        1e+16,
+        1.0,
+        70.0,
+        1.0,
+        1.0,
+        1e+16,
+        1.0
+      ],
+      "secondScores": [
+        0.0,
+        -3.25,
+        70.0,
+        -1e+16
+      ],
+      "arguments": [
+        3,
+        5,
+        0,
+        1,
+        13,
+        4,
+        15
+      ],
+      "indices": [
+        1,
+        3,
+        9,
+        8
+      ],
+      "scoreBits": "2480e03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        -3,
+        0,
+        4,
+        9,
+        -3,
+        3
+      ],
+      "indices": [
+        4,
+        2,
+        0,
+        -1
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        85.0,
+        1.0,
+        85.0,
+        1.0,
+        -1e+16,
+        -10000.0
+      ],
+      "secondScores": [
+        1e+16
+      ],
+      "arguments": [
+        0,
+        -2,
+        1,
+        3,
+        15,
+        -4,
+        0
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        1e+16,
+        85.0,
+        0.0,
+        1.0,
+        -1e+16,
+        -10000.0
+      ],
+      "secondScores": [
+        -10000.0
+      ],
+      "arguments": [
+        1,
+        -3,
+        0,
+        -3,
+        -1,
+        5,
+        16
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        0.0,
+        1.0,
+        70.0,
+        1.0,
+        -10000.0,
+        85.0
+      ],
+      "secondScores": [
+        0.0,
+        85.0,
+        -1e+16,
+        70.0
+      ],
+      "arguments": [
+        3,
+        -3,
+        3,
+        4,
+        10,
+        2,
+        10
+      ],
+      "indices": [
+        5,
+        7,
+        5,
+        7
+      ],
+      "scoreBits": "0000000000a06140",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        2,
+        4,
+        0,
+        4,
+        14,
+        -1,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        1.0,
+        1e+16,
+        -3.25,
+        0.0,
+        0.0,
+        85.0,
+        -3.25
+      ],
+      "secondScores": [
+        -3.25
+      ],
+      "arguments": [
+        2,
+        2,
+        4,
+        4,
+        8,
+        -3,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0
+      ],
+      "secondScores": [
+        70.0,
+        70.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        -1,
+        4,
+        4,
+        4,
+        -3,
+        7
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        1e+16
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        -10000.0,
+        85.0,
+        1e+16
+      ],
+      "arguments": [
+        3,
+        0,
+        2,
+        -2,
+        10,
+        -4,
+        1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        2,
+        4,
+        3,
+        11,
+        -1,
+        1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        -3.25
+      ],
+      "arguments": [
+        4,
+        4,
+        0,
+        -3,
+        -1,
+        -3,
+        -1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        85.0,
+        85.0,
+        -1e+16,
+        70.0,
+        1.0,
+        -1e+16,
+        85.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        5,
+        5,
+        5,
+        1,
+        4,
+        5,
+        5
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16,
+        85.0,
+        70.0,
+        -1e+16
+      ],
+      "secondScores": [
+        0.0,
+        -10000.0,
+        -10000.0,
+        -10000.0,
+        1.0
+      ],
+      "arguments": [
+        0,
+        2,
+        3,
+        0,
+        11,
+        -4,
+        1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        3,
+        0,
+        2,
+        10,
+        2,
+        14
+      ],
+      "indices": [
+        2,
+        6,
+        10,
+        9
+      ],
+      "scoreBits": "0000000000001440",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        -1e+16,
+        -1e+16,
+        1e+16,
+        1e+16,
+        -1e+16,
+        -10000.0,
+        -10000.0
+      ],
+      "secondScores": [
+        -10000.0,
+        1e+16
+      ],
+      "arguments": [
+        2,
+        4,
+        1,
+        -3,
+        1,
+        -3,
+        2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -1e+16,
+        70.0,
+        70.0
+      ],
+      "secondScores": [
+        70.0,
+        -3.25,
+        -10000.0
+      ],
+      "arguments": [
+        -1,
+        -2,
+        -1,
+        3,
+        15,
+        -3,
+        6
+      ],
+      "indices": [
+        3,
+        1,
+        0,
+        -2
+      ],
+      "scoreBits": "0000000000000000",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        70.0,
+        85.0,
+        85.0,
+        -3.25,
+        -1e+16
+      ],
+      "secondScores": [
+        0.0,
+        0.0,
+        -10000.0,
+        -3.25,
+        -3.25,
+        -1e+16,
+        0.0,
+        70.0
+      ],
+      "arguments": [
+        1,
+        1,
+        3,
+        -3,
+        1,
+        -3,
+        2
+      ],
+      "indices": [
+        -3,
+        -3,
+        -1,
+        1
+      ],
+      "scoreBits": "00000000a089d3c0",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        3,
+        1,
+        4,
+        1,
+        8,
+        -3,
+        6
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [],
+      "arguments": [
+        -1,
+        0,
+        5,
+        0,
+        2,
+        5,
+        11
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        1.0
+      ],
+      "secondScores": [
+        -1e+16,
+        -10000.0,
+        0.0,
+        85.0,
+        70.0,
+        -10000.0,
+        -1e+16
+      ],
+      "arguments": [
+        4,
+        -3,
+        1,
+        -1,
+        0,
+        1,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -3.25
+      ],
+      "secondScores": [
+        70.0,
+        -1e+16,
+        1.0,
+        -10000.0,
+        1.0,
+        -10000.0
+      ],
+      "arguments": [
+        5,
+        0,
+        1,
+        -4,
+        6,
+        3,
+        9
+      ],
+      "indices": [
+        -2,
+        2,
+        3,
+        3
+      ],
+      "scoreBits": "0000000000805140",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        5,
+        1,
+        5,
+        -2,
+        9,
+        4,
+        10
+      ],
+      "indices": [
+        -2,
+        2,
+        4,
+        8
+      ],
+      "scoreBits": "0000000000001c40",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        85.0,
+        1e+16,
+        -3.25,
+        -3.25
+      ],
+      "secondScores": [
+        -10000.0
+      ],
+      "arguments": [
+        -1,
+        -2,
+        4,
+        1,
+        13,
+        4,
+        7
+      ],
+      "indices": [
+        7,
+        5,
+        4,
+        7
+      ],
+      "scoreBits": "000000000088c3c0",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        -1e+16,
+        1e+16
+      ],
+      "secondScores": [
+        1e+16,
+        -3.25,
+        70.0,
+        -1e+16,
+        -3.25,
+        70.0,
+        1.0
+      ],
+      "arguments": [
+        -1,
+        5,
+        3,
+        -4,
+        -4,
+        -2,
+        5
+      ],
+      "indices": [
+        -4,
+        -6,
+        0,
+        2
+      ],
+      "scoreBits": "df7fe03779c341c3",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        -3.25,
+        -10000.0
+      ],
+      "secondScores": [
+        1.0,
+        1e+16,
+        -1e+16,
+        85.0
+      ],
+      "arguments": [
+        0,
+        2,
+        5,
+        -1,
+        -1,
+        4,
+        16
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        2,
+        4,
+        5,
+        4,
+        16,
+        6,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        -1e+16,
+        -10000.0,
+        1e+16,
+        -3.25,
+        85.0,
+        -3.25,
+        70.0
+      ],
+      "secondScores": [
+        -3.25,
+        -10000.0,
+        -10000.0,
+        -10000.0,
+        -10000.0,
+        1e+16,
+        1e+16
+      ],
+      "arguments": [
+        1,
+        3,
+        2,
+        2,
+        4,
+        -2,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        1e+16
+      ],
+      "secondScores": [
+        -10000.0,
+        -1e+16
+      ],
+      "arguments": [
+        2,
+        -2,
+        5,
+        4,
+        7,
+        -4,
+        -3
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        70.0,
+        -3.25,
+        1e+16
+      ],
+      "secondScores": [
+        -3.25
+      ],
+      "arguments": [
+        5,
+        0,
+        1,
+        -4,
+        -2,
+        4,
+        9
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [],
+      "arguments": [
+        1,
+        0,
+        5,
+        -3,
+        4,
+        -1,
+        5
+      ],
+      "indices": [
+        -2,
+        -2,
+        -1,
+        3
+      ],
+      "scoreBits": "000000000000f03f",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -3.25,
+        70.0,
+        1e+16,
+        -1e+16,
+        70.0,
+        85.0,
+        -3.25,
+        70.0
+      ],
+      "secondScores": [
+        -10000.0,
+        -3.25,
+        -1e+16
+      ],
+      "arguments": [
+        1,
+        5,
+        4,
+        -4,
+        -2,
+        -4,
+        -1
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [],
+      "secondScores": [
+        0.0,
+        1.0,
+        70.0,
+        1e+16,
+        70.0
+      ],
+      "arguments": [
+        4,
+        1,
+        1,
+        -4,
+        -2,
+        7,
+        8
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        85.0,
+        85.0
+      ],
+      "secondScores": [
+        70.0,
+        70.0,
+        -10000.0,
+        1e+16,
+        1.0
+      ],
+      "arguments": [
+        0,
+        3,
+        1,
+        4,
+        4,
+        3,
+        14
+      ],
+      "indices": [
+        4,
+        3,
+        7,
+        7
+      ],
+      "scoreBits": "000000000000f03f",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "secondScores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "arguments": [
+        1,
+        -2,
+        3,
+        -3,
+        6,
+        1,
+        10
+      ],
+      "indices": [
+        2,
+        2,
+        1,
+        3
+      ],
+      "scoreBits": "0000000000000840",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        -10000.0,
+        1.0,
+        -10000.0,
+        0.0,
+        -10000.0
+      ],
+      "secondScores": [
+        1e+16,
+        -1e+16,
+        70.0,
+        85.0,
+        70.0,
+        0.0,
+        -1e+16,
+        -1e+16
+      ],
+      "arguments": [
+        4,
+        3,
+        -1,
+        1,
+        9,
+        -3,
+        2
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        1e+16
+      ],
+      "secondScores": [
+        0.0,
+        0.0,
+        -1e+16,
+        -1e+16,
+        70.0,
+        -10000.0
+      ],
+      "arguments": [
+        3,
+        3,
+        3,
+        0,
+        10,
+        1,
+        12
+      ],
+      "indices": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "scoreBits": "786ce03779c34143",
+      "inputUnchanged": true
+    },
+    {
+      "firstScores": [
+        0.0,
+        -1e+16,
+        -1e+16,
+        1.0,
+        -10000.0,
+        1.0
+      ],
+      "secondScores": [
+        -10000.0,
+        70.0,
+        1e+16
+      ],
+      "arguments": [
+        2,
+        3,
+        4,
+        3,
+        15,
+        1,
+        4
+      ],
+      "indices": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "scoreBits": "000000000000f0ff",
+      "inputUnchanged": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Insta360.AutoEdit.MediaRuntime\Insta360.AutoEdit.MediaRuntime.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Insta360.AutoEdit.JsonAot/Insta360.AutoEdit.JsonAot.csproj" />
+  </ItemGroup>
+</Project>
+

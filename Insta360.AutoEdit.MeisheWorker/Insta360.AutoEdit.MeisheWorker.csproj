@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
+    <Insta360NativeAotComponent>true</Insta360NativeAotComponent>
+    <PublishAot Condition="'$(PublishAot)' == ''">true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><AssemblyName>studio-exporter-service</AssemblyName><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup><ItemGroup><ProjectReference Include="../Insta360.AutoEdit.MediaRuntime/Insta360.AutoEdit.MediaRuntime.csproj" /><ProjectReference Include="../Insta360.AutoEdit.MobileCompat/Insta360.AutoEdit.MobileCompat.csproj" /></ItemGroup></Project>

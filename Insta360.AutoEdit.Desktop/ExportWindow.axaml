@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Insta360.AutoEdit.Desktop.ViewModels"
+        xmlns:templates="clr-namespace:Insta360.AutoEdit.MobileCompat.Templates;assembly=Insta360.AutoEdit.MobileCompat"
+        x:DataType="vm:MainViewModel"
+        x:Class="Insta360.AutoEdit.Desktop.ExportWindow" Title="Экспорт видео"
+        Width="560" Height="760" MinWidth="500" MinHeight="620" WindowStartupLocation="CenterOwner" Closing="ExportWindow_OnClosing">
+  <Grid Margin="28" RowDefinitions="Auto,*,Auto" RowSpacing="24">
+    <StackPanel Spacing="6">
+      <TextBlock Text="Экспорт видео" FontSize="26" FontWeight="SemiBold" />
+      <TextBlock Text="Сохранить готовый монтаж на компьютер" Foreground="#9DA6A9" />
+    </StackPanel>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+      <Grid>
+        <StackPanel x:Name="SettingsPanel" Spacing="16">
+          <StackPanel Spacing="7" IsVisible="{Binding HasRenderedMontage}">
+            <TextBlock Classes="fieldLabel" Text="Разрешение" />
+            <ComboBox ItemsSource="{Binding ExportResolutionOptions}" SelectedItem="{Binding ExportResolution}" HorizontalAlignment="Stretch" />
+            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+              <TextBlock Classes="fieldLabel" Text="Частота кадров" />
+              <TextBlock Grid.Column="1" Text="30 кадров/с" />
+            </Grid>
+            <TextBlock Text="MP4 · звук монтажа" Foreground="#9DA6A9" FontSize="12" />
+          </StackPanel>
+          <StackPanel Spacing="8" IsVisible="{Binding HasRenderedMontage}">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="fieldLabel" Text="Битрейт" VerticalAlignment="Center" />
+              <CheckBox Grid.Column="1" Content="Авто" IsChecked="{Binding AutomaticExportBitrate}" />
+            </Grid>
+            <TextBlock Text="{Binding ExportBitrateCaption}" Foreground="#FFD600" />
+            <Slider Minimum="1" Maximum="150" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding ExportBitrateMbps}" IsEnabled="{Binding !AutomaticExportBitrate}" />
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+              <TextBlock Text="1 Мбит/с" /><TextBlock Grid.Column="6" Text="150 Мбит/с" HorizontalAlignment="Right" />
+            </Grid>
+            <TextBlock Text="{Binding ExportEstimatedSize}" Foreground="#9DA6A9" FontSize="12" />
+            <Border Height="1" Background="#30383B" Margin="0,6" />
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="fieldLabel" Text="Водяной знак" /><TextBlock Grid.Column="1" Text="Выключен" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="fieldLabel" Text="ColorPlus" VerticalAlignment="Center" /><ToggleSwitch Grid.Column="1" IsChecked="{Binding ExportColorPlus}" OffContent="Выкл." OnContent="Вкл." ToolTip.Tip="Улучшение цвета официальным ColorPlus при экспорте" />
+            </Grid>
+          </StackPanel>
+          <StackPanel Spacing="8">
+            <TextBlock Classes="fieldLabel" Text="Файл для сохранения" />
+            <TextBox Text="{Binding OutputPath}" TextWrapping="Wrap" MinHeight="76" />
+            <Button Content="Выбрать файл…" Click="ChooseOutput_OnClick" HorizontalAlignment="Left" />
+          </StackPanel>
+          <CheckBox Content="Аппаратное кодирование" IsVisible="{Binding !HasRenderedMontage}" IsChecked="{Binding PreferHardwareEncoding}" />
+          <TextBlock x:Name="ErrorText" IsVisible="False" Foreground="#FFB7BE" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel x:Name="ProgressPanel" IsVisible="False" Spacing="20" VerticalAlignment="Center">
+          <TextBlock Text="{Binding ExportProgressCaption}" FontSize="42" FontWeight="SemiBold" Foreground="#FFD600" />
+          <ProgressBar Value="{Binding Progress}" Minimum="0" Maximum="100" IsIndeterminate="{Binding IsExportProgressIndeterminate}" Height="8" />
+          <TextBlock Text="{Binding Stage}" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="#AEB7BA" />
+        </StackPanel>
+        <StackPanel x:Name="CompletedPanel" IsVisible="False" Spacing="18" VerticalAlignment="Center">
+          <TextBlock Text="Видео сохранено" FontSize="25" FontWeight="SemiBold" Foreground="#FFD600" />
+          <TextBlock Text="{Binding OutputPath}" TextWrapping="Wrap" Foreground="#C1C8CA" />
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+      <Button x:Name="CancelExportButton" Grid.Column="1" Content="Отмена" Click="Cancel_OnClick" />
+      <Button x:Name="StartExportButton" Grid.Column="2" Classes="primary" Content="Экспортировать" IsEnabled="{Binding CanRender}" Click="StartExport_OnClick" />
+    </Grid>
+  </Grid>
+</Window>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge\build\Insta360MediaBridge.dll')">
+    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge\build\Insta360MediaBridge.dll"
+          Link="Insta360MediaBridge.dll"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+<ItemGroup><Content Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge/third_party/eigen_fft/COPYING.MPL2" Link="licenses/EigenFFT-MPL2.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /><Content Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge/third_party/eigen_fft/README.md" Link="licenses/EigenFFT-source.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup></Project>
+

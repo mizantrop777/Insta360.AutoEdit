@@ -1,0 +1,12 @@
+MobileApeiNativeSort adapts the non-bitset libc++19 introsort algorithm to C#
+candidate indices, including small sorting, partitions, insertion and heap paths.
+Original: LLVM Project libc++ __algorithm/sort.h, llvmorg-19.1.0.
+https://github.com/llvm/llvm-project/blob/llvmorg-19.1.0/libcxx/include/__algorithm/sort.h
+
+Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
+SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+The complete license is provided in LLVM-LICENSE.txt (source tree: LICENSE.txt).
+
+Changes for Insta360 AutoEdit: managed index storage, finite descending score
+comparison, bounds-safe guarded insertion, no C++ allocation or object ABI.
+Ordering verified against the saved Android ARM64 Bigboom sort instructions.

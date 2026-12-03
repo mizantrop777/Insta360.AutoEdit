@@ -1,0 +1,3 @@
+﻿# Bundled runtime resources
+
+The two music-tables JSON files contain numeric DSP constants verified against the saved original binary; physical paths changed, embedded logical names and bytes are preserved. auto_pano_json, auto_frame/Rocker Trap.mp3 and wavebeat_5292e734.FP16.ins are existing Insta360 application resources already used by the project, copied from its saved development artifacts. These are vendor assets, not assets covered by this project’s own copyright/license. No user recording, image or generated montage is included. AI models outside this built-in WaveBeat dependency remain in the separate runtime model package.

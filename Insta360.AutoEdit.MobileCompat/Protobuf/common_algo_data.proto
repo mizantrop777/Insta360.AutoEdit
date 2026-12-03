@@ -1,0 +1,55 @@
+// Wire schema restored from original2.34.7 DEX FileDescriptorProto; legacy fields retained.
+syntax = "proto3";
+package com.arashivision.algorithm.common.proto;
+option csharp_namespace = "Insta360.AutoEdit.MobileCompat.HybridProtobuf";
+
+message ClipSpeedInfo {
+  .com.arashivision.algorithm.common.proto.SrcTimeRange speedTimeRange = 1;
+  double scale = 2;
+  double factor = 3;
+  double startFactor = 4;
+  double endFactor = 5;
+}
+
+message SrcTimeRange {
+  double startTimeMs = 1;
+  double endTimeMs = 2;
+}
+
+message CommonClipInfo {
+  .com.arashivision.algorithm.common.proto.SrcTimeRange timeRange = 1;
+  repeated .com.arashivision.algorithm.common.proto.ClipSpeedInfo speedList = 2;
+}
+
+message AnalyzeMediaContextInfo {
+  string mediaFileName = 1;
+  double fps = 2;
+  map<string, string> extendData = 3;
+}
+
+message AlgorithmContext {
+  int32 algorithmVersion = 1;
+  string modelVersion = 2;
+}
+
+message SFovStruct {
+  double yawRadius = 1;
+  double pitchRadius = 2;
+  double rollRadius = 3;
+  double yFovRadius = 4;
+  double disNormalized = 5;
+  double srcTimeMs = 6;
+}
+
+message KeyFrameView {
+  .com.arashivision.algorithm.common.proto.SFovStruct cameraInfo = 1;
+  .com.arashivision.algorithm.common.proto.Ratio ratio = 2;
+}
+
+enum Ratio {
+  RATIO_1_1 = 0;
+  RATIO_16_9 = 1;
+  RATIO_9_16 = 2;
+  RATIO_4_3 = 3;
+  RATIO_235_1 = 4;
+}

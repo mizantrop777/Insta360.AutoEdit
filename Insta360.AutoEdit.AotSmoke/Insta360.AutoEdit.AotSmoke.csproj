@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Insta360NativeAotComponent>true</Insta360NativeAotComponent>
+    <PublishAot Condition="'$(PublishAot)' == ''">true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <StripSymbols>true</StripSymbols>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Insta360.AutoEdit.Core\Insta360.AutoEdit.Core.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.FrontendRuntime\Insta360.AutoEdit.FrontendRuntime.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.MediaRuntime\Insta360.AutoEdit.MediaRuntime.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.MobileCompat\Insta360.AutoEdit.MobileCompat.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.Stitching\Insta360.AutoEdit.Stitching.csproj" />
+    <ProjectReference Include="..\Insta360.AutoEdit.ModelRuntime\Insta360.AutoEdit.ModelRuntime.csproj"
+                      AdditionalProperties="MnnLinkMode=Static" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
+    <DirectPInvoke Include="Insta360MediaBridge" />
+    <DirectPInvoke Include="Insta360MnnBridge" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge\build-static-aot\Insta360MediaBridge.lib" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build-static-aot\Insta360MnnBridge.lib" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/tools/MNN\build-vs18-static\MNN.lib" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\avformat.lib" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\avcodec.lib" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\avfilter.lib" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\swscale.lib" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\swresample.lib" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\avutil.lib" />
+    <NativeLibrary Include="secur32.lib" />
+    <NativeLibrary Include="ncrypt.lib" />
+    <NativeLibrary Include="crypt32.lib" />
+    <NativeLibrary Include="ws2_32.lib" />
+    <NativeLibrary Include="mfuuid.lib" />
+    <NativeLibrary Include="strmiids.lib" />
+    <NativeLibrary Include="ole32.lib" />
+    <NativeLibrary Include="user32.lib" />
+    <NativeLibrary Include="bcrypt.lib" />
+  </ItemGroup>
+  <Target Name="BuildStaticNativeBridges" BeforeTargets="LinkNative" Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/build-static-bridges.ps1&quot; -Bridge Mnn" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/build-static-bridges.ps1&quot; -Bridge Media" />
+  </Target>
+</Project>

@@ -71,4 +71,4 @@ if ($Bridge -eq 'Media') {
         if ($exportText -notmatch ('(?m)\s' + [regex]::Escape($name) + '\s*$')) { throw "Missing MediaBridge export: $name" }
     }
 }
-Write-Output "PASS native $Bridge: $dll"
+Write-Output "PASS native ${Bridge}: $dll"

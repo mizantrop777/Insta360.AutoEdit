@@ -1,6 +1,5 @@
 <Project>
   <PropertyGroup>
-    <AutoEditRepositoryRoot Condition="'$(AutoEditRepositoryRoot)' == '' and Exists('$(MSBuildThisFileDirectory)../native/Insta360.AutoEdit.MediaBridge/CMakeLists.txt')">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</AutoEditRepositoryRoot>
     <AutoEditRepositoryRoot Condition="'$(AutoEditRepositoryRoot)' == ''">$(MSBuildThisFileDirectory)</AutoEditRepositoryRoot>
   </PropertyGroup>
 

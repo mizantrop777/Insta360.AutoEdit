@@ -1,4 +1,30 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
     <Insta360NativeAotComponent>true</Insta360NativeAotComponent>
     <PublishAot Condition="'$(PublishAot)' == ''">true</PublishAot>
-    <IsAotCompatible>true</IsAotCompatible><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><AssemblyName>studio-exporter-service</AssemblyName><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup><ItemGroup><ProjectReference Include="../Insta360.AutoEdit.MediaRuntime/Insta360.AutoEdit.MediaRuntime.csproj" /><ProjectReference Include="../Insta360.AutoEdit.MobileCompat/Insta360.AutoEdit.MobileCompat.csproj" /></ItemGroup></Project>
+    <IsAotCompatible>true</IsAotCompatible>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>studio-exporter-service</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- NativeVideoWriter uses MediaBridge; no MNN inference in this worker. -->
+    <AutoEditLinkMnnBridge>false</AutoEditLinkMnnBridge>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Insta360.AutoEdit.MediaRuntime/Insta360.AutoEdit.MediaRuntime.csproj" />
+    <ProjectReference Include="../Insta360.AutoEdit.MobileCompat/Insta360.AutoEdit.MobileCompat.csproj" />
+  </ItemGroup>
+  <Import Project="../msbuild/NativeAotBridges.targets" />
+  <!-- Managed development still uses the dynamic bridge; AOT must not ship it. -->
+  <Target Name="FilterMeisheStaticMediaPublishFiles" BeforeTargets="_ComputeResolvedFilesToPublishTypes"
+          Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
+    <Error Condition="'$(NoBuild)' == 'true'" Text="Meishe Native AOT publication requires a fresh build. Publish without --no-build." />
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.RelativePath)' == 'Insta360MediaBridge.dll'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RemoveMeisheDynamicMediaBridge" AfterTargets="Publish"
+          Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
+    <Delete Files="$(PublishDir)Insta360MediaBridge.dll" />
+  </Target>
+</Project>

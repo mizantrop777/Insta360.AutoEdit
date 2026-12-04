@@ -52,9 +52,10 @@
              Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);PublishAot=true;SelfContained=true" />
     <Error Condition="!Exists('$(_MeisheNativePublishDirectory)studio-exporter-service.exe')" Text="Native Meishe publication did not produce the required worker executable." />
     <ItemGroup>
-      <_MeisheWorkerPublishFiles Include="$(_MeisheNativePublishDirectory)**/*" Exclude="$(_MeisheNativePublishDirectory)**/*.pdb" />
+      <_MeisheWorkerPublishFiles Include="$(_MeisheNativePublishDirectory)**/*" Exclude="$(_MeisheNativePublishDirectory)**/*.pdb;$(_MeisheNativePublishDirectory)**/Insta360MediaBridge.dll" />
     </ItemGroup>
     <Copy SourceFiles="@(_MeisheWorkerPublishFiles)" DestinationFiles="@(_MeisheWorkerPublishFiles->'$(PublishDir)runtime/meishe/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Delete Files="$(PublishDir)runtime/meishe/Insta360MediaBridge.dll" />
   </Target>
   <!-- VideoLAN normally collects Content only BeforeBuild; clean NoBuild
        publication also needs these items before AssignTargetPaths. -->

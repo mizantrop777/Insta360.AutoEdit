@@ -24,6 +24,9 @@ foreach ($relative in @('Insta360CvBridge.dll','sdk-worker/Insta360SdkBridge.dll
 foreach ($name in @('Insta360MediaBridge.dll','Insta360MnnBridge.dll','MNN.dll')) {
     if (Test-Path -LiteralPath (Join-Path $root $name)) { throw "Unexpected dynamic library in static AOT publication: $name" }
 }
+$workerBridge = Join-Path $root 'runtime/meishe/Insta360MediaBridge.dll'
+if (Test-Path -LiteralPath $workerBridge) { throw "Unexpected dynamic MediaBridge in Native AOT Meishe worker: $workerBridge" }
+Write-Output 'PASS Meishe worker layout: no dynamic MediaBridge'
 if (!(Test-Path -LiteralPath (Join-Path $root 'runtime/mediasdk/bin/MediaSDK.dll') -PathType Leaf)) { throw 'Missing application-local MediaSDK.dll.' }
 & (Join-Path $PSScriptRoot 'verify-models.ps1') -ModelDirectory (Join-Path $root 'models')
 foreach ($relative in @('runtime/meishe-sdk/NvEffectSdkCore.dll','runtime/meishe-sdk/meishesdk.lic','runtime/meishe-sdk/msvcp140.dll','runtime/meishe-sdk/vcruntime140.dll','runtime/meishe-sdk/vcruntime140_1.dll','assets/auto_frame/wavebeat_5292e734.FP16.ins','assets/auto_frame/Rocker Trap.mp3')) {

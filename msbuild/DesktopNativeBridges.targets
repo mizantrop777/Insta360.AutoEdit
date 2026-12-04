@@ -20,6 +20,8 @@
   </Target>
   <Target Name="CopyDesktopManagedBridges" AfterTargets="Build" Condition="'$(_AutoEditManagedBridgesBuilt)' == 'true'">
     <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.MediaBridge/build-managed/Insta360MediaBridge.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.MnnBridge/build-managed/Insta360MnnBridge.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.MnnBridge/build-managed/MNN.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.CvBridge/build-managed/Insta360CvBridge.dll" DestinationFolder="$(TargetDir)" />
+    <!-- The managed Meishe worker is a separate process and needs its own bridge on a clean F5 build. -->
+    <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.MediaBridge/build-managed/Insta360MediaBridge.dll" DestinationFolder="$(TargetDir)runtime/meishe" />
     <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkBridge.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkWorker.exe" DestinationFolder="$(TargetDir)sdk-worker" />
     <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkPreviewStream.exe" DestinationFolder="$(TargetDir)runtime/mediasdk/bin" />
   </Target>

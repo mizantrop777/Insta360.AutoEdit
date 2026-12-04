@@ -1,10 +1,14 @@
 <Project>
+  <PropertyGroup>
+    <!-- Desktop and AotSmoke use both bridges; MeisheWorker only needs Media. -->
+    <AutoEditLinkMnnBridge Condition="'$(AutoEditLinkMnnBridge)' == ''">true</AutoEditLinkMnnBridge>
+  </PropertyGroup>
   <ItemGroup Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
     <DirectPInvoke Include="Insta360MediaBridge" />
-    <DirectPInvoke Include="Insta360MnnBridge" />
+    <DirectPInvoke Include="Insta360MnnBridge" Condition="'$(AutoEditLinkMnnBridge)' == 'true'" />
     <NativeLibrary Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge\build-static-aot\Insta360MediaBridge.lib" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build-static-aot\Insta360MnnBridge.lib" />
-    <NativeLibrary Include="$(AutoEditDependenciesRoot)/runtime/mnn/lib/static\MNN.lib" />
+    <NativeLibrary Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build-static-aot\Insta360MnnBridge.lib" Condition="'$(AutoEditLinkMnnBridge)' == 'true'" />
+    <NativeLibrary Include="$(AutoEditDependenciesRoot)/runtime/mnn/lib/static\MNN.lib" Condition="'$(AutoEditLinkMnnBridge)' == 'true'" />
     <NativeLibrary Include="$(AutoEditDependenciesRoot)/runtime/ffmpeg\lib\avformat.lib" />
     <NativeLibrary Include="$(AutoEditDependenciesRoot)/runtime/ffmpeg\lib\avcodec.lib" />
     <NativeLibrary Include="$(AutoEditDependenciesRoot)/runtime/ffmpeg\lib\avfilter.lib" />
@@ -22,7 +26,7 @@
     <NativeLibrary Include="bcrypt.lib" />
   </ItemGroup>
   <Target Name="BuildStaticNativeBridges" BeforeTargets="LinkNative" Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/build-static-bridges.ps1&quot; -Bridge Mnn -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/build-static-bridges.ps1&quot; -Bridge Mnn -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" Condition="'$(AutoEditLinkMnnBridge)' == 'true'" />
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/build-static-bridges.ps1&quot; -Bridge Media -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
   </Target>
 </Project>

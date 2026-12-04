@@ -84,6 +84,8 @@ research/
 /runtime/**/*.log
 /runtime/**/*.tmp
 /runtime/**/*.lic
+# Bundled SDK license file only; not a blanket exception for private licenses.
+!/runtime/meishe-sdk/meishesdk.lic
 /runtime/**/*.license
 /runtime/**/*.pem
 /runtime/**/*.pfx

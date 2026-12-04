@@ -16,3 +16,9 @@ add_library(Insta360CvBridge SHARED CvBridge.cpp)
 target_compile_definitions(Insta360CvBridge PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
 target_include_directories(Insta360CvBridge PRIVATE "${INSTA360_OPENCV_HEADERS}")
 target_link_libraries(Insta360CvBridge PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/opencv_core470.lib" "${CMAKE_CURRENT_BINARY_DIR}/opencv_imgproc470.lib")
+
+# Forward cache identity includes the bridge binary SHA256. Avoid a new PE
+# timestamp on every publication while retaining content-based invalidation.
+if(MSVC)
+    target_link_options(Insta360CvBridge PRIVATE /Brepro /INCREMENTAL:NO)
+endif()

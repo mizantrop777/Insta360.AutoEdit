@@ -78,3 +78,7 @@ dotnet publish Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj -c Rel
 ## Исправление Native AOT MeisheWorker
 
 MeisheWorker теперь использует общий NativeAotBridges.targets с AutoEditLinkMnnBridge=false: статически линкуются MediaBridge, FFmpeg и системные библиотеки, MNN не подключается и не собирается для этого worker. Desktop/AotSmoke сохраняют прежнюю конфигурацию. Динамический MediaBridge исключён из AOT-публикации worker; старый DLL удаляется только из каталогов публикации worker. Проверка публикации требует отсутствия этой DLL рядом с studio-exporter-service.exe. Для обычного managed F5 Desktop дополнительно копирует свежий MediaBridge в runtime/meishe, поскольку worker запускается отдельным процессом. Алгоритмы анализа, экспорта и кэширования не менялись. Проверка Windows AOT и реальный экспорт с эффектами ещё предстоят; второй clone не требуется.
+
+### Проверка исправления на Windows
+
+Пользователь подтвердил успешную публикацию после b128e0c: MediaBridge собран статически, MeisheWorker прошёл Native AOT link.exe, проверка обоих x64 PE без CLR directory успешна, PASS Meishe worker layout: no dynamic MediaBridge, PASS 19 моделей и итоговая проверка packaging. Visual Studio: 10 успешных сборок, 0 ошибок. Проверка выполнена в существующем checkout; отдельный чистый clone не выполнялся из-за недостатка места. Реальный экспорт с эффектами после исправления ещё не подтверждён.

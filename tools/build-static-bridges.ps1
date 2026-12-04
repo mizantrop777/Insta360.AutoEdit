@@ -13,10 +13,10 @@ if (!$installation) { throw 'Visual Studio C++ tools not found.' }
 $vcvars = Join-Path $installation 'VC/Auxiliary/Build/vcvars64.bat'
 $script = Join-Path $build 'build.cmd'
 if ($Bridge -eq 'Mnn') {
-    $mnnBuild = Join-Path $dependencies 'tools/MNN/build-vs18-static'
-    $options = '-DINSTA360_MNN_BRIDGE_STATIC=ON "-DMNN_BUILD_DIR={0}" "-DMNN_ROOT={1}"' -f $mnnBuild,(Join-Path $dependencies 'tools/MNN')
+    $mnnBuild = Join-Path $dependencies 'runtime/mnn/lib/static'
+    $options = '-DINSTA360_MNN_BRIDGE_STATIC=ON "-DMNN_BUILD_DIR={0}" "-DMNN_ROOT={1}"' -f $mnnBuild,(Join-Path $dependencies 'runtime/mnn')
 } else {
-    $prefix = Join-Path $dependencies 'tools/vcpkg_installed/x64-windows-static'
+    $prefix = Join-Path $dependencies 'runtime/ffmpeg'
     if (!(Test-Path -LiteralPath (Join-Path $prefix 'include/libavformat/avformat.h'))) { throw "Missing FFmpeg headers: $prefix" }
     $options = '-DINSTA360_MEDIA_BRIDGE_STATIC=ON "-DFFMPEG_INCLUDE_DIR={0}/include"' -f $prefix
     foreach ($lib in @('avformat','avcodec','avutil','swscale','swresample')) {

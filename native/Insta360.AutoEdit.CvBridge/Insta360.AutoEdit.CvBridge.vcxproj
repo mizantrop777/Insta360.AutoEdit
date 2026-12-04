@@ -13,7 +13,7 @@
     <NMakeReBuildCommandLine>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\..\tools\build-native-bridge.ps1&quot; -Bridge Cv -Action Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\..\tools\build-native-bridge.ps1&quot; -Bridge Cv -Action Clean</NMakeCleanCommandLine>
     <NMakeOutput>$(ProjectDir)build-managed\Insta360CvBridge.dll</NMakeOutput>
-    <NMakeIncludeSearchPath>$(ProjectDir)..\..\tools\opencv-4.7.0-headers;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(ProjectDir)..\..\runtime\opencv\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
     <NMakePreprocessorDefinitions>WIN32;_WIN64;WIN32_LEAN_AND_MEAN;NOMINMAX;;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <AdditionalOptions>/std:c++20</AdditionalOptions>
   </PropertyGroup>

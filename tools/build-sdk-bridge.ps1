@@ -2,6 +2,7 @@
     [string]$SdkRoot,
     [string]$DependenciesRoot,
     [string]$BuildDirectory,
+    [string]$MetadataSdkRoot,
     [switch]$RealtimeProbe,
     [switch]$PreviewStream,
     [switch]$MetadataProbe,
@@ -37,6 +38,7 @@ if (!(Get-Command cl.exe -ErrorAction SilentlyContinue)) {
         }
     }
 }
+if (!$MetadataSdkRoot) { $MetadataSdkRoot = Join-Path $dependencies 'runtime/metadata-sdk' }
 $native = Join-Path $repository 'native/Insta360.AutoEdit.SdkBridge'
 Push-Location $BuildDirectory
 try {
@@ -45,7 +47,7 @@ try {
     & cl.exe /nologo /EHsc /std:c++20 /O2 /MD /DNOMINMAX /DWIN32_LEAN_AND_MEAN (Join-Path $native 'SdkWorker.cpp') /link Insta360SdkBridge.lib windowscodecs.lib ole32.lib /OUT:Insta360SdkWorker.exe
     if ($LASTEXITCODE -ne 0) { throw 'SDK worker build failed.' }
     if ($GyroProbe) {
-    $gyroMetadataRoot = Join-Path (Split-Path $SdkRoot -Parent) 'InsMetaDataSDK-20260629_184853-2.0.2-win64-default'
+    $gyroMetadataRoot = $MetadataSdkRoot
     & cl.exe /nologo /EHsc /std:c++20 /O2 /MD /DNOMINMAX "/I$(Join-Path $gyroMetadataRoot 'include')" (Join-Path $native 'SdkGyroWorker.cpp') /link (Join-Path $gyroMetadataRoot 'lib/InsMetaDataSDK.lib') /OUT:Insta360SdkGyroWorker.exe
     if ($LASTEXITCODE -ne 0) { throw 'SDK gyro worker build failed.' }
     }
@@ -58,7 +60,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Research offline file input probe build failed.' }
     }
     if ($RealtimeProbe -or $PreviewStream) {
-        $ffmpeg = Join-Path $dependencies 'tools/vcpkg_installed/x64-windows-static'
+        $ffmpeg = Join-Path $dependencies 'runtime/ffmpeg'
         $ffmpegLibraries = @('avformat','avcodec','avutil','swscale','swresample') | ForEach-Object { Join-Path $ffmpeg "lib/$_.lib" }
         $realtimeSource = if ($PreviewStream) { 'SdkPreviewStream.cpp' } else { 'SdkRealtimeProbe.cpp' }
         $realtimeOutput = if ($PreviewStream) { 'Insta360SdkPreviewStream.exe' } else { 'Insta360SdkRealtimeProbe.exe' }
@@ -66,7 +68,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Research realtime probe build failed.' }
     }
     if ($MetadataProbe) {
-        $metadataRoot = Join-Path (Split-Path $SdkRoot -Parent) 'InsMetaDataSDK-20260629_184853-2.0.2-win64-default'
+        $metadataRoot = $MetadataSdkRoot
         & cl.exe /nologo /EHsc /std:c++20 /O2 /MD /DNOMINMAX "/I$(Join-Path $metadataRoot 'include')" (Join-Path $native 'SdkMetadataProbe.cpp') /link (Join-Path $metadataRoot 'lib/InsMetaDataSDK.lib') /OUT:Insta360SdkMetadataProbe.exe
         if ($LASTEXITCODE -ne 0) { throw 'Research metadata probe build failed.' }
     }

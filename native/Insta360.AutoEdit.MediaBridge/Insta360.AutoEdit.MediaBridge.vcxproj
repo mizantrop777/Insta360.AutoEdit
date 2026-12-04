@@ -13,7 +13,7 @@
     <NMakeReBuildCommandLine>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\..\tools\build-native-bridge.ps1&quot; -Bridge Media -Action Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\..\tools\build-native-bridge.ps1&quot; -Bridge Media -Action Clean</NMakeCleanCommandLine>
     <NMakeOutput>$(ProjectDir)build-managed\Insta360MediaBridge.dll</NMakeOutput>
-    <NMakeIncludeSearchPath>$(ProjectDir)..\..\tools\vcpkg_installed\x64-windows-static\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(ProjectDir)..\..\runtime\ffmpeg\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
     <NMakePreprocessorDefinitions>WIN32;_WIN64;WIN32_LEAN_AND_MEAN;NOMINMAX;INSTA360_MEDIA_BRIDGE_EXPORTS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <AdditionalOptions>/std:c++20</AdditionalOptions>
   </PropertyGroup>

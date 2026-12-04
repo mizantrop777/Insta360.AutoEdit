@@ -8,17 +8,12 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration"><ConfigurationType>Makefile</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries></PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <ItemGroup Condition="'$(AutoEditSdkRoot)' == ''">
-    <_AutoEditSdkHeaders Include="$(ProjectDir)..\..\tools\Windows_CameraSDK-*\MediaSDK-*\include\stitcher\ins_stitcher.h;$(ProjectDir)..\..\tools\Windows_CameraSDK-*\include\stitcher\ins_stitcher.h;$(ProjectDir)..\..\tools\MediaSDK-*\include\stitcher\ins_stitcher.h" />
-  </ItemGroup>
   <PropertyGroup>
-    <AutoEditSdkIncludePath Condition="'$(AutoEditSdkRoot)' != ''">$(AutoEditSdkRoot)\include</AutoEditSdkIncludePath>
-    <AutoEditSdkIncludePath Condition="'$(AutoEditSdkRoot)' == ''">@(_AutoEditSdkHeaders->'%(RootDir)%(Directory)..')</AutoEditSdkIncludePath>
     <NMakeBuildCommandLine>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\..\tools\build-native-bridge.ps1&quot; -Bridge Sdk</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\..\tools\build-native-bridge.ps1&quot; -Bridge Sdk -Action Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\..\tools\build-native-bridge.ps1&quot; -Bridge Sdk -Action Clean</NMakeCleanCommandLine>
     <NMakeOutput>$(ProjectDir)build-managed\Insta360SdkBridge.dll</NMakeOutput>
-    <NMakeIncludeSearchPath>$(AutoEditSdkIncludePath);$(ProjectDir)..\..\tools\vcpkg_installed\x64-windows-static\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(ProjectDir)..\..\runtime\mediasdk\include;$(ProjectDir)..\..\runtime\ffmpeg\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
     <NMakePreprocessorDefinitions>WIN32;_WIN64;WIN32_LEAN_AND_MEAN;NOMINMAX;;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <AdditionalOptions>/std:c++20</AdditionalOptions>
   </PropertyGroup>

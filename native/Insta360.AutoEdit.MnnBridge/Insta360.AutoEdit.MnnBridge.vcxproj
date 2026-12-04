@@ -13,7 +13,7 @@
     <NMakeReBuildCommandLine>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\..\tools\build-native-bridge.ps1&quot; -Bridge Mnn -Action Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\..\tools\build-native-bridge.ps1&quot; -Bridge Mnn -Action Clean</NMakeCleanCommandLine>
     <NMakeOutput>$(ProjectDir)build-managed\Insta360MnnBridge.dll</NMakeOutput>
-    <NMakeIncludeSearchPath>$(ProjectDir)..\..\tools\MNN\include;$(ProjectDir)..\..\tools\MNN\schema\current;$(ProjectDir)..\..\tools\MNN\3rd_party\flatbuffers\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(ProjectDir)..\..\runtime\mnn\include;$(ProjectDir)..\..\runtime\mnn\schema\current;$(ProjectDir)..\..\runtime\mnn\3rd_party\flatbuffers\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
     <NMakePreprocessorDefinitions>WIN32;_WIN64;WIN32_LEAN_AND_MEAN;NOMINMAX;INSTA360_MNN_BRIDGE_EXPORTS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <AdditionalOptions>/std:c++20</AdditionalOptions>
   </PropertyGroup>

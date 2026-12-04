@@ -9,9 +9,9 @@ Write-Output "MediaSDK package: $MediaSdkDirectory"
 $source=Join-Path ([IO.Path]::GetFullPath($MediaSdkDirectory)) 'bin'
 if (!(Test-Path -LiteralPath (Join-Path $source 'MediaSDK.dll'))) { throw 'MediaSDK bin/MediaSDK.dll is missing.' }
 $destination=Join-Path $repository 'runtime/mediasdk/bin'
-New-Item -ItemType Directory -Path $destination -Force | Out-Null
-Get-ChildItem -LiteralPath $source | Where-Object {$_.Extension -notin @('.pdb','.lib','.exp')} | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination $destination -Recurse -Force
+# Normal build uses the SDK in-place.
+if ([IO.Path]::GetFullPath($source) -ne [IO.Path]::GetFullPath($destination)) {
+    throw 'Do not mix SDK versions. Populate runtime/mediasdk with include, lib and bin from a single package before running this script.'
 }
 if ($ModelDirectory) {
     $models=Join-Path $repository 'runtime/models'

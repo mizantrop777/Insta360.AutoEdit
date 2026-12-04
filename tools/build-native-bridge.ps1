@@ -37,7 +37,7 @@ New-Item -ItemType Directory -Path $build -Force | Out-Null
 $options = ''
 switch ($Bridge) {
     'Media' {
-        $prefix = Join-Path $dependencies 'tools/vcpkg_installed/x64-windows-static'
+        $prefix = Join-Path $dependencies 'runtime/ffmpeg'
         if (!(Test-Path -LiteralPath (Join-Path $prefix 'include/libavformat/avformat.h'))) { throw "Missing FFmpeg headers: $prefix" }
         $options = '-DINSTA360_MEDIA_BRIDGE_STATIC=OFF -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded "-DFFMPEG_INCLUDE_DIR={0}/include"' -f $prefix
         foreach ($lib in @('avformat','avcodec','avutil','swscale','swresample')) {
@@ -47,11 +47,12 @@ switch ($Bridge) {
         }
     }
     'Mnn' {
-        $mnn = Join-Path $dependencies 'tools/MNN/build-vs18-ninja'
-        foreach ($name in @('MNN.lib','MNN.dll')) {
-            if (!(Test-Path -LiteralPath (Join-Path $mnn $name) -PathType Leaf)) { throw "Missing shared MNN dependency: $mnn/$name" }
+        $mnn = Join-Path $dependencies 'runtime/mnn/lib/shared'
+        $mnnDll = Join-Path $dependencies 'runtime/mnn/bin/MNN.dll'
+        foreach ($file in @((Join-Path $mnn 'MNN.lib'), $mnnDll)) {
+            if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing shared MNN dependency: $file" }
         }
-        $options = '-DINSTA360_MNN_BRIDGE_STATIC=OFF "-DMNN_BUILD_DIR={0}" "-DMNN_ROOT={1}"' -f $mnn,(Join-Path $dependencies 'tools/MNN')
+        $options = '-DINSTA360_MNN_BRIDGE_STATIC=OFF "-DMNN_BUILD_DIR={0}" "-DMNN_ROOT={1}" "-DMNN_RUNTIME_DLL={2}"' -f $mnn,(Join-Path $dependencies 'runtime/mnn'),$mnnDll
     }
     'Cv' {
         $sdk = Resolve-AutoEditMediaSdkRoot -DependenciesRoot $dependencies -SdkRoot $SdkRoot
@@ -59,7 +60,7 @@ switch ($Bridge) {
         foreach ($name in @('opencv_core470.dll','opencv_imgproc470.dll')) {
             if (!(Test-Path -LiteralPath (Join-Path $sdkBin $name) -PathType Leaf)) { throw "Selected MediaSDK does not contain required OpenCV 4.7 library: $sdkBin/$name" }
         }
-        $headers = Join-Path $dependencies 'tools/opencv-4.7.0-headers'
+        $headers = Join-Path $dependencies 'runtime/opencv/include'
         if (!(Test-Path -LiteralPath $headers -PathType Container)) { throw "Missing OpenCV headers: $headers" }
         $options = '"-DINSTA360_OPENCV_BIN={0}" "-DINSTA360_OPENCV_HEADERS={1}"' -f $sdkBin,$headers
     }

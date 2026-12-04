@@ -33,8 +33,8 @@
     <None Include="../third-party/notices/**/*" Link="ThirdPartyNotices/vendor/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="../InstaSDK/*.dll;../InstaSDK/*.lic" Link="runtime/meishe-sdk/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!-- TODO (deferred): independently verify the minimal SDK dependency set, including late-loaded modules and Intel/AMD/NVIDIA paths, before pruning DLLs. -->
-    <None Include="../runtime/mediasdk/**/*" Exclude="../runtime/mediasdk/**/*.pdb;../runtime/mediasdk/**/*.lib;../runtime/mediasdk/**/*.exp;../runtime/mediasdk/bin/MediaSDKTest.exe;../runtime/mediasdk/bin/RealTimeStitcherSDKTest.exe" Link="runtime/mediasdk/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="../runtime/models/**/*" Link="models/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/**/*" Exclude="$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/**/*.pdb;$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/**/*.lib;$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/**/*.exp;$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/MediaSDKTest.exe;$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/RealTimeStitcherSDKTest.exe;$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/Insta360Sdk*.exe;$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/Insta360SdkBridge.dll" Link="runtime/mediasdk/bin/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(AutoEditDependenciesRoot)/runtime/models/**/*" Link="models/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="CopyMeisheWorker" AfterTargets="Build">
     <ItemGroup>

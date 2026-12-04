@@ -1,0 +1,165 @@
+{
+  "version": "4.7.0",
+  "source": "official opencv/opencv release tag",
+  "files": [
+    {
+      "path": "opencv2/core.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core.hpp",
+      "sha256": "aa21c970e89406e3f7d6948ec1030d1e3a25f171ca7cb1df260c737e85cc6727"
+    },
+    {
+      "path": "opencv2/imgproc.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/imgproc/include/opencv2/imgproc.hpp",
+      "sha256": "3c36ea69ad8a186611fa07e595280978c8f0f04fdbf4bf931a73afaa6d04ed17"
+    },
+    {
+      "path": "opencv2/core/cvdef.h",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/cvdef.h",
+      "sha256": "a862686b954be511c7ce493dd913cdd5a4ad2c0719da70f01b10d20525c4ce72"
+    },
+    {
+      "path": "opencv2/core/base.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/base.hpp",
+      "sha256": "31560c66dfdc85c81438a226d3d8265e8501dc207b4a259d12bf5863e82b9bf1"
+    },
+    {
+      "path": "opencv2/core/cvstd.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/cvstd.hpp",
+      "sha256": "3021d6a142e970f139567e9fa3621d44919fd3f300b677dd58399e84fc266fee"
+    },
+    {
+      "path": "opencv2/core/traits.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/traits.hpp",
+      "sha256": "d42b16b07b48710d90aefd4a8dc1caa3e889bad5695b820a1ae09f68fb32426e"
+    },
+    {
+      "path": "opencv2/core/matx.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/matx.hpp",
+      "sha256": "e7937834797d20235adc027fa58107a4cb20bc241186d0f0237a7cf5203b3829"
+    },
+    {
+      "path": "opencv2/core/types.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/types.hpp",
+      "sha256": "96159466bd3cbe15f6a06067a3ea1ae87622321c9439262612bdafdf57f939ec"
+    },
+    {
+      "path": "opencv2/core/mat.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/mat.hpp",
+      "sha256": "57d703890e1a30b5318310b83e78b5d2468619f17f30df995c9b20b935f73e7e"
+    },
+    {
+      "path": "opencv2/core/persistence.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/persistence.hpp",
+      "sha256": "6e67061742fa8f46abc2cff22f42b2be3325b22ad51c10beb6007dc6244da53a"
+    },
+    {
+      "path": "opencv2/core/operations.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/operations.hpp",
+      "sha256": "09491beb0acd616f21fe021f4e1587f0c8a7e0fcdf70e3893fb5320307da66d0"
+    },
+    {
+      "path": "opencv2/core/cvstd.inl.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/cvstd.inl.hpp",
+      "sha256": "33223f6f38d88607f3da7f02683ff91aa07279240d34084e1a0fe7b19ab5ca28"
+    },
+    {
+      "path": "opencv2/core/utility.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/utility.hpp",
+      "sha256": "2270a008a149e21c73b440602e9a792499d343e8c31fa7169d725fadb659154e"
+    },
+    {
+      "path": "opencv2/core/optim.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/optim.hpp",
+      "sha256": "a3c8eb7f4927f8e74aa9d54f190f7bda1cd32f1ff608d9a338ba29683b98c009"
+    },
+    {
+      "path": "opencv2/core/ovx.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/ovx.hpp",
+      "sha256": "e4b13bc11c14d59f640ac59963bd02670ca352d533160d539b6e790052051530"
+    },
+    {
+      "path": "opencv2/imgproc/segmentation.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/imgproc/include/opencv2/imgproc/segmentation.hpp",
+      "sha256": "cf124e4547bb9fdbe3ce8a1ae6d45d74ffb1c65985a02177fa440f57689533f4"
+    },
+    {
+      "path": "opencv2/core/cv_cpu_dispatch.h",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/cv_cpu_dispatch.h",
+      "sha256": "647f115d595ea57c39b688c4a3379f81283f5fe61d5abc970030a2b18bd51e13"
+    },
+    {
+      "path": "opencv2/core/version.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/version.hpp",
+      "sha256": "13e0ca9eeb4f82f652d7768502895ed5959847df666cf8648c6caa2050b3b121"
+    },
+    {
+      "path": "opencv2/core/hal/interface.h",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/hal/interface.h",
+      "sha256": "bd11814cfd2c331eaa93b42d80a0911a4916f6afa99907f332fe8f641098eb43"
+    },
+    {
+      "path": "opencv2/core/fast_math.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/fast_math.hpp",
+      "sha256": "047859730cb0d6d505965169bb10064fdcf49ba4735c04e39f76ecba877139bb"
+    },
+    {
+      "path": "opencv2/opencv_modules.hpp",
+      "generated": "Only public core/imgproc headers enabled; no OpenCV library compiled"
+    },
+    {
+      "path": "opencv2/core/neon_utils.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/neon_utils.hpp",
+      "sha256": "ac4f537960e50684671ca6a4b95c1eb6db5ba05e8d9f42f66b930ac8702ae7f9"
+    },
+    {
+      "path": "opencv2/core/vsx_utils.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/vsx_utils.hpp",
+      "sha256": "277f51881e8aa3a3d178504522f7cb33222949de7d4a27ffcfbb4f701b8f27dd"
+    },
+    {
+      "path": "opencv2/core/check.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/check.hpp",
+      "sha256": "a18a9ac24e21f5c27d47c52a89ea407f0de90d630239a6cf54e14061abb42d6b"
+    },
+    {
+      "path": "opencv2/core/cvstd_wrapper.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/cvstd_wrapper.hpp",
+      "sha256": "babed4fc9c3d804502aa053c5add427600600f080984985812d8cce716b35ffa"
+    },
+    {
+      "path": "opencv2/core/saturate.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/saturate.hpp",
+      "sha256": "4ad0e5143af2998fd8f77e058918288ecde5466e26840d0ad7047ba12afc29b3"
+    },
+    {
+      "path": "opencv2/core/bufferpool.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/bufferpool.hpp",
+      "sha256": "fcb61a830d257ca50c45822d9918e5fb8719e4f5294ab5791ed8f9ebfa79e723"
+    },
+    {
+      "path": "opencv2/core/mat.inl.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/mat.inl.hpp",
+      "sha256": "281b271d3b8b5ceee66e2b9d6a6853098ad188003c0913b6cabe9afe858d6f74"
+    },
+    {
+      "path": "opencv2/core/utils/instrumentation.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/utils/instrumentation.hpp",
+      "sha256": "dcb6a1ae866d143f400f844a4761b52f64429342a7511d1f6402b87105511e9d"
+    },
+    {
+      "path": "opencv2/core/hal/msa_macros.h",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/hal/msa_macros.h",
+      "sha256": "bf5842830c95304950487c93f9f8ec5ac29ad659a316fb2ea80407229ee2a6e0"
+    },
+    {
+      "path": "opencv2/core/utils/tls.hpp",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/utils/tls.hpp",
+      "sha256": "3b3261c3900c2d1ab82496b6722979996cb899f3110492d7177651790b6f9aef"
+    },
+    {
+      "path": "opencv2/core/hal/msa.h",
+      "optionalExternalHeaderNotVendored": true,
+      "attemptedUrl": "https://raw.githubusercontent.com/opencv/opencv/4.7.0/modules/core/include/opencv2/core/hal/msa.h"
+    }
+  ]
+}

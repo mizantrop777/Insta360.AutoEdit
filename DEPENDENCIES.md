@@ -21,20 +21,22 @@ runtime/
     include/
     lib/avformat.lib, avcodec.lib, avfilter.lib, avutil.lib, swscale.lib, swresample.lib
   opencv/include/
-  models/
+  models/  # 19 MAIN/APEI + WaveBeat
+  meishe-sdk/  # NvEffectSdkCore.dll, meishesdk.lic, msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll
+  assets/auto_frame/Rocker Trap.mp3
 ```
 
 Базовая версия MediaSDK 3.1.5; заголовки, import lib, DLL и модели должны принадлежать одной версии. SHA256 всех 16 файлов моделей в прежнем runtime совпадает с 3.1.5. В 3.2.0 два файла моделей переименованы и добавлен один новый; совместимость новой версии пока не проверена. По пользовательскому сравнению SHA256 MediaSDK.dll, MNN.dll и OpenCV в runtime и старой публикации совпадают; комплект DLL runtime соответствует 3.1.5. Сохраняем vendor runtime до проверки динамически загружаемых библиотек на Intel/AMD/NVIDIA.
 
 MNN static собран с MSVC /MT, shared нужен для F5. Для bridge используются указанные заголовки, включая schema/current и FlatBuffers; весь исходный код MNN для этой сборки не требуется. FFmpeg используется статически. CvBridge использует OpenCV 4.7 DLL из MediaSDK и отдельные headers. При распространении соблюдайте лицензии и сохраняйте notices.
 
-В runtime/models требуется 19 файлов: MAIN (7 основных + tsm_hl, action_twohead, orient + 3 трекера), APEI Standard/Light (6). Точный список — tools/required-models.txt; tools/verify-models.ps1 проверяет комплект до native-сборки Desktop и после публикации. При запуске MAIN/APEI используют models/ рядом с EXE, без обхода родительских и research-каталогов. MediaSDK и SDK worker также берутся из приложения. Явные переменные окружения для диагностики сохранены; не задавайте их для обычного запуска. WaveBeat пока остаётся существующим asset FrontendRuntime. Meishe SDK пока остаётся в InstaSDK. Для экспериментальных metadata/gyro probes нужен отдельный runtime/metadata-sdk или явный -MetadataSdkRoot.
+В runtime/models требуется 19 файлов: MAIN (7 основных + tsm_hl, action_twohead, orient + 3 трекера), APEI Standard/Light (6). Точный список — tools/required-models.txt; tools/verify-models.ps1 проверяет комплект до native-сборки Desktop и после публикации. При запуске MAIN/APEI используют models/ рядом с EXE, без обхода родительских и research-каталогов. MediaSDK и SDK worker также берутся из приложения. Явные переменные окружения для диагностики сохранены; не задавайте их для обычного запуска. WaveBeat теперь берётся из runtime/models; Meishe из runtime/meishe-sdk; музыка из runtime/assets/auto_frame. В публикации сохраняются прежние пути assets/auto_frame и runtime/meishe-sdk. Для экспериментальных metadata/gyro probes нужен отдельный runtime/metadata-sdk или явный -MetadataSdkRoot.
 
 Каталог runtime пока исключён из Git: требуется проверить лицензии на публичное распространение SDK/моделей и выбрать способ поставки больших файлов. Git LFS не отменяет лицензионных требований. Не удаляйте локальные игнорируемые файлы. Автоматической загрузки ещё нет.
 
 ## Сборка
 
-Скрипты tools/build-native-bridge.ps1 и tools/build-static-bridges.ps1 используют runtime/ текущего checkout. Явный AutoEditDependenciesRoot задаёт другой корень с той же структурой runtime/; автоматического поиска родительского каталога нет. При обычной сборке SDK bridge и публикация используют один и тот же runtime; -SdkRoot предназначен для ручных экспериментов. tools/prepare-runtime.ps1 проверяет SDK на месте и не копирует его bin сам в себя.
+Скрипты tools/build-native-bridge.ps1 и tools/build-static-bridges.ps1 используют runtime/ текущего checkout. Явный AutoEditDependenciesRoot задаёт другой корень с той же структурой runtime/; автоматического поиска родительского каталога нет. При обычной сборке SDK bridge и публикация используют один и тот же runtime; -SdkRoot предназначен для ручных экспериментов. tools/prepare-runtime.ps1 проверяет SDK на месте и не копирует его bin сам в себя. tools/verify-runtime-assets.ps1 проверяет 19 моделей MAIN/APEI и ещё 7 файлов (Meishe, WaveBeat, музыка).
 
 Четыре NMake-проекта в solution используют общие скрипты. Desktop управляет порядком сборки; F5 собирает динамические bridges в native/*/build-managed. При Native AOT Media/Mnn собираются статически в native/*/build-static-aot; Cv/Sdk и preview worker пересобираются отдельно. В публикацию попадает только mediasdk/bin, не include/lib, и модели приложения. Не используйте --no-build. Старые native/*/build/ не используются.
 
@@ -57,6 +59,6 @@ dotnet publish Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj -c Rel
 
 После двух пересборок CvBridge пользователь подтвердил совпадение SHA256. Далее выполнение дошло до этапа APEI, где MediaSDK worker вернул exit 1; видимые предупреждения pixel_format и slow stitch не устанавливают первопричину. Добавлена запись полного stdout/stderr неуспешного пакета, команды, пути SDK и worker, индексов и параметров кадров в data/logs/sdk-batch-*.log; исключение основного анализа также пишется в desktop.log. Рецепт сшивки не изменён. Повторный запуск успешно прошёл все этапы анализа и начал синтез; первоначальная причина сбоя не установлена.
 
-## Следующий шаг очистки Git
+## Перенос оставшихся ресурсов
 
-Сначала `tools/stage-remaining-runtime.ps1` копирует пять файлов Meishe, WaveBeat и музыку в локальный runtime с проверкой SHA256. Исходные файлы сохраняются; скрипт не перезаписывает отличающиеся локальные файлы. После подтверждения копирования можно переключить ссылки сборки и убрать vendor assets из текущего дерева Git. До проверки лицензий не добавлять эти файлы в публичный Git или LFS. Удаление из текущего дерева не удаляет их из истории; историю без отдельного решения не переписывать. Оптимизация и кэш отложены.
+Пользователь подтвердил SHA256 всех семи перенесённых файлов. Сборка переключена на runtime, прежние vendor assets удалены из текущего дерева Git; старый скрипт переноса удалён. История Git не переписана. До проверки лицензий не добавлять vendor assets в Git/LFS. Оптимизация и кэш отложены. Новые пути сборки и публикации требуют локальной проверки Windows.

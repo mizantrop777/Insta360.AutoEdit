@@ -15,8 +15,8 @@
     <EmbeddedResource Include="Assets/auto_pano_json/*.json" LogicalName="Insta360.AutoEdit.AutoPanoTemplates.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Assets/auto_frame/wavebeat_5292e734.FP16.ins" Link="assets/auto_frame/wavebeat_5292e734.FP16.ins" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="Assets/auto_frame/Rocker Trap.mp3" Link="assets/auto_frame/Rocker Trap.mp3" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(AutoEditDependenciesRoot)/runtime/models/wavebeat_5292e734.FP16.ins" Condition="Exists('$(AutoEditDependenciesRoot)/runtime/models/wavebeat_5292e734.FP16.ins')" Link="assets/auto_frame/wavebeat_5292e734.FP16.ins" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(AutoEditDependenciesRoot)/runtime/assets/auto_frame/Rocker Trap.mp3" Condition="Exists('$(AutoEditDependenciesRoot)/runtime/assets/auto_frame/Rocker Trap.mp3')" Link="assets/auto_frame/Rocker Trap.mp3" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 <ItemGroup>
 <EmbeddedResource Include="Assets/music-tables/music-hann-2048-native.json" LogicalName="Insta360.AutoEdit.MusicTables.music-hann-2048-native.json" />

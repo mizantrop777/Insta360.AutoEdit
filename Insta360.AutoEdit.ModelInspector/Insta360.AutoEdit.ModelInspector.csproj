@@ -15,13 +15,6 @@
     <PackageReference Include="Google.Protobuf" Version="$(GoogleProtobufVersion)" />
   </ItemGroup>
 
-  <ItemGroup Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build\Insta360MnnBridge.dll')">
-    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build\Insta360MnnBridge.dll"
-          Link="Insta360MnnBridge.dll"
-          CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build\MNN.dll"
-          Link="MNN.dll"
-          CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
+  <!-- ModelRuntime supplies the current build-managed bridge; no legacy build fallback. -->
 </Project>
 

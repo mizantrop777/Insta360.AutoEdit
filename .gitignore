@@ -15,9 +15,7 @@ data/
 *.log
 *.tmp
 # Local dependencies and proprietary runtime resources
-InstaSDK/*
-!InstaSDK/meishesdk.lic
-!InstaSDK/*.dll
+/InstaSDK/
 sdk/
 tools/MNN/
 tools/opencv-4.7.0-headers/
@@ -36,7 +34,6 @@ vcpkg_installed/
 *.i64
 *.idb
 *.lic
-!InstaSDK/meishesdk.lic
 *.license
 *.pem
 *.pfx
@@ -50,6 +47,7 @@ vcpkg_installed/
 appsettings.Local.json
 # User video, phone captures and model weights
 *.insv
+*.ins
 *.lrv
 *.mp4
 *.mov
@@ -62,8 +60,6 @@ appsettings.Local.json
 *.pb
 research/
 
-# Local dependency bundle: keep on disk; public redistribution and LFS policy pending.
+# Local dependency bundle: never commit vendor assets without redistribution rights.
 /runtime/
 /dist/
-!InstaSDK/*.dll
-/docs

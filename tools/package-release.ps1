@@ -77,6 +77,11 @@ $required=@('Insta360.AutoEdit.Desktop.exe','runtime/meishe/studio-exporter-serv
  'runtime/mediasdk/bin/MediaSDK.dll','runtime/mediasdk/bin/Insta360SdkPreviewStream.exe',
  'sdk-worker/Insta360SdkWorker.exe','sdk-worker/Insta360SdkBridge.dll','libvlc/win-x64/libvlc.dll')
 foreach($relative in $required){if(-not(Test-Path -LiteralPath (Join-Path $stage $relative))){throw "Missing required runtime: $relative"}}
+& (Join-Path $PSScriptRoot 'verify-models.ps1') -ModelDirectory (Join-Path $stage 'models')
+foreach ($relative in @('runtime/meishe-sdk/NvEffectSdkCore.dll','runtime/meishe-sdk/meishesdk.lic','runtime/meishe-sdk/msvcp140.dll','runtime/meishe-sdk/vcruntime140.dll','runtime/meishe-sdk/vcruntime140_1.dll','assets/auto_frame/wavebeat_5292e734.FP16.ins','assets/auto_frame/Rocker Trap.mp3')) {
+    $file = Join-Path $stage $relative
+    if (!(Test-Path -LiteralPath $file -PathType Leaf) -or (Get-Item -LiteralPath $file).Length -eq 0) { throw "Missing or empty release asset: $relative" }
+}
 # All vendor runtime DLLs and models are preserved. No CUDA/OpenCL/D3D/backend pruning.
 $sdkRemoved=@($removed | Where-Object {$_.path -match '^runtime/mediasdk/' -and $_.path -match '\.(dll|ins|mnn|bin|param)$'})
 if($sdkRemoved.Count){throw 'A vendor GPU/model runtime was unexpectedly excluded.'}

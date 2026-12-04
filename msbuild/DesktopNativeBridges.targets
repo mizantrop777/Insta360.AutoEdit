@@ -8,7 +8,7 @@
   </PropertyGroup>
   <Target Name="ValidateDesktopRuntime">
     <Error Condition="!Exists('$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/MediaSDK.dll')" Text="Missing runtime/mediasdk/bin/MediaSDK.dll. See DEPENDENCIES.md." />
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/verify-models.ps1&quot; -ModelDirectory &quot;$(AutoEditDependenciesRoot)/runtime/models&quot;" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/verify-runtime-assets.ps1&quot; -RuntimeDirectory &quot;$(AutoEditDependenciesRoot)/runtime&quot;" />
   </Target>
   <Target Name="BuildDesktopManagedBridges" DependsOnTargets="ValidateDesktopRuntime" BeforeTargets="PrepareForBuild"
           Condition="'$(AutoEditBuildNativeOnBuild)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(PublishProfile)' == '' and '$(RuntimeIdentifier)' == '' and '$(OS)' == 'Windows_NT'">

@@ -26,4 +26,8 @@ foreach ($name in @('Insta360MediaBridge.dll','Insta360MnnBridge.dll','MNN.dll')
 }
 if (!(Test-Path -LiteralPath (Join-Path $root 'runtime/mediasdk/bin/MediaSDK.dll') -PathType Leaf)) { throw 'Missing application-local MediaSDK.dll.' }
 & (Join-Path $PSScriptRoot 'verify-models.ps1') -ModelDirectory (Join-Path $root 'models')
+foreach ($relative in @('runtime/meishe-sdk/NvEffectSdkCore.dll','runtime/meishe-sdk/meishesdk.lic','runtime/meishe-sdk/msvcp140.dll','runtime/meishe-sdk/vcruntime140.dll','runtime/meishe-sdk/vcruntime140_1.dll','assets/auto_frame/wavebeat_5292e734.FP16.ins','assets/auto_frame/Rocker Trap.mp3')) {
+    $file = Join-Path $root $relative
+    if (!(Test-Path -LiteralPath $file -PathType Leaf) -or (Get-Item -LiteralPath $file).Length -eq 0) { throw "Missing or empty publication asset: $relative" }
+}
 Write-Output 'PASS native desktop/worker packaging, static bridge layout and Json.NET notices'

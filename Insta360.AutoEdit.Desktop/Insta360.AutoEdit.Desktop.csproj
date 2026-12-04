@@ -68,5 +68,7 @@
     <Exec Command="powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)/../tools/clean-publish-directory.ps1&quot; -PublishDirectory &quot;$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/$(PublishDir)'))/.&quot; -ProjectDirectory &quot;$(MSBuildProjectDirectory)/.&quot;" Condition="!$([System.IO.Path]::IsPathRooted('$(PublishDir)'))" />
     <Exec Command="powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)/../tools/clean-publish-directory.ps1&quot; -PublishDirectory &quot;$(PublishDir)/.&quot; -ProjectDirectory &quot;$(MSBuildProjectDirectory)/.&quot;" Condition="$([System.IO.Path]::IsPathRooted('$(PublishDir)'))" />
   </Target>
+  <Import Project="../msbuild/NativeAotBridges.targets" />
+  <Import Project="../msbuild/DesktopNativeBridges.targets" />
 </Project>
 

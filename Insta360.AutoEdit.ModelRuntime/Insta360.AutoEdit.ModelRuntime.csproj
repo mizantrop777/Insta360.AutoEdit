@@ -10,13 +10,13 @@
     <ProjectReference Include="..\Insta360.AutoEdit.ModelCompat\Insta360.AutoEdit.ModelCompat.csproj" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(MnnLinkMode)' != 'Static' and Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build\Insta360MnnBridge.dll')">
-    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build\Insta360MnnBridge.dll"
+  <ItemGroup Condition="'$(MnnLinkMode)' != 'Static' and Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge/build-managed\Insta360MnnBridge.dll')">
+    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge/build-managed\Insta360MnnBridge.dll"
           Link="Insta360MnnBridge.dll"
-          CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build\MNN.dll"
+          CopyToOutputDirectory="Always" />
+    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge/build-managed\MNN.dll"
           Link="MNN.dll"
-          CopyToOutputDirectory="PreserveNewest" />
+          CopyToOutputDirectory="Always" />
   </ItemGroup>
   <ItemGroup><ProjectReference Include="../Insta360.AutoEdit.JsonAot/Insta360.AutoEdit.JsonAot.csproj" /></ItemGroup>
 </Project>

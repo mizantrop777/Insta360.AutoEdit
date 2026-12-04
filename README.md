@@ -2,18 +2,18 @@
 
 Windows-приложение для анализа и автоматического монтажа 360° видео. Интерфейс: Avalonia; воспроизведение: LibVLC; проекты .NET 11, публикация собственных исполняемых компонентов — Native AOT.
 
-Открыть **Insta360.AutoEdit.sln**. Этот каталог подготовлен как отдельный корень Git-репозитория.
+Открыть **Insta360.AutoEdit.sln** в Visual Studio 2026 с установленной нагрузкой Desktop development with C++. В решении видны четыре C++ проекта (NMake поверх CMake/скриптов); Desktop автоматически собирает нужные bridges. Этот каталог подготовлен как отдельный корень Git-репозитория.
 
 ## Сборка исходников
 
 Установите .NET SDK 11.0.100, затем из корня:
 
 ```powershell
-dotnet restore Insta360.AutoEdit.sln
-dotnet build Insta360.AutoEdit.sln -c Release --no-restore
+dotnet restore Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj
+dotnet build Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj -c Release --no-restore
 ```
 
-Managed-сборка проверяет исходники. Для обработки видео нужны native bridges, MediaSDK runtime и модели. Для Native AOT дополнительно требуются Visual Studio C++ x64 Build Tools, Windows SDK, CMake/Ninja, статические MNN и FFmpeg. Пути описаны в [DEPENDENCIES.md](DEPENDENCIES.md).
+Managed-сборка из dotnet CLI проверяет исходники без C++ зависимостей. Для полной managed-сборки из CLI добавьте `-p:AutoEditBuildNativeOnBuild=true`; в VS отключить её можно свойством `AutoEditBuildNativeOnBuild=false`. Для обработки видео нужны native bridges, MediaSDK runtime и модели. Для Native AOT дополнительно требуются Visual Studio C++ x64 Build Tools, Windows SDK, CMake/Ninja, статические MNN и FFmpeg. Пути описаны в [DEPENDENCIES.md](DEPENDENCIES.md).
 
 ## Работа без установленной Insta360 Studio
 

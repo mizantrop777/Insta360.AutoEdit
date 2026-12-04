@@ -1,0 +1,41 @@
+<Project>
+  <PropertyGroup>
+    <!-- Plain dotnet build remains a managed-only source check. VS F5 builds all runtime bridges. -->
+    <AutoEditBuildNativeOnBuild Condition="'$(AutoEditBuildNativeOnBuild)' == '' and '$(BuildingInsideVisualStudio)' == 'true'">true</AutoEditBuildNativeOnBuild>
+    <DisableFastUpToDateCheck Condition="'$(AutoEditBuildNativeOnBuild)' == 'true'">true</DisableFastUpToDateCheck>
+    <_AutoEditNativeScript>$(AutoEditRepositoryRoot)/tools/build-native-bridge.ps1</_AutoEditNativeScript>
+    <_AutoEditNativeRoot>$(AutoEditRepositoryRoot)/native</_AutoEditNativeRoot>
+  </PropertyGroup>
+  <Target Name="BuildDesktopManagedBridges" BeforeTargets="PrepareForBuild"
+          Condition="'$(AutoEditBuildNativeOnBuild)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(PublishProfile)' == '' and '$(RuntimeIdentifier)' == '' and '$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Media" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Mnn" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Cv" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Sdk" />
+    <PropertyGroup><_AutoEditManagedBridgesBuilt>true</_AutoEditManagedBridgesBuilt></PropertyGroup>
+  </Target>
+  <Target Name="CopyDesktopManagedBridges" AfterTargets="Build" Condition="'$(_AutoEditManagedBridgesBuilt)' == 'true'">
+    <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.MediaBridge/build-managed/Insta360MediaBridge.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.MnnBridge/build-managed/Insta360MnnBridge.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.MnnBridge/build-managed/MNN.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.CvBridge/build-managed/Insta360CvBridge.dll" DestinationFolder="$(TargetDir)" />
+    <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkBridge.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkWorker.exe" DestinationFolder="$(TargetDir)sdk-worker" />
+    <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkPreviewStream.exe" DestinationFolder="$(TargetDir)runtime/mediasdk/bin" />
+  </Target>
+  <Target Name="BuildDesktopPublishBridges" BeforeTargets="ComputeFilesToPublish"
+          Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
+    <Error Condition="'$(NoBuild)' == 'true'" Text="Native publication requires a fresh build. Publish without --no-build." />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Cv" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Sdk" />
+  </Target>
+  <Target Name="FilterStaticBridgePublishFiles" BeforeTargets="_ComputeResolvedFilesToPublishTypes"
+          Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.RelativePath)' == 'Insta360MediaBridge.dll' Or '%(ResolvedFileToPublish.RelativePath)' == 'Insta360MnnBridge.dll' Or '%(ResolvedFileToPublish.RelativePath)' == 'MNN.dll'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CopyDesktopPublishBridges" AfterTargets="PublishMeisheWorker" Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
+    <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.CvBridge/build-managed/Insta360CvBridge.dll" DestinationFolder="$(PublishDir)" />
+    <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkBridge.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkWorker.exe" DestinationFolder="$(PublishDir)sdk-worker" />
+    <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkPreviewStream.exe" DestinationFolder="$(PublishDir)runtime/mediasdk/bin" />
+    <Delete Files="$(PublishDir)Insta360MediaBridge.dll;$(PublishDir)Insta360MnnBridge.dll;$(PublishDir)MNN.dll" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/verify-native-publication.ps1&quot; -PublicationDirectory &quot;$(PublishDir).&quot;" />
+  </Target>
+</Project>

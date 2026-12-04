@@ -6,11 +6,11 @@
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
 
-  <ItemGroup Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge\build\Insta360MediaBridge.dll')">
-    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge\build\Insta360MediaBridge.dll"
+  <ItemGroup Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge/build-managed\Insta360MediaBridge.dll')">
+    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge/build-managed\Insta360MediaBridge.dll"
           Link="Insta360MediaBridge.dll"
-          CopyToOutputDirectory="PreserveNewest"
-          CopyToPublishDirectory="PreserveNewest" />
+          CopyToOutputDirectory="Always"
+          CopyToPublishDirectory="Always" />
   </ItemGroup>
-<ItemGroup><Content Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge/third_party/eigen_fft/COPYING.MPL2" Link="licenses/EigenFFT-MPL2.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /><Content Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge/third_party/eigen_fft/README.md" Link="licenses/EigenFFT-source.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup></Project>
+<ItemGroup><Content Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge/third_party/eigen_fft/COPYING.MPL2" Link="licenses/EigenFFT-MPL2.txt" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" /><Content Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge/third_party/eigen_fft/README.md" Link="licenses/EigenFFT-source.md" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" /></ItemGroup></Project>
 

@@ -15,7 +15,7 @@ if (!$SdkRoot) {
     $SdkRoot = (Get-ChildItem -LiteralPath $packages -Directory -Filter 'MediaSDK-*' | Sort-Object Name | Select-Object -Last 1).FullName
 }
 if (!$SdkRoot -or !(Test-Path -LiteralPath (Join-Path $SdkRoot 'lib/MediaSDK.lib'))) { throw 'Official Windows MediaSDK package not found.' }
-if (!$BuildDirectory) { $BuildDirectory = Join-Path $repository 'native/Insta360.AutoEdit.SdkBridge/build' }
+if (!$BuildDirectory) { $BuildDirectory = Join-Path $repository 'native/Insta360.AutoEdit.SdkBridge/build-managed' }
 $BuildDirectory = [IO.Path]::GetFullPath($BuildDirectory)
 New-Item -ItemType Directory -Path $BuildDirectory -Force | Out-Null
 $developerEnvironmentBackup = @{}

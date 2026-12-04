@@ -21,30 +21,5 @@
                       AdditionalProperties="MnnLinkMode=Static" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
-    <DirectPInvoke Include="Insta360MediaBridge" />
-    <DirectPInvoke Include="Insta360MnnBridge" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MediaBridge\build-static-aot\Insta360MediaBridge.lib" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.MnnBridge\build-static-aot\Insta360MnnBridge.lib" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/tools/MNN\build-vs18-static\MNN.lib" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\avformat.lib" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\avcodec.lib" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\avfilter.lib" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\swscale.lib" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\swresample.lib" />
-    <NativeLibrary Include="$(AutoEditRepositoryRoot)/vcpkg_installed/x64-windows-static\lib\avutil.lib" />
-    <NativeLibrary Include="secur32.lib" />
-    <NativeLibrary Include="ncrypt.lib" />
-    <NativeLibrary Include="crypt32.lib" />
-    <NativeLibrary Include="ws2_32.lib" />
-    <NativeLibrary Include="mfuuid.lib" />
-    <NativeLibrary Include="strmiids.lib" />
-    <NativeLibrary Include="ole32.lib" />
-    <NativeLibrary Include="user32.lib" />
-    <NativeLibrary Include="bcrypt.lib" />
-  </ItemGroup>
-  <Target Name="BuildStaticNativeBridges" BeforeTargets="LinkNative" Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/build-static-bridges.ps1&quot; -Bridge Mnn" />
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(AutoEditRepositoryRoot)/tools/build-static-bridges.ps1&quot; -Bridge Media" />
-  </Target>
+  <Import Project="../msbuild/NativeAotBridges.targets" />
 </Project>

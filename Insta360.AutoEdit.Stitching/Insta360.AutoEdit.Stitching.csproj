@@ -10,12 +10,12 @@
     <ProjectReference Include="..\Insta360.AutoEdit.MediaRuntime\Insta360.AutoEdit.MediaRuntime.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build/Insta360SdkBridge.dll" Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build/Insta360SdkBridge.dll')" Link="sdk-worker/Insta360SdkBridge.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build/Insta360SdkWorker.exe" Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build/Insta360SdkWorker.exe')" Link="sdk-worker/Insta360SdkWorker.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkBridge.dll" Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkBridge.dll')" Link="sdk-worker/Insta360SdkBridge.dll" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkWorker.exe" Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkWorker.exe')" Link="sdk-worker/Insta360SdkWorker.exe" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
     <!-- TODO: Relocate our preview worker after fixing and testing its SDK loader bootstrap; currently colocated intentionally. -->
-    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build/Insta360SdkPreviewStream.exe" Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build/Insta360SdkPreviewStream.exe')" Link="runtime/mediasdk/bin/Insta360SdkPreviewStream.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkPreviewStream.exe" Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkPreviewStream.exe')" Link="runtime/mediasdk/bin/Insta360SdkPreviewStream.exe" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.CvBridge/build/Insta360CvBridge.dll" Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.CvBridge/build/Insta360CvBridge.dll')" Link="Insta360CvBridge.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.CvBridge/build-managed/Insta360CvBridge.dll" Condition="Exists('$(AutoEditRepositoryRoot)/native/Insta360.AutoEdit.CvBridge/build-managed/Insta360CvBridge.dll')" Link="Insta360CvBridge.dll" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
   </ItemGroup>
 </Project>

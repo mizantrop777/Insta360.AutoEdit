@@ -18,4 +18,10 @@ $managed = @(Get-ChildItem -LiteralPath $root -File -Filter 'Insta360.AutoEdit.*
 if ($managed.Count) { throw 'Own managed DLLs found in native publication root.' }
 $notices = Join-Path $root 'ThirdPartyNotices/Newtonsoft.Json-SOURCE.md'
 if (!(Test-Path -LiteralPath $notices)) { throw 'Missing Json.NET source/profile notice.' }
-Write-Output 'PASS native desktop/worker packaging and Json.NET notices'
+foreach ($relative in @('Insta360CvBridge.dll','sdk-worker/Insta360SdkBridge.dll','sdk-worker/Insta360SdkWorker.exe','runtime/mediasdk/bin/Insta360SdkPreviewStream.exe')) {
+    if (!(Test-Path -LiteralPath (Join-Path $root $relative) -PathType Leaf)) { throw "Missing native bridge output: $relative" }
+}
+foreach ($name in @('Insta360MediaBridge.dll','Insta360MnnBridge.dll','MNN.dll')) {
+    if (Test-Path -LiteralPath (Join-Path $root $name)) { throw "Unexpected dynamic library in static AOT publication: $name" }
+}
+Write-Output 'PASS native desktop/worker packaging, static bridge layout and Json.NET notices'

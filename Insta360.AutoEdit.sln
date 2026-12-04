@@ -31,6 +31,14 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Insta360.AutoEdit.Portable.Tests", "tests\Insta360.AutoEdit.Portable.Tests\Insta360.AutoEdit.Portable.Tests.csproj", "{6781024F-00D9-4B8A-BC96-D83AC5F3F472}"
 EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "Insta360.AutoEdit.MediaBridge", "native\Insta360.AutoEdit.MediaBridge\Insta360.AutoEdit.MediaBridge.vcxproj", "{F60AF0C1-841D-47DF-8621-65F8EF8DA180}"
+EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "Insta360.AutoEdit.MnnBridge", "native\Insta360.AutoEdit.MnnBridge\Insta360.AutoEdit.MnnBridge.vcxproj", "{F60AF0C2-841D-47DF-8621-65F8EF8DA180}"
+EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "Insta360.AutoEdit.CvBridge", "native\Insta360.AutoEdit.CvBridge\Insta360.AutoEdit.CvBridge.vcxproj", "{F60AF0C3-841D-47DF-8621-65F8EF8DA180}"
+EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "Insta360.AutoEdit.SdkBridge", "native\Insta360.AutoEdit.SdkBridge\Insta360.AutoEdit.SdkBridge.vcxproj", "{F60AF0C4-841D-47DF-8621-65F8EF8DA180}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +49,30 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F60AF0C1-841D-47DF-8621-65F8EF8DA180}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{F60AF0C1-841D-47DF-8621-65F8EF8DA180}.Debug|x64.ActiveCfg = Debug|x64
+		{F60AF0C1-841D-47DF-8621-65F8EF8DA180}.Debug|x86.ActiveCfg = Debug|x64
+		{F60AF0C1-841D-47DF-8621-65F8EF8DA180}.Release|Any CPU.ActiveCfg = Release|x64
+		{F60AF0C1-841D-47DF-8621-65F8EF8DA180}.Release|x64.ActiveCfg = Release|x64
+		{F60AF0C1-841D-47DF-8621-65F8EF8DA180}.Release|x86.ActiveCfg = Release|x64
+		{F60AF0C2-841D-47DF-8621-65F8EF8DA180}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{F60AF0C2-841D-47DF-8621-65F8EF8DA180}.Debug|x64.ActiveCfg = Debug|x64
+		{F60AF0C2-841D-47DF-8621-65F8EF8DA180}.Debug|x86.ActiveCfg = Debug|x64
+		{F60AF0C2-841D-47DF-8621-65F8EF8DA180}.Release|Any CPU.ActiveCfg = Release|x64
+		{F60AF0C2-841D-47DF-8621-65F8EF8DA180}.Release|x64.ActiveCfg = Release|x64
+		{F60AF0C2-841D-47DF-8621-65F8EF8DA180}.Release|x86.ActiveCfg = Release|x64
+		{F60AF0C3-841D-47DF-8621-65F8EF8DA180}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{F60AF0C3-841D-47DF-8621-65F8EF8DA180}.Debug|x64.ActiveCfg = Debug|x64
+		{F60AF0C3-841D-47DF-8621-65F8EF8DA180}.Debug|x86.ActiveCfg = Debug|x64
+		{F60AF0C3-841D-47DF-8621-65F8EF8DA180}.Release|Any CPU.ActiveCfg = Release|x64
+		{F60AF0C3-841D-47DF-8621-65F8EF8DA180}.Release|x64.ActiveCfg = Release|x64
+		{F60AF0C3-841D-47DF-8621-65F8EF8DA180}.Release|x86.ActiveCfg = Release|x64
+		{F60AF0C4-841D-47DF-8621-65F8EF8DA180}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{F60AF0C4-841D-47DF-8621-65F8EF8DA180}.Debug|x64.ActiveCfg = Debug|x64
+		{F60AF0C4-841D-47DF-8621-65F8EF8DA180}.Debug|x86.ActiveCfg = Debug|x64
+		{F60AF0C4-841D-47DF-8621-65F8EF8DA180}.Release|Any CPU.ActiveCfg = Release|x64
+		{F60AF0C4-841D-47DF-8621-65F8EF8DA180}.Release|x64.ActiveCfg = Release|x64
+		{F60AF0C4-841D-47DF-8621-65F8EF8DA180}.Release|x86.ActiveCfg = Release|x64
 		{4726D61A-AF3D-4220-85D4-12A7DA78D657}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{4726D61A-AF3D-4220-85D4-12A7DA78D657}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4726D61A-AF3D-4220-85D4-12A7DA78D657}.Debug|x64.ActiveCfg = Debug|Any CPU

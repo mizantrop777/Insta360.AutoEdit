@@ -18,7 +18,7 @@ if ($Bridge -eq 'Mnn') {
 }
 # A Visual Studio update may remove the exact compiler pinned in CMakeCache.txt.
 # Refresh only this bridge's generated configuration when that compiler disappeared.
-$refresh = ''
+$refresh = '--fresh '
 $cache = Join-Path $build 'CMakeCache.txt'
 if (Test-Path -LiteralPath $cache) {
     $compilerEntries = Select-String -LiteralPath $cache -Pattern '^CMAKE_(C|CXX)_COMPILER:FILEPATH=(.+)$'

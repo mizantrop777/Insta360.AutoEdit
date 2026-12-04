@@ -13,7 +13,7 @@ dotnet restore Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj
 dotnet build Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj -c Release --no-restore
 ```
 
-Managed-сборка из dotnet CLI проверяет исходники без C++ зависимостей. Для полной managed-сборки из CLI добавьте `-p:AutoEditBuildNativeOnBuild=true`; в VS отключить её можно свойством `AutoEditBuildNativeOnBuild=false`. Для обработки видео нужны native bridges, MediaSDK runtime и модели. Для Native AOT дополнительно требуются Visual Studio C++ x64 Build Tools, Windows SDK, CMake/Ninja, статические MNN и FFmpeg. Пути описаны в [DEPENDENCIES.md](DEPENDENCIES.md). Внешние зависимости можно оставить в родительском каталоге или задать `AutoEditDependenciesRoot`; собственные bridges всегда строятся в текущем checkout.
+Managed-сборка из dotnet CLI проверяет исходники без C++ зависимостей. Для полной managed-сборки из CLI добавьте `-p:AutoEditBuildNativeOnBuild=true`; в VS отключить её можно свойством `AutoEditBuildNativeOnBuild=false`. Для обработки видео нужны native bridges, MediaSDK runtime и модели. Для Native AOT дополнительно требуются Visual Studio C++ x64 Build Tools, Windows SDK, CMake/Ninja, статические MNN и FFmpeg. Пути описаны в [DEPENDENCIES.md](DEPENDENCIES.md). Внешние зависимости размещаются в `tools/` текущего репозитория; автоматического поиска в родительском каталоге нет. Собственные bridges всегда строятся в текущем checkout.
 
 ## Работа без установленной Insta360 Studio
 
@@ -22,7 +22,7 @@ Effect SDK поставляется в `InstaSDK/` вместе с лиценз�
 MediaSDK размещается в `runtime/mediasdk/bin/`; там же находится его каталог `models/`. Для подготовки из имеющегося официального пакета:
 
 ```powershell
-./tools/prepare-runtime.ps1 -MediaSdkDirectory 'D:/SDK/MediaSDK-package'
+./tools/prepare-runtime.ps1
 ```
 
 Содержимое большого каталога `runtime/` включается в публикацию приложения, но не в исходный Git-коммит. Для распространения приложения передавайте полную публикацию с этим каталогом. Установленная Studio на целевом компьютере не требуется.

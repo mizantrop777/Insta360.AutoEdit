@@ -22,6 +22,8 @@ sdk/
 tools/MNN/
 tools/opencv-4.7.0-headers/
 tools/ffmpeg/
+/tools/Windows_CameraSDK-*/
+/tools/MediaSDK-*/
 vcpkg_installed/
 *.dll
 *.exe

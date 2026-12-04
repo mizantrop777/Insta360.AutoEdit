@@ -1,7 +1,11 @@
 [CmdletBinding()]
-param([Parameter(Mandatory=$true)][string]$MediaSdkDirectory, [string]$ModelDirectory)
+param([string]$MediaSdkDirectory, [string]$ModelDirectory, [string]$DependenciesRoot)
 $ErrorActionPreference='Stop'
 $repository=Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'resolve-native-dependencies.ps1')
+$dependencies = Resolve-AutoEditDependenciesRoot -Repository $repository -DependenciesRoot $DependenciesRoot
+$MediaSdkDirectory = Resolve-AutoEditMediaSdkRoot -DependenciesRoot $dependencies -SdkRoot $MediaSdkDirectory
+Write-Output "MediaSDK package: $MediaSdkDirectory"
 $source=Join-Path ([IO.Path]::GetFullPath($MediaSdkDirectory)) 'bin'
 if (!(Test-Path -LiteralPath (Join-Path $source 'MediaSDK.dll'))) { throw 'MediaSDK bin/MediaSDK.dll is missing.' }
 $destination=Join-Path $repository 'runtime/mediasdk/bin'

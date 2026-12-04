@@ -114,10 +114,27 @@ public sealed class MediaSdkFrameBatch : IDisposable
                 cancellationToken.ThrowIfCancellationRequested();
                 throw new TimeoutException("MediaSDK не завершил пакет кадров за отведённое время.");
             }
-            string logs = (await stdout.ConfigureAwait(false)) + (await stderr.ConfigureAwait(false));
+            string outputLog = await stdout.ConfigureAwait(false);
+            string errorLog = await stderr.ConfigureAwait(false);
             cancellationToken.ThrowIfCancellationRequested();
             if (process.ExitCode != 0)
-                throw new InvalidOperationException($"MediaSDK worker ({process.ExitCode}): {logs[^Math.Min(logs.Length, 3000)..]}");
+            {
+                string logPath = Path.Combine(ApplicationStoragePaths.Logs, "sdk-batch-" + Guid.NewGuid().ToString("N") + ".log");
+                string diagnostic = $"ExitCode: {process.ExitCode}\nPreparation: {preparation}\nCommand: {command}\nWorker: {options.WorkerPath}\nSDK: {options.RuntimeDirectory}\nInputs: {string.Join(" | ", inputs)}\nSize: {width}x{height}\nAccessory: {accessory}\nTimeoutMs: {nativeTimeoutMs}\nFrames: {string.Join(",", frames)}\n--- stdout ---\n{outputLog}\n--- stderr ---\n{errorLog}";
+                try
+                {
+                    Directory.CreateDirectory(ApplicationStoragePaths.Logs);
+                    await File.WriteAllTextAsync(logPath, diagnostic, CancellationToken.None).ConfigureAwait(false);
+                }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+                {
+                    logPath = "не удалось записать журнал: " + error.Message;
+                }
+                string detail = errorLog.Split('\n', StringSplitOptions.RemoveEmptyEntries)
+                    .LastOrDefault(line => line.Contains("MediaSDK error ", StringComparison.Ordinal))?.Trim()
+                    ?? ("SDK worker exit " + process.ExitCode);
+                throw new InvalidOperationException($"MediaSDK worker ({process.ExitCode}): {detail}. Журнал: {logPath}");
+            }
             long byteCount = checked((long)width * height * 3);
             foreach (long frame in frames)
                 if (new FileInfo(Path.Combine(directory, frame.ToString(CultureInfo.InvariantCulture) + ".rgb")) is not { Exists: true } file || file.Length != byteCount)

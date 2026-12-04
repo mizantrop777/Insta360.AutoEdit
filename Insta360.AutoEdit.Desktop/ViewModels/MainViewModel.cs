@@ -914,7 +914,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             if(initialTemplateIssue is not null)TemplateStatus="Автоматический шаблон пока не применён: "+initialTemplateIssue;
         }
         catch (OperationCanceledException) {Status="Анализ отменён";WorkspaceStage=returnStage;}
-        catch (Exception error) {Status=error.Message;WorkspaceStage=returnStage;}
+        catch (Exception error) {DesktopErrorLog.Write(Stage,error);Status=error.Message;WorkspaceStage=returnStage;}
         finally {EndOperation();}
     }
 

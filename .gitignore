@@ -62,7 +62,7 @@ appsettings.Local.json
 *.pb
 research/
 
-# Large redistributable runtime bundle is attached to releases, not source commits.
+# Local dependency bundle: keep on disk; public redistribution and LFS policy pending.
 /runtime/
 /dist/
 !InstaSDK/*.dll

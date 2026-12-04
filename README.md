@@ -13,13 +13,13 @@ dotnet restore Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj
 dotnet build Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj -c Release --no-restore
 ```
 
-Managed-сборка из dotnet CLI проверяет исходники без C++ зависимостей. Для полной managed-сборки из CLI добавьте `-p:AutoEditBuildNativeOnBuild=true`; в VS отключить её можно свойством `AutoEditBuildNativeOnBuild=false`. Для обработки видео нужны native bridges, MediaSDK runtime и модели. Для Native AOT дополнительно требуются Visual Studio C++ x64 Build Tools, Windows SDK, CMake/Ninja, статические MNN и FFmpeg. Пути описаны в [DEPENDENCIES.md](DEPENDENCIES.md). Внешние зависимости размещаются в `tools/` текущего репозитория; автоматического поиска в родительском каталоге нет. Собственные bridges всегда строятся в текущем checkout.
+Managed-сборка из dotnet CLI проверяет исходники без C++ зависимостей. Для полной managed-сборки из CLI добавьте `-p:AutoEditBuildNativeOnBuild=true`; в VS отключить её можно свойством `AutoEditBuildNativeOnBuild=false`. Для обработки видео нужны native bridges, MediaSDK runtime и модели. Для Native AOT дополнительно требуются Visual Studio C++ x64 Build Tools, Windows SDK, CMake/Ninja, статические MNN и FFmpeg. Пути описаны в [DEPENDENCIES.md](DEPENDENCIES.md). Внешние зависимости размещаются в `runtime/` текущего репозитория; `tools/` содержит скрипты. Автоматического поиска в родительском каталоге нет. Собственные bridges всегда строятся в текущем checkout.
 
 ## Работа без установленной Insta360 Studio
 
 Effect SDK поставляется в `InstaSDK/` вместе с лицензией и VC runtime. При сборке он копируется в `runtime/meishe-sdk/` рядом с приложением. Программа не ищет его в Program Files.
 
-MediaSDK размещается в `runtime/mediasdk/bin/`; там же находится его каталог `models/`. Для подготовки из имеющегося официального пакета:
+MediaSDK размещается в `runtime/mediasdk/` (include, lib, bin); его модели остаются в `bin/models/`. Сборка и публикация используют один комплект SDK. Для проверки подготовленного комплекта:
 
 ```powershell
 ./tools/prepare-runtime.ps1

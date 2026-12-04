@@ -6,7 +6,10 @@
     <_AutoEditNativeScript>$(AutoEditRepositoryRoot)/tools/build-native-bridge.ps1</_AutoEditNativeScript>
     <_AutoEditNativeRoot>$(AutoEditRepositoryRoot)/native</_AutoEditNativeRoot>
   </PropertyGroup>
-  <Target Name="BuildDesktopManagedBridges" BeforeTargets="PrepareForBuild"
+  <Target Name="ValidateDesktopRuntime">
+    <Error Condition="!Exists('$(AutoEditDependenciesRoot)/runtime/mediasdk/bin/MediaSDK.dll')" Text="Missing runtime/mediasdk/bin/MediaSDK.dll. See DEPENDENCIES.md." />
+  </Target>
+  <Target Name="BuildDesktopManagedBridges" DependsOnTargets="ValidateDesktopRuntime" BeforeTargets="PrepareForBuild"
           Condition="'$(AutoEditBuildNativeOnBuild)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(PublishProfile)' == '' and '$(RuntimeIdentifier)' == '' and '$(OS)' == 'Windows_NT'">
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Media -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Mnn -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
@@ -19,7 +22,7 @@
     <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkBridge.dll;$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkWorker.exe" DestinationFolder="$(TargetDir)sdk-worker" />
     <Copy SourceFiles="$(_AutoEditNativeRoot)/Insta360.AutoEdit.SdkBridge/build-managed/Insta360SdkPreviewStream.exe" DestinationFolder="$(TargetDir)runtime/mediasdk/bin" />
   </Target>
-  <Target Name="BuildDesktopPublishBridges" BeforeTargets="ComputeFilesToPublish"
+  <Target Name="BuildDesktopPublishBridges" DependsOnTargets="ValidateDesktopRuntime" BeforeTargets="ComputeFilesToPublish"
           Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
     <Error Condition="'$(NoBuild)' == 'true'" Text="Native publication requires a fresh build. Publish without --no-build." />
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Cv -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />

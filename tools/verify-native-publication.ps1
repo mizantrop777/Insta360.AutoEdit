@@ -24,4 +24,6 @@ foreach ($relative in @('Insta360CvBridge.dll','sdk-worker/Insta360SdkBridge.dll
 foreach ($name in @('Insta360MediaBridge.dll','Insta360MnnBridge.dll','MNN.dll')) {
     if (Test-Path -LiteralPath (Join-Path $root $name)) { throw "Unexpected dynamic library in static AOT publication: $name" }
 }
+if (!(Test-Path -LiteralPath (Join-Path $root 'runtime/mediasdk/bin/MediaSDK.dll') -PathType Leaf)) { throw 'Missing application-local MediaSDK.dll.' }
+& (Join-Path $PSScriptRoot 'verify-models.ps1') -ModelDirectory (Join-Path $root 'models')
 Write-Output 'PASS native desktop/worker packaging, static bridge layout and Json.NET notices'

@@ -55,25 +55,9 @@ public static class MobileApeiModelLocator
             return configuredFiles;
         }
 
-        for (DirectoryInfo? directory = new(Path.GetFullPath(startDirectory));
-             directory is not null;
-             directory = directory.Parent)
-        {
-            string[] candidates =
-            [
-                Path.Combine(directory.FullName, "models"),
-                Path.Combine(directory.FullName, "research", "jadx-resources", "resources", "assets", "model")
-            ];
-            foreach (string candidate in candidates)
-            {
-                if (TryCreate(candidate, out MobileApeiModelFiles? files))
-                {
-                    return files;
-                }
-            }
-        }
-
-        return null;
+        // Only application-local models; do not walk into research or parent directories.
+        return TryCreate(Path.Combine(Path.GetFullPath(startDirectory), "models"), out MobileApeiModelFiles? bundledFiles)
+            ? bundledFiles : null;
     }
 
     private static bool TryCreate(string? directory, out MobileApeiModelFiles? files)

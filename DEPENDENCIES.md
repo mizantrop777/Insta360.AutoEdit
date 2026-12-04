@@ -28,7 +28,7 @@ runtime/
 
 MNN static собран с MSVC /MT, shared нужен для F5. Для bridge используются указанные заголовки, включая schema/current и FlatBuffers; весь исходный код MNN для этой сборки не требуется. FFmpeg используется статически. CvBridge использует OpenCV 4.7 DLL из MediaSDK и отдельные headers. При распространении соблюдайте лицензии и сохраняйте notices.
 
-В runtime/models размещены локальные модели MAIN (7), APEI Standard/Light (6) и трекера (3). Это подтверждённый набор, не окончательный аудит всех путей исполнения. WaveBeat пока остаётся существующим asset FrontendRuntime. Meishe SDK пока остаётся в InstaSDK. Для экспериментальных metadata/gyro probes нужен отдельный runtime/metadata-sdk или явный -MetadataSdkRoot.
+В runtime/models требуется 19 файлов: MAIN (7 основных + tsm_hl, action_twohead, orient + 3 трекера), APEI Standard/Light (6). Точный список — tools/required-models.txt; tools/verify-models.ps1 проверяет комплект до native-сборки Desktop и после публикации. При запуске MAIN/APEI используют models/ рядом с EXE, без обхода родительских и research-каталогов. MediaSDK и SDK worker также берутся из приложения. Явные переменные окружения для диагностики сохранены; не задавайте их для обычного запуска. WaveBeat пока остаётся существующим asset FrontendRuntime. Meishe SDK пока остаётся в InstaSDK. Для экспериментальных metadata/gyro probes нужен отдельный runtime/metadata-sdk или явный -MetadataSdkRoot.
 
 Каталог runtime пока исключён из Git: требуется проверить лицензии на публичное распространение SDK/моделей и выбрать способ поставки больших файлов. Git LFS не отменяет лицензионных требований. Не удаляйте локальные игнорируемые файлы. Автоматической загрузки ещё нет.
 
@@ -44,3 +44,7 @@ dotnet publish Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj -c Rel
 ```
 
 Новая структура ещё требует локальной Windows-сборки и проверки реальных видео. Старые исследовательские CLI StudioThumbnail*/StudioExporter* могут отдельно использовать runtime/studio-services/.
+
+## Проверка 2026-12-04
+
+Пользователь подтвердил сборку четырёх динамических bridges и статических Media/Mnn через Visual Studio на единой структуре. После публикации обнаружено, что 16 моделей недостаточно для MAIN: добавлены три обязательных файла в manifest и устранён неявный поиск в старых каталогах. Повторный анализ может быть связан с прежней APEI-идентификацией по пути/дате; миграция кэша остаётся отдельной задачей. Новые изменения локально ещё не проверены.

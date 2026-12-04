@@ -16,10 +16,9 @@ public static class MobilePanoMainModelLocator
     {
         foreach (string? configured in new[]{Environment.GetEnvironmentVariable("INSTA360_MAIN_MODEL_DIRECTORY"),Environment.GetEnvironmentVariable("INSTA360_MODEL_DIRECTORY")})
             if (Complete(configured)) return Path.GetFullPath(configured!);
-        for (DirectoryInfo? directory=new(Path.GetFullPath(startDirectory));directory is not null;directory=directory.Parent)
-            foreach (string candidate in new[]{Path.Combine(directory.FullName,"models"),Path.Combine(directory.FullName,"research","jadx-resources","resources","assets","model")})
-                if (Complete(candidate)) return candidate;
-        return null;
+        // Only application-local models; do not silently reuse research files.
+        string bundled=Path.Combine(Path.GetFullPath(startDirectory),"models");
+        return Complete(bundled) ? bundled : null;
     }
     private static bool Complete(string? directory)=>!string.IsNullOrWhiteSpace(directory) && RequiredFiles.All(file=>File.Exists(Path.Combine(directory,file)));
 }

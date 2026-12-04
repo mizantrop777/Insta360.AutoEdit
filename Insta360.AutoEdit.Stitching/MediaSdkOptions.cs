@@ -9,33 +9,12 @@ public sealed record MediaSdkOptions(string PackageDirectory, string WorkerPath)
 
     public static MediaSdkOptions Discover()
     {
+        // Only the application-local package and freshly built worker.
+        // Explicit environment overrides remain available for diagnostic tools.
         string? package = Environment.GetEnvironmentVariable("INSTA360_MEDIASDK_ROOT");
         string? worker = Environment.GetEnvironmentVariable("INSTA360_SDK_WORKER_PATH");
-        foreach (string start in new[] { AppContext.BaseDirectory, Environment.CurrentDirectory })
-        {
-            for (DirectoryInfo? directory = new(start); directory is not null; directory = directory.Parent)
-            {
-                string adjacentWorker = Path.Combine(directory.FullName, "sdk-worker", "Insta360SdkWorker.exe");
-                string builtWorker = Path.Combine(directory.FullName, "native", "Insta360.AutoEdit.SdkBridge", "build", "Insta360SdkWorker.exe");
-                if (string.IsNullOrWhiteSpace(worker))
-                {
-                    if (File.Exists(adjacentWorker)) worker = adjacentWorker;
-                    else if (File.Exists(builtWorker)) worker = builtWorker;
-                }
-
-                string bundled = Path.Combine(directory.FullName, "runtime", "mediasdk");
-                if (string.IsNullOrWhiteSpace(package) && File.Exists(Path.Combine(bundled, "bin", "MediaSDK.dll")))
-                    package = bundled;
-
-                string sdk = Path.Combine(directory.FullName, "sdk", "Windows_CameraSDK-2.1.8_MediaSDK-3.1.5");
-                if (string.IsNullOrWhiteSpace(package) && Directory.Exists(sdk))
-                {
-                    package = Directory.EnumerateDirectories(sdk, "MediaSDK-*")
-                        .OrderBy(path => path, StringComparer.Ordinal).LastOrDefault();
-                }
-            }
-        }
-
-        return new(package ?? string.Empty, worker ?? string.Empty);
+        return new(
+            string.IsNullOrWhiteSpace(package) ? Path.Combine(AppContext.BaseDirectory, "runtime", "mediasdk") : Path.GetFullPath(package),
+            string.IsNullOrWhiteSpace(worker) ? Path.Combine(AppContext.BaseDirectory, "sdk-worker", "Insta360SdkWorker.exe") : Path.GetFullPath(worker));
     }
 }

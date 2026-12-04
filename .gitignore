@@ -63,3 +63,6 @@ research/
 # Local dependency bundle: never commit vendor assets without redistribution rights.
 /runtime/
 /dist/
+
+# Local research documentation
+/docs/

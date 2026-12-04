@@ -60,8 +60,43 @@ appsettings.Local.json
 *.pb
 research/
 
-# Local dependency bundle: never commit vendor assets without redistribution rights.
-/runtime/
+# Approved runtime directories; publish vendor files only with redistribution rights.
+# Other runtime folders (experimental tools, caches etc.) remain local.
+/runtime/*
+!/runtime/mediasdk/
+!/runtime/mediasdk/**
+!/runtime/mnn/
+!/runtime/mnn/**
+!/runtime/ffmpeg/
+!/runtime/ffmpeg/**
+!/runtime/opencv/
+!/runtime/opencv/**
+!/runtime/models/
+!/runtime/models/**
+!/runtime/meishe-sdk/
+!/runtime/meishe-sdk/**
+!/runtime/assets/
+!/runtime/assets/**
+# Build-only artifacts and potentially private licence/credential files.
+/runtime/**/*.pdb
+/runtime/**/*.ilk
+/runtime/**/*.exp
+/runtime/**/*.log
+/runtime/**/*.tmp
+/runtime/**/*.lic
+/runtime/**/*.license
+/runtime/**/*.pem
+/runtime/**/*.pfx
+/runtime/**/*.key
+/runtime/**/*.snk
+/runtime/**/.env
+/runtime/**/.env.*
+/runtime/**/*.secrets.json
+/runtime/**/appsettings.Local.json
+/runtime/mediasdk/bin/Insta360Sdk*.exe
+/runtime/mediasdk/bin/Insta360SdkBridge.dll
+/runtime/mediasdk/bin/MediaSDKTest.exe
+/runtime/mediasdk/bin/RealTimeStitcherSDKTest.exe
 /dist/
 
 # Local research documentation

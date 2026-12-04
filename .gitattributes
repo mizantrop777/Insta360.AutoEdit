@@ -7,3 +7,21 @@
 *.sln text eol=crlf
 *.ps1 text eol=crlf
 *.public.snk binary
+
+# Large native dependencies and model/media assets; keep ordinary headers in Git.
+runtime/**/*.dll filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.lib filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.exe filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.ins filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.bin filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.mnn filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.onnx filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.tflite filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.pt filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.pb filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.dat filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.so filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.dylib filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.zip filter=lfs diff=lfs merge=lfs -text
+runtime/**/*.7z filter=lfs diff=lfs merge=lfs -text

@@ -1,6 +1,9 @@
-param([ValidateSet('Mnn','Media')][string]$Bridge = 'Mnn')
+param([ValidateSet('Mnn','Media')][string]$Bridge = 'Mnn', [string]$DependenciesRoot)
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'resolve-native-dependencies.ps1')
+$dependencies = Resolve-AutoEditDependenciesRoot -Repository $repository -DependenciesRoot $DependenciesRoot
+Write-Output "Native sources: $repository; external dependencies: $dependencies"
 $native = Join-Path $repository "native/Insta360.AutoEdit.$($Bridge)Bridge"
 $build = Join-Path $native 'build-static-aot'
 New-Item -ItemType Directory -Path $build -Force | Out-Null
@@ -10,11 +13,17 @@ if (!$installation) { throw 'Visual Studio C++ tools not found.' }
 $vcvars = Join-Path $installation 'VC/Auxiliary/Build/vcvars64.bat'
 $script = Join-Path $build 'build.cmd'
 if ($Bridge -eq 'Mnn') {
-    $mnnBuild = Join-Path $repository 'tools/MNN/build-vs18-static'
-    $options = '-DINSTA360_MNN_BRIDGE_STATIC=ON "-DMNN_BUILD_DIR={0}"' -f $mnnBuild
+    $mnnBuild = Join-Path $dependencies 'tools/MNN/build-vs18-static'
+    $options = '-DINSTA360_MNN_BRIDGE_STATIC=ON "-DMNN_BUILD_DIR={0}" "-DMNN_ROOT={1}"' -f $mnnBuild,(Join-Path $dependencies 'tools/MNN')
 } else {
-    $prefix = Join-Path $repository 'vcpkg_installed/x64-windows-static'
-    $options = '-DINSTA360_MEDIA_BRIDGE_STATIC=ON "-DCMAKE_PREFIX_PATH={0}"' -f $prefix
+    $prefix = Join-Path $dependencies 'vcpkg_installed/x64-windows-static'
+    if (!(Test-Path -LiteralPath (Join-Path $prefix 'include/libavformat/avformat.h'))) { throw "Missing FFmpeg headers: $prefix" }
+    $options = '-DINSTA360_MEDIA_BRIDGE_STATIC=ON "-DFFMPEG_INCLUDE_DIR={0}/include"' -f $prefix
+    foreach ($lib in @('avformat','avcodec','avutil','swscale','swresample')) {
+        $file = Join-Path $prefix "lib/$lib.lib"
+        if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing FFmpeg library: $file" }
+        $options += ' "-D{0}_LIBRARY={1}"' -f $lib.ToUpperInvariant(),$file
+    }
 }
 # A Visual Studio update may remove the exact compiler pinned in CMakeCache.txt.
 # Refresh only this bridge's generated configuration when that compiler disappeared.

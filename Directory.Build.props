@@ -1,6 +1,10 @@
 <Project>
   <PropertyGroup>
     <AutoEditRepositoryRoot Condition="'$(AutoEditRepositoryRoot)' == ''">$(MSBuildThisFileDirectory)</AutoEditRepositoryRoot>
+    <!-- Only external inputs may live outside the checkout. An environment/MSBuild override takes priority. -->
+    <AutoEditDependenciesRoot Condition="'$(AutoEditDependenciesRoot)' == '' and Exists('$(MSBuildThisFileDirectory)vcpkg_installed/x64-windows-static/include/libavformat/avformat.h')">$(MSBuildThisFileDirectory)</AutoEditDependenciesRoot>
+    <AutoEditDependenciesRoot Condition="'$(AutoEditDependenciesRoot)' == '' and Exists('$(MSBuildThisFileDirectory)../vcpkg_installed/x64-windows-static/include/libavformat/avformat.h')">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</AutoEditDependenciesRoot>
+    <AutoEditDependenciesRoot Condition="'$(AutoEditDependenciesRoot)' == ''">$(MSBuildThisFileDirectory)</AutoEditDependenciesRoot>
   </PropertyGroup>
 
   <PropertyGroup>

@@ -8,10 +8,10 @@
   </PropertyGroup>
   <Target Name="BuildDesktopManagedBridges" BeforeTargets="PrepareForBuild"
           Condition="'$(AutoEditBuildNativeOnBuild)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(PublishProfile)' == '' and '$(RuntimeIdentifier)' == '' and '$(OS)' == 'Windows_NT'">
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Media" />
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Mnn" />
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Cv" />
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Sdk" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Media -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Mnn -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Cv -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Sdk -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
     <PropertyGroup><_AutoEditManagedBridgesBuilt>true</_AutoEditManagedBridgesBuilt></PropertyGroup>
   </Target>
   <Target Name="CopyDesktopManagedBridges" AfterTargets="Build" Condition="'$(_AutoEditManagedBridgesBuilt)' == 'true'">
@@ -22,8 +22,8 @@
   <Target Name="BuildDesktopPublishBridges" BeforeTargets="ComputeFilesToPublish"
           Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
     <Error Condition="'$(NoBuild)' == 'true'" Text="Native publication requires a fresh build. Publish without --no-build." />
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Cv" />
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Sdk" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Cv -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_AutoEditNativeScript)&quot; -Bridge Sdk -DependenciesRoot &quot;$(AutoEditDependenciesRoot)/.&quot;" />
   </Target>
   <Target Name="FilterStaticBridgePublishFiles" BeforeTargets="_ComputeResolvedFilesToPublishTypes"
           Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">

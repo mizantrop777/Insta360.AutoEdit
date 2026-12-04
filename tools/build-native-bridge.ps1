@@ -1,10 +1,14 @@
 param(
     [Parameter(Mandatory=$true)]
     [ValidateSet('Media','Mnn','Cv','Sdk')][string]$Bridge,
-    [ValidateSet('Build','Rebuild','Clean')][string]$Action = 'Build'
+    [ValidateSet('Build','Rebuild','Clean')][string]$Action = 'Build',
+    [string]$DependenciesRoot
 )
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'resolve-native-dependencies.ps1')
+$dependencies = Resolve-AutoEditDependenciesRoot -Repository $repository -DependenciesRoot $DependenciesRoot
+Write-Output "Native sources: $repository; external dependencies: $dependencies"
 $native = Join-Path $repository "native/Insta360.AutoEdit.$($Bridge)Bridge"
 $build = Join-Path $native 'build-managed'
 if ($Action -eq 'Clean') {
@@ -18,7 +22,7 @@ if ($Action -eq 'Clean') {
 }
 if ($Bridge -eq 'Sdk') {
     if ($Action -eq 'Rebuild') { & $PSCommandPath -Bridge Sdk -Action Clean }
-    & (Join-Path $PSScriptRoot 'build-sdk-bridge.ps1') -BuildDirectory $build -PreviewStream
+    & (Join-Path $PSScriptRoot 'build-sdk-bridge.ps1') -BuildDirectory $build -PreviewStream -DependenciesRoot $dependencies
     foreach ($name in @('Insta360SdkBridge.dll','Insta360SdkWorker.exe','Insta360SdkPreviewStream.exe')) {
         if (!(Test-Path -LiteralPath (Join-Path $build $name) -PathType Leaf)) { throw "Missing SDK output: $name" }
     }
@@ -32,7 +36,7 @@ New-Item -ItemType Directory -Path $build -Force | Out-Null
 $options = ''
 switch ($Bridge) {
     'Media' {
-        $prefix = Join-Path $repository 'vcpkg_installed/x64-windows-static'
+        $prefix = Join-Path $dependencies 'vcpkg_installed/x64-windows-static'
         if (!(Test-Path -LiteralPath (Join-Path $prefix 'include/libavformat/avformat.h'))) { throw "Missing FFmpeg headers: $prefix" }
         $options = '-DINSTA360_MEDIA_BRIDGE_STATIC=OFF -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded "-DFFMPEG_INCLUDE_DIR={0}/include"' -f $prefix
         foreach ($lib in @('avformat','avcodec','avutil','swscale','swresample')) {
@@ -42,11 +46,19 @@ switch ($Bridge) {
         }
     }
     'Mnn' {
-        $mnn = Join-Path $repository 'tools/MNN/build-vs18-ninja'
+        $mnn = Join-Path $dependencies 'tools/MNN/build-vs18-ninja'
         foreach ($name in @('MNN.lib','MNN.dll')) {
             if (!(Test-Path -LiteralPath (Join-Path $mnn $name) -PathType Leaf)) { throw "Missing shared MNN dependency: $mnn/$name" }
         }
-        $options = '-DINSTA360_MNN_BRIDGE_STATIC=OFF "-DMNN_BUILD_DIR={0}"' -f $mnn
+        $options = '-DINSTA360_MNN_BRIDGE_STATIC=OFF "-DMNN_BUILD_DIR={0}" "-DMNN_ROOT={1}"' -f $mnn,(Join-Path $dependencies 'tools/MNN')
+    }
+    'Cv' {
+        $packages = Join-Path $dependencies 'sdk/Windows_CameraSDK-2.1.8_MediaSDK-3.1.5'
+        $sdk = Get-ChildItem -LiteralPath $packages -Directory -Filter 'MediaSDK-*' | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'bin/opencv_core470.dll') } | Sort-Object Name | Select-Object -Last 1
+        if (!$sdk) { throw "No MediaSDK OpenCV runtime found: $packages" }
+        $headers = Join-Path $dependencies 'tools/opencv-4.7.0-headers'
+        if (!(Test-Path -LiteralPath $headers -PathType Container)) { throw "Missing OpenCV headers: $headers" }
+        $options = '"-DINSTA360_OPENCV_BIN={0}" "-DINSTA360_OPENCV_HEADERS={1}"' -f (Join-Path $sdk.FullName 'bin'),$headers
     }
 }
 $clean = if ($Action -eq 'Rebuild') { ' --clean-first' } else { '' }

@@ -13,7 +13,7 @@ dotnet restore Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj
 dotnet build Insta360.AutoEdit.Desktop/Insta360.AutoEdit.Desktop.csproj -c Release --no-restore
 ```
 
-Managed-сборка из dotnet CLI проверяет исходники без C++ зависимостей. Для полной managed-сборки из CLI добавьте `-p:AutoEditBuildNativeOnBuild=true`; в VS отключить её можно свойством `AutoEditBuildNativeOnBuild=false`. Для обработки видео нужны native bridges, MediaSDK runtime и модели. Для Native AOT дополнительно требуются Visual Studio C++ x64 Build Tools, Windows SDK, CMake/Ninja, статические MNN и FFmpeg. Пути описаны в [DEPENDENCIES.md](DEPENDENCIES.md).
+Managed-сборка из dotnet CLI проверяет исходники без C++ зависимостей. Для полной managed-сборки из CLI добавьте `-p:AutoEditBuildNativeOnBuild=true`; в VS отключить её можно свойством `AutoEditBuildNativeOnBuild=false`. Для обработки видео нужны native bridges, MediaSDK runtime и модели. Для Native AOT дополнительно требуются Visual Studio C++ x64 Build Tools, Windows SDK, CMake/Ninja, статические MNN и FFmpeg. Пути описаны в [DEPENDENCIES.md](DEPENDENCIES.md). Внешние зависимости можно оставить в родительском каталоге или задать `AutoEditDependenciesRoot`; собственные bridges всегда строятся в текущем checkout.
 
 ## Работа без установленной Insta360 Studio
 

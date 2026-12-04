@@ -1,5 +1,6 @@
 ﻿param(
     [string]$SdkRoot,
+    [string]$DependenciesRoot,
     [string]$BuildDirectory,
     [switch]$RealtimeProbe,
     [switch]$PreviewStream,
@@ -10,8 +11,11 @@
 )
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'resolve-native-dependencies.ps1')
+$dependencies = Resolve-AutoEditDependenciesRoot -Repository $repository -DependenciesRoot $DependenciesRoot
+Write-Output "Native sources: $repository; external dependencies: $dependencies"
 if (!$SdkRoot) {
-    $packages = Join-Path $repository 'sdk/Windows_CameraSDK-2.1.8_MediaSDK-3.1.5'
+    $packages = Join-Path $dependencies 'sdk/Windows_CameraSDK-2.1.8_MediaSDK-3.1.5'
     $SdkRoot = (Get-ChildItem -LiteralPath $packages -Directory -Filter 'MediaSDK-*' | Sort-Object Name | Select-Object -Last 1).FullName
 }
 if (!$SdkRoot -or !(Test-Path -LiteralPath (Join-Path $SdkRoot 'lib/MediaSDK.lib'))) { throw 'Official Windows MediaSDK package not found.' }
@@ -57,7 +61,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Research offline file input probe build failed.' }
     }
     if ($RealtimeProbe -or $PreviewStream) {
-        $ffmpeg = Join-Path $repository 'vcpkg_installed/x64-windows-static'
+        $ffmpeg = Join-Path $dependencies 'vcpkg_installed/x64-windows-static'
         $ffmpegLibraries = @('avformat','avcodec','avutil','swscale','swresample') | ForEach-Object { Join-Path $ffmpeg "lib/$_.lib" }
         $realtimeSource = if ($PreviewStream) { 'SdkPreviewStream.cpp' } else { 'SdkRealtimeProbe.cpp' }
         $realtimeOutput = if ($PreviewStream) { 'Insta360SdkPreviewStream.exe' } else { 'Insta360SdkRealtimeProbe.exe' }
